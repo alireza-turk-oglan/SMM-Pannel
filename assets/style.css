@@ -672,3 +672,52 @@ body:has(.status-update-form label) .status-update-form label select{
   #trust-badge-editor-list .trust-badge-editor-row>label:nth-child(2) textarea{min-height:180px}
   #trust-badge-editor-list .trust-badge-editor-row .remove-trust-badge{justify-self:start}
 }
+
+/* Subtle admin utility actions: keep destructive/maintenance controls quiet */
+.sidebar button.sidebar-logout{
+  color:#687386;
+  background:transparent;
+  border-top:1px solid #edf0f5;
+  font-size:12px;
+  font-weight:500;
+  transition:background .15s ease,color .15s ease;
+}
+.sidebar button.sidebar-logout:hover{
+  color:#59657b;
+  background:#f5f6f9;
+}
+body:has(.phonebook-sync-form) .panel form:first-of-type>button,
+.phonebook-sync-form>button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:auto;
+  min-height:36px;
+  padding:7px 13px;
+  border:1px solid #e2e6ee;
+  border-radius:9px;
+  background:#f5f6f9;
+  color:#59657b;
+  font-size:12px;
+  font-weight:500;
+  box-shadow:none;
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+body:has(.phonebook-sync-form) .panel form:first-of-type>button:hover,
+.phonebook-sync-form>button:hover{
+  background:#edf0f5;
+  border-color:#d7dde7;
+  color:#39465c;
+}
+body:has(.phonebook-sync-form) .panel form:first-of-type>button:focus-visible,
+.phonebook-sync-form>button:focus-visible,
+.sidebar button.sidebar-logout:focus-visible{
+  outline:2px solid #aeb9ce;
+  outline-offset:2px;
+}
+@media(max-width:600px){
+  body:has(.phonebook-sync-form) .panel form:first-of-type>button,
+  .phonebook-sync-form>button{
+    width:100%;
+  }
+}
