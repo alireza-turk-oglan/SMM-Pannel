@@ -97,3 +97,45 @@ footer{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap
  .user-balance-actions{grid-template-columns:1fr;}
  .order-total{align-items:flex-start;flex-direction:column;}
 }
+
+/* Latest compact administration and two-column order layout */
+.sidebar-group{display:flex;flex-direction:column;}
+.sidebar-group:not([open])>*:not(summary){display:none;}
+.order-panel{max-width:1120px;}
+.order-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:16px;align-items:start;}
+.order-entry,.order-details{min-width:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;}
+.order-entry h2,.order-details h2{font-size:16px;margin:0 0 14px;color:var(--blue);}
+.order-entry form{display:flex;flex-direction:column;gap:4px;}
+.order-details{background:#f7f8ff;border-color:#e1e6fb;position:sticky;top:18px;margin:0;}
+.order-details h3{margin:0 0 10px;font-size:16px;overflow-wrap:anywhere;}
+.order-details p{margin:0 0 16px;line-height:2;white-space:pre-line;overflow-wrap:anywhere;color:#59657b;}
+.order-search-label,.user-search-label{display:block;max-width:100%;margin-bottom:14px;}
+.order-search-label input,.user-search-label input{width:100%;}
+.user-search-label{max-width:520px;}
+.user-balance-grid{grid-template-columns:minmax(0,1fr);}
+.user-balance-card{display:grid;grid-template-columns:minmax(140px,1.1fr) minmax(125px,.8fr) minmax(270px,1.8fr);align-items:center;gap:14px;padding:12px 14px;}
+.user-card-head{min-width:0;}
+.user-balance-value{margin:0;padding:10px;flex-direction:column;align-items:flex-start;gap:3px;}
+.user-balance-actions{display:flex;align-items:center;gap:8px;min-width:0;}
+.user-balance-actions form{display:flex;align-items:center;gap:5px;flex:1 1 0;min-width:0;}
+.user-balance-actions input{width:100%;min-width:0;height:34px;padding:6px 8px;}
+.user-balance-actions button{width:auto;flex:0 0 auto;min-height:34px;padding:6px 9px;white-space:nowrap;font-size:11px;}
+.user-balance-actions label{display:none;}
+.user-balance-card[hidden]{display:none!important;}
+#user-search-empty{padding:18px;text-align:center;color:var(--muted);}
+@media(max-width:1000px){
+ .user-balance-card{grid-template-columns:minmax(0,1fr) minmax(120px,.8fr);}
+ .user-balance-actions{grid-column:1/-1;}
+}
+@media(max-width:760px){
+ .order-layout{grid-template-columns:1fr;}
+ .order-details{position:static;grid-row:1;}
+ .user-balance-card{grid-template-columns:minmax(0,1fr) minmax(110px,.8fr);gap:10px;}
+ .user-balance-actions{grid-column:1/-1;}
+}
+@media(max-width:480px){
+ .user-balance-card{grid-template-columns:1fr;}
+ .user-balance-value{flex-direction:row;align-items:center;}
+ .user-balance-actions{flex-direction:column;align-items:stretch;}
+ .user-balance-actions form{width:100%;flex-basis:auto;}
+}
