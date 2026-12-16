@@ -171,3 +171,58 @@ footer{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap
 .balance-dialog-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
 .balance-dialog-actions button{width:100%;font-size:13px;padding:10px 8px;}
 @media(max-width:480px){.balance-dialog-actions{grid-template-columns:1fr;}}
+
+
+/* Admin user row alignment: identity right, balance centered, actions left */
+.user-balance-card{
+  grid-template-columns:minmax(0,1fr) minmax(190px,.75fr) minmax(220px,.8fr);
+  gap:14px;
+}
+.user-card-head{
+  justify-content:flex-start;
+  align-items:center;
+  gap:12px;
+}
+.user-card-head>div{
+  min-width:0;
+  align-items:flex-start;
+}
+.user-card-head .user-card-id{
+  flex:0 0 auto;
+}
+.user-balance-value{
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+.user-balance-actions{
+  direction:ltr;
+  justify-content:flex-start;
+  align-items:center;
+}
+.user-balance-actions .balance-manage-open{
+  width:auto;
+  min-width:0;
+}
+@media(max-width:1000px){
+  .user-balance-card{
+    grid-template-columns:minmax(0,1fr) minmax(150px,.8fr);
+  }
+  .user-balance-actions{
+    grid-column:1/-1;
+    justify-content:flex-start;
+  }
+}
+@media(max-width:760px){
+  .user-balance-card{
+    grid-template-columns:minmax(0,1fr) minmax(120px,.8fr);
+  }
+}
+@media(max-width:480px){
+  .user-balance-card{
+    grid-template-columns:1fr;
+  }
+  .user-balance-actions{
+    grid-column:auto;
+  }
+}
