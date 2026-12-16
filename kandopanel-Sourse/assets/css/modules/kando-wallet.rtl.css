@@ -1,0 +1,212 @@
+/*! Kandopanel module styles: wallet (RTL = LTR + RTL overrides) */
+.button.cancel.active,
+.button.cancel:hover {
+    color: #fff;
+    background: #f44
+}
+.woocommerce-MyAccount-account-funds > p strong {
+    color: #f58
+}
+.woocommerce-MyAccount-account-funds {
+    max-width: 700px;
+    margin: 0 auto
+}
+.woocommerce-MyAccount-account-funds > p {
+    font-size: 14px;
+    font-weight: 400
+}
+.woocommerce-MyAccount-account-funds h2,
+.woocommerce-MyAccount-account-funds h3 {
+    font-size: 20px;
+    margin-top: 20px;
+    margin-bottom: 15px;
+    font-weight: 500
+}
+.woocommerce-MyAccount-account-funds .clearfix + h3,
+.woocommerce-MyAccount-account-funds .dashboard-posts-list + h3,
+.woocommerce-MyAccount-account-funds .header-search-item + h3,
+.woocommerce-MyAccount-account-funds .kt-row + h3 {
+    margin-top: 30px;
+    margin-bottom: 20px
+}
+.woocommerce-MyAccount-account-funds #topup_amount {
+    padding: 9px 5px;
+    float: right;
+    width: calc(100% - 150px);
+    margin-right: 0;
+}
+.woocommerce-MyAccount-account-funds .button.button-green {
+    width: 140px;
+    float: right
+}
+.woocommerce-MyAccount-account-funds textarea {
+    height: 120px;
+    margin-bottom: 10px
+}
+.woocommerce-error li,
+.woocommerce-message {
+    margin-bottom: 15px;
+    padding: 5px 12px;
+    background: #f9f9f9;
+    font-size: 14px
+}
+.woocommerce-message {
+    border-right: 3px solid #7ccc77
+}
+.woocommerce-message a {
+    color: #7ccc77
+}
+.woocommerce-message a:hover {
+    color: #58be52
+}
+.woocommerce-error li {
+    border-right: 3px solid #ff6868
+}
+.woocommerce-error li a,
+.woocommerce.cardtocard .cardtocard_label abbr {
+    color: #ff6868
+}
+.cart-inner-holder {
+    padding: 40px;
+    background-color: #fff;
+    position: relative;
+    z-index: 2;
+    -webkit-box-shadow: 0 2px 25px rgba(0, 0, 0, .05);
+    box-shadow: 0 2px 25px rgba(0, 0, 0, .05);
+    border-radius: 3px;
+    background-image: url(../../images/cart-bg.png);
+    background-position: center bottom;
+    background-repeat: no-repeat
+}
+.woocommerce.cardtocard h2 {
+    font-size: 22px
+}
+.woocommerce.cardtocard > p {
+    font-size: 15px;
+    border-radius: 3px;
+    background: #f9f9f9;
+    padding: 15px 20px;
+    margin-bottom: 20px
+}
+.woocommerce.cardtocard .cardtocard_type_label {
+    cursor: pointer;
+    background: #f9f9f9;
+    border-radius: 3px;
+    padding: 4px 10px;
+    font-weight: 400;
+    margin: 13px 3px 0
+}
+.woocommerce.cardtocard .cardtocard_type_label.cardtocard_type_shetab_label {
+    margin-right: 24px
+}
+.woocommerce.cardtocard .cardtocard_label {
+    padding-top: 12px;
+    font-weight: 400;
+    margin: 5px 0
+}
+.woocommerce.cardtocard .cardtocard-table {
+    margin-top: 15px;
+    margin-bottom: 20px
+}
+.woocommerce.cardtocard .cardtocard-checkout-form p:last-child {
+    text-align: left;
+    padding-left: 5px;
+    padding-top: 5px
+}
+@media (max-width: 767px) {
+.cart-inner-holder {
+        padding: 15px
+    }
+}
+.kt-modal-inner.kt-repayment-modal {
+    padding: 50px 35px 35px;
+}
+.kt-repayment-modal {
+    max-width: 520px;
+}
+.kt-repayment-modal .kt-modal-close {
+    top: 15px !important;
+}
+.kt-repayment-modal .kt-modal-content {
+    line-height: 30px;
+    font-size: 14px;
+    text-align: justify;
+}
+.kando-checkout-alert-success {
+    color: #00bfd6;
+    background-color: #ebfdff;
+}
+.kando-checkout-alert {
+    border-radius: 8px;
+    padding: 3px 5px 0;
+    margin: 0 5px;
+}
+.success-payment {
+    border-left: 4px solid #7ccc77 !important;
+    border-radius: 8px 0 0 8px !important;
+}
+.fail-payment {
+    border-left: 4px solid #ff316f !important;
+    border-radius: 8px 0 0 8px !important;
+}
+@media (max-width: 1200px) {
+.success-payment {
+        border-left: none !important;
+        border-top: 4px solid #7ccc77 !important;
+        border-radius: 0 0 8px 8px !important;
+    }
+.fail-payment {
+        border-left: none !important;
+        border-top: 4px solid #ff316f !important;
+        border-radius: 0 0 8px 8px !important;
+    }
+}
+.woocommerce:where(body:not(.woocommerce-block-theme-has-button-styles)) header a.button {
+    margin-right: 10px !important;
+    line-height: 1.6em !important;
+    padding: 12px 22px !important;
+    background: #f0f2f7 !important;
+    color: #7f8187 !important;
+}
+.woocommerce:where(body:not(.woocommerce-block-theme-has-button-styles)) header a.button.button-default {
+    color: #fff !important;
+    background: #f58 !important;
+}
+.woocommerce-error,
+.woocommerce-message {
+    padding: 1em 3.5em 1em 2em !important;
+}
+.price-box {
+    font-size: 2.5em; font-weight: bold; margin: 10px 0; background: #f0f0f0; padding: 10px; border-radius: 5px;
+}
+#kando-payment-instructions {
+    text-align: right;
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 5px;
+}
+.wc-forward {
+    color:#fff;
+}
+.success-payment {
+    border-right: 4px solid #7ccc77 !important;
+    border-left: 0 !important;;
+    border-radius: 0 8px 8px 0 !important;
+}
+.fail-payment {
+    border-right: 4px solid #ff316f !important;
+    border-left: 0 !important;
+    border-radius: 0 8px 8px 0 !important;
+}
+@media (max-width: 1200px) {
+.success-payment {
+        border-right : none !important;
+        border-left : 0 !important;
+        border-radius: 8px 8px 0 0 !important;
+    }
+.fail-payment {
+        border-right : none !important;
+        border-left : 0 !important;
+        border-radius: 8px 8px 0 0 !important;
+    }
+}

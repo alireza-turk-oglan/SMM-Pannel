@@ -1,0 +1,64 @@
+/*! Kandopanel module styles: manage (RTL = LTR + RTL overrides) */
+.kt-col-xs-3 {
+    width: 25%
+}
+.edit-profile .woocommerce-MyAccount-content .woocommerce-form-row {
+    margin-bottom: 20px
+}
+.edit-profile .woocommerce-MyAccount-content .woocommerce-form-row label {
+    display: block;
+    font-size: 14px;
+    font-weight: 400;
+    margin-bottom: 8px
+}
+.kt-col-xs-3 {
+    float: left;
+}
+.kt-modal-inner.kt-show-notification-modal {
+    padding: 50px 35px 35px;
+}
+.kt-show-notification-modal {
+    max-width: 520px;
+}
+.kt-show-notification-modal .kt-modal-close {
+    top: 15px !important;
+}
+.kt-show-notification-modal .kt-modal-content {
+    line-height: 30px;
+    font-size: 14px;
+    text-align: justify;
+}
+.delete-notification {
+    float: right;
+    position: relative;
+    top: -41px;
+    right: -66px;
+}
+.show-other-types {
+    display: block;
+    text-align: center;
+}
+fieldset.link-type-fieldset {
+    display: none;
+    border: 1px solid #e5e5e5;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+fieldset.link-type-fieldset legend {
+    font-size: 14px;
+    padding: 0 10px;
+}
+fieldset.link-type-fieldset .link-type {
+    margin: 0 0 20px 0;
+}
+.mx-2 {
+    margin-right: 0.5rem !important;
+}
+.kt-col-xs-3 {
+    float: right;
+}
+.delete-notification {
+    float: left;
+    left: -66px;
+    right: auto;
+}

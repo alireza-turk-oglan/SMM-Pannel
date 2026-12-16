@@ -1,0 +1,58 @@
+{
+  "name": "English Demo",
+  "description": "Left-to-right layout with English texts for international stores.",
+  "locale": "en_US",
+  "direction": "ltr",
+  "order": 2,
+  "tags": [
+    "English"
+  ],
+  "preview_url": "",
+  "image": "",
+  "files": {
+    "home": "elementor.json",
+    "footer": "footer.json"
+  },
+  "menu_name": "Menu",
+  "home_label": "Home",
+  "home_title": "",
+  "blog_title": "Blog",
+  "pages": [
+    {
+      "title": "Services",
+      "content": "[samyar_services_list]",
+      "template": "page-wide.php",
+      "slug": "services"
+    },
+    {
+      "title": "Send Order",
+      "content": "[send_order_form]",
+      "template": "page-wide.php",
+      "slug": "send-order"
+    },
+    {
+      "title": "Orders List",
+      "content": "[orders_list]",
+      "template": "page-wide.php",
+      "slug": "orders"
+    },
+    {
+      "title": "About Us",
+      "content": "Write what you want about yourself",
+      "template": "default",
+      "slug": "about-us"
+    },
+    {
+      "title": "Contact Us",
+      "content": "Enter your contact information here",
+      "template": "default",
+      "slug": "contact-us"
+    }
+  ],
+  "typography_titles": [
+    "Primary",
+    "Secondary",
+    "Text",
+    "Accent"
+  ]
+}

@@ -1,0 +1,631 @@
+/*! Kandopanel module styles: order-form (RTL = LTR + RTL overrides) */
+.kando-form-wizard .kando-form-wizard-title-1,
+.kando-form-wizard .kando-form-wizard-title-2,
+.kando-form-wizard .kando-form-wizard-step .f-w-s-text,
+.kando-form-wizard .custom-select-wrapper select,
+.kando-form-wizard .service-description .s-d-title,
+.kando-form-wizard .service-description .s-d-text,
+.kando-form-wizard .final-price .final-price-price-is,
+.kando-form-wizard .final-price .final-price-toman,
+.kando-form-wizard .e-u-form,
+.kando-form-wizard .n-c-i-button,
+.kando-form-wizard .order-phone-number,
+.order-information .accept-rules,
+.kando-form-wizard .check-id .btn-next,
+.kando-form-wizard .service-selection .btn-next,
+.kando-form-wizard .order-information .btn-submit,
+.kando-form-wizard .alert .l-f {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol" !important;
+}
+@media only screen and (max-width: 767px) {
+.kt-hidden-xs {
+        display: none !important
+    }
+}
+@media only screen and (min-width: 768px) and (max-width: 991px) {
+.kt-hidden-sm {
+        display: none !important
+    }
+}
+@media only screen and (min-width: 992px) and (max-width: 1199px) {
+.kt-hidden-md {
+        display: none !important
+    }
+}
+.dashboard-box-profit {
+    background: #4D774E;
+    /*background: linear-gradient(20deg, #99b77f, #b0c79c);*/
+    /*-webkit-box-shadow: 0 2px 25px rgba(255, 255, 255, .55), 0 3px 35px rgba(163, 190, 140, .7);*/
+    /*box-shadow: 0 2px 25px rgba(255, 255, 255, .55), 0 3px 35px rgba(163, 190, 140, .7)*/
+}
+.collapse:not(.show) {
+    display: none;
+}
+.custom-switch-description {
+    margin-right: .5rem;
+    color: #6e7687;
+    transition: .3s color;
+}
+.custom-switch-input:checked ~ .custom-switch-description {
+    color: #495057;
+}
+.custom-switch-description {
+    margin-right: .5rem;
+    color: #6e7687;
+    transition: .3s color;
+}
+.custom-switch-input:checked ~ .custom-switch-description {
+    color: #495057;
+}
+.kando-form-wizard input {
+    margin: 0;
+    padding: 0;
+    font-weight: 400
+}
+.kando-form-wizard input[type=checkbox]:hover {
+    background: #9faab7
+}
+.kando-form-wizard input[type=checkbox]:checked {
+    background: #40e0d0
+}
+.kando-form-wizard input[type=checkbox]:checked:before {
+    content: "";
+    width: 10px;
+    height: 5px;
+    position: absolute;
+    border: 2px solid #fff;
+    border-top: none;
+    border-right: none;
+    display: inline-block;
+    transform: rotate(-45deg);
+    -webkit-transform: rotate(-45deg);
+    -moz-transform: rotate(-45deg);
+    -o-transform: rotate(-45deg);
+    -ms-transform: rotate(-45deg);
+    top: 5px;
+    left: 4px;
+    -webkit-border-radius: 2px;
+    border-radius: 2px
+}
+.kando-form-wizard .loader:after,
+.kando-form-wizard .loader:before {
+    content: "";
+    position: absolute;
+    top: 0
+}
+.kando-form-wizard .loader:before {
+    left: -3.5em;
+    -webkit-animation-delay: -.32s;
+    animation-delay: -.32s
+}
+.kando-form-wizard .loader:after {
+    left: 3.5em
+}
+.kando-form-wizard del {
+    color: #b9b9b9 !important
+}
+.kando-form-wizard {
+    position: relative;
+    width: 519px;
+    height: auto;
+    margin: 0 auto;
+    /*margin:10px 20px;*/
+    padding: 42px;
+    background: #fff;
+    -webkit-border-radius: 33px;
+    border-radius: 33px;
+    text-align: center;
+    -webkit-box-shadow: 0 0 40px -9px #e2e7ec;
+    box-shadow: 0 0 40px -9px #e2e7ec
+}
+.kando-form-wizard .form-group {
+    /*position: relative;*/
+    margin: 13px 0
+}
+.kando-form-wizard-progress {
+    top: 36px;
+    width: 100%
+}
+.kando-form-wizard-progress {
+    position: absolute;
+    right: 0;
+    height: 0;
+    background: #ea2803
+}
+.kando-form-wizard .kando-form-wizard-step .Bag-filter,
+.kando-form-wizard .kando-form-wizard-step .user-filter,
+.kando-form-wizard .kando-form-wizard-step .Document-filter {
+    left: auto !important;
+    top: auto !important;
+}
+.kando-form-wizard .kando-form-wizard-step:nth-child(3) .f-w-s-arrow {
+    right: -56px
+}
+.kando-form-wizard .kando-form-wizard-step.active .f-w-s-bg {
+    background: #eafdfd
+}
+.kando-form-wizard .kando-form-wizard-step.active .f-w-s-icon {
+    -webkit-filter: invert(78%) sepia(100%) saturate(483%) hue-rotate(138deg) brightness(82%) contrast(88%);
+    filter: invert(78%) sepia(100%) saturate(483%) hue-rotate(138deg) brightness(82%) contrast(88%)
+}
+.kando-form-wizard .kando-form-wizard-step.active .f-w-s-text {
+    color: #36c7c7
+}
+.kando-form-wizard fieldset {
+    display: none;
+    border: 0 !important
+}
+.kando-form-wizard .custom-select-wrapper select {
+    position: relative;
+    border: 2px solid #e8e4ed;
+    -webkit-border-radius: 10px;
+    border-radius: 10px;
+    color: #9589a8;
+    font-weight: 300;
+    font-size: 14px;
+    width: 100%;
+    height: 62px;
+    appearance: none;
+    -moz-appearance: none;
+    -webkit-appearance: none;
+    padding-right: 20px;
+    -webkit-box-shadow: none;
+    box-shadow: none;
+    z-index: 1
+}
+.kando-form-wizard fieldset {
+    overflow: hidden
+}
+.kando-form-wizard .c-n-wrapper:hover .c-n-input {
+    border: none
+}
+.kando-form-wizard .order-subscriptions .c-n-wrapper .c-n-input {
+    width: 98%;
+}
+.kando-form-wizard .order-subscriptions .custom-select-wrapper select {
+    width: 98%;
+}
+.kando-form-wizard .check-id .buttons-id .n-c-i-button {
+    background: #727272 !important;
+    margin-left: 7px
+}
+.kando-form-wizard .check-id .buttons-id .n-c-i-button:hover {
+    background: #5c5c5c !important
+}
+.kando-form-wizard .check-id .fx-o {
+    overflow: hidden
+}
+.kando-form-wizard .order-phone-number {
+    width: 100%;
+    color: #6e48a9;
+    font-weight: 300;
+    font-size: 14px;
+    height: 62px;
+    padding: 0 25px;
+    border-radius: 10px;
+    -moz-border-radius: 10px;
+    -webkit-border-radius: 10px;
+    -webkit-box-shadow: none;
+    box-shadow: none;
+    -o-transition: all .3s ease-out;
+    -webkit-transition: all .3s ease-out;
+    transition: all .3s ease-out
+}
+.kando-form-wizard .order-phone-number {
+    background: #f8f5fb;
+    border: 1px solid #f8f5fb
+}
+.order-information .accept-rules {
+    color: #6e48a9;
+    font-weight: 300;
+    font-size: 14px;
+    margin: 10px 0 8px
+}
+.order-information .accept-rules a {
+    color: #fab619;
+    text-decoration: underline
+}
+.kando-form-wizard .btn-previous:hover {
+    background: #f03300
+}
+.kando-form-wizard .btn.btn-previous .right-arrow-filter {
+    -webkit-filter: invert(100%) sepia(0) saturate(0) hue-rotate(173deg) brightness(106%) contrast(101%);
+    filter: invert(100%) sepia(0) saturate(0) hue-rotate(173deg) brightness(106%) contrast(101%);
+    position: absolute;
+    left: 16px;
+    top: 16px;
+    -webkit-transition: left .3s ease;
+    -o-transition: left .3s ease;
+    transition: left .3s ease;
+    -webkit-transition: left .3s ease-out;
+    -moz-transition: left .3s ease-out;
+    -ms-transition: left .3s ease-out;
+    -o-transition: left .3s ease-out;
+    width: 17px;
+    height: 17px
+}
+.kando-form-wizard .order-information .btn-submit {
+    float: left;
+    background: #36c7c7;
+    color: #fff;
+    font-weight: 300;
+    font-size: 14px;
+    padding: 12px 22.1px;
+    -webkit-transition: background .3s ease;
+    -o-transition: background .3s ease;
+    transition: background .3s ease;
+    -webkit-transition: background .3s ease-out;
+    -moz-transition: background .3s ease-out;
+    -ms-transition: background .3s ease-out;
+    -o-transition: background .3s ease-out;
+    cursor: pointer;
+    border-radius: 10px;
+    -moz-border-radius: 10px;
+    -webkit-border-radius: 10px;
+    text-shadow: none;
+    border: 0;
+    -webkit-box-shadow: 6px 12px 20px -12px #36c7c7;
+    box-shadow: 6px 12px 20px -12px #36c7c7
+}
+.kando-form-wizard .order-information .btn-submit:hover {
+    background: #31b8b8
+}
+@media only screen and (max-width: 880px) {
+.kando-form-wizard:before {
+        content: none
+    }
+}
+@media only screen and (max-width: 700px) {
+.kando-form-wizard {
+        position: static;
+        padding: 42px;
+        width: 100%
+    }
+.kando-form-wizard .kando-form-wizard-step {
+        float: none;
+        display: inline-block
+    }
+.kando-form-wizard .kando-form-wizard-step:nth-child(3) {
+        margin: 0 18px
+    }
+.kando-form-wizard .kando-form-wizard-steps {
+        padding: 0;
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-pack: justify;
+        -webkit-justify-content: space-between;
+        -ms-flex-pack: justify;
+        justify-content: space-between
+    }
+.kando-form-wizard .btn.btn-previous {
+        position: absolute;
+        right: 0
+    }
+.kando-form-wizard .kando-form-wizard-step .f-w-s-arrow {
+        /*display: none*/
+    }
+.kando-form-wizard .check-id .kando-form-wizard-buttons,
+.kando-form-wizard .order-information .kando-form-wizard-buttons {
+        width: 100%
+    }
+.kando-form-wizard .order-information .btn-submit {
+        float: left
+    }
+}
+@media only screen and (max-width: 480px) {
+.kando-form-wizard .kando-form-wizard-step .f-w-s-icon {
+        width: 18px !important; /* اندازه ثابت برای موبایل */
+        height: 18px !important;
+    }
+.kando-form-wizard .kando-form-wizard-step:nth-child(3) .f-w-s-arrow {
+        right: -32px;
+    }
+.kando-form-wizard .kando-form-wizard-step .f-w-s-arrow {
+        right: -42px;
+    }
+.kando-form-wizard .check-id .buttons-id {
+        width: 100%;
+        text-align: center
+    }
+.kando-form-wizard .check-id .buttons-id .n-c-i-button {
+        margin: 0 auto
+    }
+.kando-form-wizard .check-id .buttons-id {
+        margin-bottom: 10px
+    }
+.kando-form-wizard .final-price {
+        bottom: -7px
+    }
+.kando-form-wizard .kando-form-wizard-step .f-w-s-text {
+        font-size: 12px
+    }
+.kando-form-wizard .kando-form-wizard-step .Bag-filter {
+        left: 26px
+    }
+.kando-form-wizard .kando-form-wizard-step .user-filter {
+        left: 21px
+    }
+.kando-form-wizard .kando-form-wizard-step .Document-filter {
+        left: 28px
+    }
+.kando-form-wizard .service-selection .btn-next {
+        padding: 12px 18px
+    }
+.kando-form-wizard {
+        padding: 42px 20px;
+        height: auto
+    }
+}
+@media only screen and (max-width: 445px) {
+.kando-form-wizard .kando-form-wizard-step:nth-child(3) {
+        margin: 0 5px
+    }
+}
+.kando-form-wizard .c-n-wrapper .input-error {
+    border: 2px solid red;
+    -webkit-transition: all .3s ease-out;
+    -o-transition: all .3s ease-out;
+    transition: all .3s ease-out
+}
+.kando-form-wizard .input-error {
+    border: 2px solid #ea2803 !important
+}
+.kando-form-wizard .alert-warning .l-f-arrow {
+    background: #ffe7b0;
+}
+.kando-form-wizard .alert .l-f-arrow {
+    width: 14px;
+    height: 14px;
+    -webkit-border-radius: 3px;
+    border-radius: 3px;
+    -webkit-transform: rotate(45deg);
+    -ms-transform: rotate(45deg);
+    transform: rotate(45deg);
+    position: absolute;
+    right: 48px;
+    top: -6px;
+    z-index: 1;
+}
+.kando-form-wizard .alert-warning .l-f {
+    color: #5d5d5d;
+    background: #fffbf3;
+    border: 2px solid #ffe7b0;
+}
+.kando-form-wizard .alert .l-f {
+    font-size: 12px;
+    -webkit-border-radius: 10px;
+    border-radius: 10px;
+    width: 100%;
+    position: relative;
+    padding: 14px 20px;
+    text-align: justify;
+}
+.kando-form-wizard .alert-warning .l-f-arrow::after {
+    background: #fffbf3;
+}
+.kando-form-wizard .alert .l-f-arrow::after {
+    content: "";
+    width: 13px;
+    height: 13px;
+    -webkit-border-radius: 3px;
+    border-radius: 3px;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+}
+.multi-btn {
+    margin-right: 5px !important;
+    border-radius: 10px 10px 0px 0px !important;
+    background-color: #fff !important;
+    color: #000 !important;
+    border: 1px solid #ededed !important;
+    border-bottom: 0 rgb(237, 237, 237) !important;
+    position: relative !important;
+    top: 1px !important;
+}
+@media only screen and (min-width: 992px) and (max-width: 1199px) {
+.kt-hidden-md {
+        display: none !important
+    }
+}
+.brand-company .media {
+    color: #333;
+    padding: 12px 12px;
+    background: #f6f6f6;
+    border-radius: 6px;
+    align-items: center;
+    display: flex;
+    margin: 5px;
+    border: 1px solid #e1e1e1;
+    font-size: 1rem;
+}
+.brand-company .media .icon {
+    /*margin-right: 12px;*/
+    font-size: 24px;
+}
+.brand-company .media .media-body {
+    margin-left: 12px;
+}
+.brand-company .media:hover {
+    background: #61a650;
+    color: #fff
+}
+.brand-company .row {
+    margin-left: -5px;
+    margin-right: -5px;
+}
+.brand-company .row [class*=col-] {
+    padding-left: 5px;
+    padding-right: 5px;
+    margin-bottom: 10px;
+    -ms-flex: 0 0 12.5%; /*flex:0 0 12.5%; max-width:12.5%;*/
+}
+.kando-sendo-order-box .alert-success {
+    -ms-overflow-style: none; /* Internet Explorer 10+ */
+    scrollbar-width: none; /* Firefox */
+    overflow: auto;
+}
+.kando-sendo-order-box .alert-success::-webkit-scrollbar {
+    display: none; /* Safari and Chrome */
+}
+.input-group > .custom-select {
+    position: relative;
+    -webkit-box-flex: 1;
+    -ms-flex: 1 1 auto;
+    flex: 1 1 auto;
+    width: 1%;
+    margin-bottom: 0;
+}
+.mb-4 {
+    margin-bottom: 1.5rem !important;
+}
+.px-10 {
+    padding: 0 10px;
+}
+.desc-list.description {
+    display: block !important;
+}
+.desc-list {
+    height: 47px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: var(--color-4);
+    border-radius: 15px;
+    margin-top: 5px;
+}
+.desc-list .icon {
+    width: 32px;
+    height: 32px;
+    color: var(--color-6);
+    background-color: var(--color-8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+.category-icon {
+    padding-left: 5px;
+}
+.kt-row.kando-package-form .dashboard-box-text span {
+    font-size: 26px;
+}
+#descBoxMobile {
+    display: none;
+}
+#descBoxMobile .dashboard-tickets-box {
+    margin-top: 0;
+}
+@media (max-width: 767px) {
+#descBoxMobile {
+        display: block;
+        margin-top:15px;
+    }
+#descBoxDesktop {
+        display: none;
+    }
+.help-block.min-max {
+        font-size: .8rem;
+    }
+}
+.kando-form-wizard .kando-form-wizard-title-1,
+.kando-form-wizard .kando-form-wizard-title-2,
+.kando-form-wizard .kando-form-wizard-step .f-w-s-text,
+.kando-form-wizard .custom-select-wrapper select,
+.kando-form-wizard .service-description .s-d-title,
+.kando-form-wizard .service-description .s-d-text,
+.kando-form-wizard .final-price .final-price-price-is,
+.kando-form-wizard .final-price .final-price-toman,
+.kando-form-wizard .e-u-form,
+.kando-form-wizard .n-c-i-button,
+.kando-form-wizard .order-phone-number,
+.order-information .accept-rules,
+.kando-form-wizard .check-id .btn-next,
+.kando-form-wizard .service-selection .btn-next,
+.kando-form-wizard .order-information .btn-submit,
+.kando-form-wizard .alert .l-f {
+    font-family: "IRANSans", sans-serif !important;
+}
+body.rtl .kando-form-wizard .c-n-wrapper {
+    direction: rtl;
+}
+body.rtl .kando-form-wizard .ltr {
+    text-align: left !important;
+    direction: ltr !important
+}
+body.rtl .kando-form-wizard .ltr::-webkit-input-placeholder {
+    text-align: right !important;
+    direction: rtl !important
+}
+body.rtl .kando-form-wizard .ltr::-moz-placeholder {
+    text-align: right !important;
+    direction: rtl !important
+}
+body.rtl .kando-form-wizard .ltr:-ms-input-placeholder {
+    text-align: right !important;
+    direction: rtl !important
+}
+.kando-form-wizard .ltr::-ms-input-placeholder {
+    text-align: right !important;
+    direction: rtl !important
+}
+body.rtl .kando-form-wizard .custom-select-wrapper select {
+    direction: rtl;
+    text-align: right;
+}
+.kando-form-wizard .service-selection .kando-form-wizard-buttons {
+    text-align: left;
+    margin-top: -63px
+}
+.kando-form-wizard .kando-form-wizard-step {
+    float: right
+}
+.kando-form-wizard .kando-form-wizard-step:nth-child(3) {
+    margin: 0 94px
+}
+.kando-form-wizard .kando-form-wizard-step:nth-child(3) .f-w-s-arrow {
+    left: -78px;
+    right: auto;
+}
+.kando-form-wizard .kando-form-wizard-step .user-filter {
+    left: 35px;
+}
+.kando-form-wizard .service-description .s-d-title {
+    text-align: right;
+}
+.kando-form-wizard .kando-form-wizard-step .Document-filter {
+    left: 33px;
+}
+.kando-form-wizard .kando-form-wizard-step .f-w-s-arrow {
+    right: 100px;
+    transform: rotate(0deg);
+}
+.kando-form-wizard .final-price {
+    text-align: right;
+}
+@media only screen and (max-width: 480px) {
+.kando-form-wizard .kando-form-wizard-step .f-w-s-arrow {
+        right: 69px;
+        transform: rotate(0deg);
+    }
+.kando-form-wizard .kando-form-wizard-step:nth-child(3) .f-w-s-arrow {
+        left: -72px;
+    }
+}
+.brand-company .media .icon {
+    /*margin-left:12px;*/
+    margin-right:0;
+}
+.brand-company .media .media-body {
+    margin-right: 12px;
+    margin-left:0;
+}
+.input-group>.custom-select:not(:last-child) {
+    border-top-left-radius: 0; /* تغییر border-top-right-radius به border-top-left-radius */
+    border-bottom-left-radius: 0; /* تغییر border-bottom-right-radius به border-bottom-left-radius */
+}

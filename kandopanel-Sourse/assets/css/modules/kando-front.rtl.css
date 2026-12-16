@@ -1,0 +1,530 @@
+/* RTL variant: identical to kando-front.css, the layout uses logical properties. */
+.kando-home {
+    /* no overflow here: the counters card is pulled up across this box and would be clipped */
+    position: relative
+}
+.kando-home-section {
+    padding-block: 70px
+}
+.kando-home-head {
+    max-width: 660px;
+    margin: 0 auto 40px;
+    text-align: center
+}
+.kando-home-title {
+    font-size: 28px;
+    font-weight: 600;
+    color: #46484d;
+    margin: 0 0 12px;
+    line-height: 1.4
+}
+.kando-home-sub {
+    font-size: 16px;
+    color: #7f8187;
+    margin: 0;
+    line-height: 1.9
+}
+.kando-home-grid {
+    display: grid;
+    gap: 24px
+}
+.kando-home-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr))
+}
+.kando-home-grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr))
+}
+.kando-home-card {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid #ededed;
+    border-radius: 6px;
+    padding: 26px 24px;
+    box-shadow: 0 5px 30px rgba(70, 72, 77, .05);
+    transition: box-shadow .25s, transform .25s, border-color .25s
+}
+.kando-home-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(140, 124, 229, .45);
+    box-shadow: 0 12px 34px rgba(70, 72, 77, .1)
+}
+.kando-home-card-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: #46484d;
+    margin: 0 0 10px;
+    line-height: 1.6
+}
+.kando-home-card-title a {
+    color: inherit;
+    text-decoration: none
+}
+.kando-home-card-title a:hover {
+    color: #8c7ce5
+}
+.kando-home-card-text {
+    font-size: 15px;
+    color: #7f8187;
+    margin: 0;
+    line-height: 1.9
+}
+.kando-home-more {
+    text-align: center;
+    margin-top: 34px
+}
+.kando-home-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    line-height: 1;
+    padding: 5px 10px;
+    border-radius: 30px;
+    background: #f0f2f7;
+    color: #7f8187
+}
+.kando-home-badge-refill {
+    background: rgba(124, 204, 119, .16);
+    color: #3f9b38
+}
+.kando-home-badge-new {
+    background: rgba(255, 104, 104, .14);
+    color: #e34f4f
+}
+.kando-home-badge-hot {
+    background: rgba(250, 176, 80, .18);
+    color: #c67c17
+}
+
+/* hero — self-contained; the legacy `.hero` art and fixed 798px height must not bleed in */
+.kando-home-hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 520px;
+    padding-block: 110px 120px;
+    background: linear-gradient(180deg, #f4f2ff 0%, #fbfaff 60%, #fff 100%)
+}
+.kando-home-hero:before {
+    content: "";
+    position: absolute;
+    inline-size: 460px;
+    block-size: 460px;
+    inset-block-start: -160px;
+    inset-inline-end: -120px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, rgba(115, 103, 240, .16), rgba(115, 103, 240, 0) 70%);
+    pointer-events: none
+}
+.kando-home-hero-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 45px
+}
+.kando-home-hero-inner {
+    flex: 1 1 55%
+}
+.kando-home-hero-title {
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: #46484d;
+    margin: 0 0 22px
+}
+.kando-home-hero-text {
+    font-size: 17px;
+    line-height: 2;
+    color: #7f8187;
+    margin: 0 0 32px
+}
+.kando-home-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px
+}
+.kando-home-eyebrow {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .4px;
+    color: #8c7ce5;
+    background: rgba(140, 124, 229, .1);
+    border-radius: 30px;
+    padding: 6px 14px;
+    margin-bottom: 18px
+}
+.kando-home-hero-badge {
+    flex: 0 1 400px;
+    background: #fff;
+    border-radius: 6px;
+    padding: 28px 30px;
+    box-shadow: 0 10px 36px 4px rgba(70, 72, 77, .09)
+}
+.kando-home-badge-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #46484d;
+    margin: 0 0 16px
+}
+.kando-home-badge-list {
+    list-style: none;
+    margin: 0 0 18px;
+    padding: 0
+}
+.kando-home-badge-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 15px;
+    color: #7f8187;
+    line-height: 1.9
+}
+.kando-home-badge-list i {
+    color: #7ccc77;
+    margin-top: 6px
+}
+.kando-home-badge-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #8c7ce5;
+    text-decoration: none
+}
+.kando-home-badge-link:hover {
+    color: #6e48a9
+}
+
+/* counters */
+.kando-home-stats {
+    padding-block: 0;
+    margin-block-start: -60px;
+    position: relative;
+    z-index: 2
+}
+.kando-home-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    background: #fff;
+    border: 1px solid #ededed;
+    border-radius: 6px;
+    box-shadow: 0 5px 30px rgba(70, 72, 77, .08);
+    padding: 28px 24px;
+    margin-bottom: 32px;
+}
+.kando-home-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center
+}
+.kando-home-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #f8f5fb;
+    color: #8c7ce5;
+    font-size: 20px
+}
+.kando-home-stat-value {
+    font-size: 26px;
+    font-weight: 700;
+    color: #46484d;
+    line-height: 1.2
+}
+.kando-home-stat-label {
+    font-size: 14px;
+    color: #7f8187
+}
+
+/* platforms */
+.kando-home-platforms {
+    background: #f9f9f9
+}
+.kando-home-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 24px 16px;
+    background: #fff;
+    border: 1px solid #ededed;
+    border-radius: 6px;
+    text-align: center;
+    text-decoration: none;
+    color: #46484d;
+    transition: box-shadow .25s, transform .25s, border-color .25s
+}
+.kando-home-tile:hover {
+    transform: translateY(-3px);
+    border-color: rgba(140, 124, 229, .45);
+    box-shadow: 0 12px 34px rgba(70, 72, 77, .1);
+    color: #8c7ce5
+}
+.kando-home-tile-icon {
+    font-size: 26px;
+    color: #8c7ce5;
+    line-height: 1
+}
+.kando-home-tile-name {
+    font-size: 16px;
+    font-weight: 600
+}
+.kando-home-tile-count {
+    font-size: 13px;
+    color: #7f8187
+}
+
+/* popular services */
+.kando-home-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    min-height: 1px
+}
+.kando-home-card-price {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 21px;
+    font-weight: 700;
+    color: #46484d;
+    margin-bottom: 6px
+}
+.kando-home-card-price span {
+    font-size: 13px;
+    font-weight: 400;
+    color: #7f8187
+}
+.kando-home-card-meta {
+    font-size: 14px;
+    color: #7f8187;
+    margin-bottom: 6px
+}
+.kando-home-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-block-start: auto;
+    padding-block-start: 18px
+}
+.kando-home-card-actions .button {
+    flex: 1 1 auto;
+    text-align: center
+}
+.kando-home-popular-table {
+    background: #f9f9f9
+}
+
+/* steps */
+.kando-home-step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #f8f5fb;
+    color: #8c7ce5;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 16px
+}
+
+/* features */
+.kando-home-features {
+    background: #f9f9f9
+}
+.kando-home-feature-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: #fff;
+    color: #8c7ce5;
+    font-size: 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 5px 20px rgba(70, 72, 77, .07)
+}
+
+/* packages — the shared component is not clipped or haloed by this section */
+.kando-home-packages .google-adwords-list-items {
+    /* the component ships a floated grid, so the cards never matched height here */
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch
+}
+.kando-home-packages .google-adwords-item {
+    border-radius: 6px;
+    /* the label pill is pulled 15px above the card, so the box must not clip it */
+    overflow: visible;
+    float: none;
+    padding-block-start: 16px
+}
+.kando-home-packages .google-adwords-item-inner {
+    box-shadow: none;
+    border-radius: 0
+}
+.kando-home-packages .google-adwords-item-outer > br {
+    display: none
+}
+.kando-home-packages .google-adwords-list-items {
+    align-items: stretch
+}
+.kando-home-packages .google-adwords-item-holder {
+    display: flex;
+    flex-direction: column;
+    block-size: 100%
+}
+.kando-home-packages .google-adwords-item-outer {
+    display: flex;
+    flex: 1;
+    flex-direction: column
+}
+.kando-home-packages .google-adwords-item-bottom {
+    margin-block-start: auto;
+    /* the shared rule already reserves 25px, and a stretched card would push that past its padding */
+    padding-block-start: 0
+}
+
+/* posts */
+.kando-home-post {
+    padding: 0;
+    overflow: hidden
+}
+.kando-home-post-image {
+    display: block;
+    line-height: 0
+}
+.kando-home-post-image img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover
+}
+.kando-home-post-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px 24px 26px
+}
+.kando-home-post-date {
+    font-size: 13px;
+    color: #9a9ca1
+}
+.kando-home-post-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #8c7ce5;
+    text-decoration: none
+}
+.kando-home-post-link:hover {
+    color: #6e48a9
+}
+
+/* faq */
+.kando-home-faq-holder {
+    max-width: 820px;
+    margin: 0 auto
+}
+
+/* closing call to action */
+.kando-home-cta {
+    padding-block: 0 80px
+}
+.kando-home-cta-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 26px;
+    padding: 42px 40px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #8c7ce5, #7367f0);
+    box-shadow: 0 14px 40px rgba(115, 103, 240, .25)
+}
+.kando-home-cta .kando-home-title,
+.kando-home-cta .kando-home-sub {
+    color: #fff;
+    margin: 0
+}
+.kando-home-cta .kando-home-title {
+    font-size: 26px
+}
+.kando-home-cta .kando-home-sub {
+    margin-top: 8px;
+    opacity: .9
+}
+.kando-home-cta .kando-home-actions {
+    flex: 0 0 auto
+}
+.kando-home-cta .kando-home-actions .button-gray {
+    background: #fff;
+    color: #7367f0
+}
+
+@media (max-width: 991px) {
+    .kando-home-hero-row {
+        gap: 28px
+    }
+    .kando-home-hero-badge {
+        flex-basis: 320px
+    }
+    .kando-home-grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+    .kando-home-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-bottom: 0;
+    }
+}
+@media (max-width: 767px) {
+    .kando-home-section {
+        padding-block: 50px
+    }
+    .kando-home-hero {
+        padding-block: 70px 110px
+    }
+    .kando-home-hero-title {
+        font-size: 26px
+    }
+    .kando-home-hero-row {
+        flex-direction: column;
+        align-items: stretch
+    }
+    .kando-home-hero-inner {
+        width: 100%;
+        flex-basis: auto
+    }
+    .kando-home-hero-badge {
+        flex-basis: auto
+    }
+    .kando-home-stats {
+        margin-block-start: -50px
+    }
+    .kando-home-title {
+        font-size: 23px
+    }
+    .kando-home-grid-3,
+    .kando-home-grid-4 {
+        grid-template-columns: minmax(0, 1fr)
+    }
+    .kando-home-cta-box {
+        padding: 30px 24px
+    }
+    .kando-home-cta .kando-home-actions {
+        width: 100%
+    }
+}

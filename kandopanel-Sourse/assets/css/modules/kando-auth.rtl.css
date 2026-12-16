@@ -1,0 +1,105 @@
+/*! Kandopanel module styles: auth (RTL = LTR + RTL overrides) */
+.kt-register-form-errors {
+    overflow: hidden
+}
+.kt-login-modal {
+    max-width: 520px
+}
+.kt-register-form input[type=submit] {
+    padding: 13px 20px
+}
+.kt-register-form input[type=submit] {
+    width: 100%
+}
+.kt-login-password-holder {
+    position: relative
+}
+.kt-login-password-holder a {
+    position: absolute;
+    font-size: 12px;
+    color: #f58;
+    top: 10px;
+    left: 0;
+    line-height: 30px;
+    padding-left: 15px
+}
+.kt-login-remember-label {
+    float: right;
+    margin-top: 12px
+}
+.kt-login-submit {
+    float: left
+}
+.highlight {
+    font-weight: 500
+}
+@media (max-width: 767px) {
+.kt-modal-inner.kt-login-modal .kt-modal-close {
+        right: 20px;
+        top: 20px
+    }
+}
+.action-link {
+    color: #8e939b;
+    margin: 15px 0;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all .3s;
+    clear: both;
+}
+#kando_user_process,
+#kando_user_process_for_register {
+    margin-top: 10px;
+}
+.kt-login-submit {
+    margin-top: 12px;
+}
+.auth-alert {
+    font-size: 14px;
+    padding-bottom: 12px;
+}
+.display-inline {
+    display: inline-block !important;
+}
+.mx-auto {
+    margin-right: auto !important;
+    margin-left: auto !important;
+}
+.back-btn {
+    display: flex;
+    margin-bottom: 12px;
+}
+.back-btn a {
+    background-color: #eaeaea;
+    color: #666;
+    box-shadow: none;
+    padding: .6rem 1.2rem;
+    float: none;
+}
+.up_top_setting.navbar {
+    position: relative;
+    height: 0;
+}
+.up_top_setting.navbar .nav-item {
+    position: absolute;
+    bottom: 12px;
+    inset-inline-end: 0;
+}
+.up_top_setting.navbar .nav-item .toggle-body {
+    right: auto;
+    left: -12px;
+}
+body.rtl .mx-auto {
+    margin-right: auto !important;
+    margin-left: auto !important;
+}
+body#kt_body form#kt_sign_up_form .fv-row .form-check.form-check-inline .form-check-input {
+    float: right !important;
+    margin-right: -2rem !important;
+    margin-left: 0 !important;
+}
+body#kt_body form#kt_sign_up_form .fv-row .form-check.form-check-inline {
+    padding-right: 1rem !important;
+    padding-left: 0 !important;
+    text-align: right !important;
+}

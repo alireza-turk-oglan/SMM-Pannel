@@ -1,0 +1,44 @@
+<?php
+//include( 'kandopanelController.php' );
+include( __DIR__ . '/settingsController.php' );
+include( __DIR__ . '/providerController.php' );
+include( __DIR__ . '/subscriptionController.php' );
+include( __DIR__ . '/cronController.php' );
+include( __DIR__ . '/socialController.php' );
+include( __DIR__ . '/categoryController.php' );
+include( __DIR__ . '/serviceController.php' );
+include( __DIR__ . '/orderController.php' );
+include( __DIR__ . '/refillController.php' );
+include( __DIR__ . '/databaseController.php' );
+include( __DIR__ . '/paymentController.php' );
+include( __DIR__ . '/walletController.php' );
+include( __DIR__ . '/commentController.php' );
+include( __DIR__ . '/userController.php' );
+include( __DIR__ . '/smsController.php' );
+include( __DIR__ . '/ticketController.php' );
+include( __DIR__ . '/apiController.php' );
+include( __DIR__ . '/notificationController.php' );
+include( __DIR__ . '/emailController.php' );
+include( __DIR__ . '/logController.php' );
+include( __DIR__ . '/productsController.php' );
+include( __DIR__ . '/couponController.php' );
+include( __DIR__ . '/packageController.php' );
+require_once __DIR__ . '/../includes/reports/loader.php';
+include( __DIR__ . '/updateController.php' );
+include( __DIR__ . '/authController.php' );
+include( __DIR__ . '/currencyController.php' );
+include( __DIR__ . '/priceController.php' );
+include( __DIR__ . '/queueController.php' );
+include( __DIR__ . '/cancelController.php' );
+include( __DIR__ . '/maintenanceController.php' );
+include( __DIR__ . '/tagController.php' );
+include( __DIR__ . '/widgetController.php' );
+include( __DIR__ . '/tfaController.php' );
+include( __DIR__ . '/databaseManager.php' );
+include( __DIR__ . '/apiLoggerController.php' );
+include( __DIR__ . '/idempotencyController.php' );
+include( __DIR__ . '/refundServiceController.php' );
+include( __DIR__ . '/circuitBreakerController.php' );
+include( __DIR__ . '/servicePageController.php' );
+
+

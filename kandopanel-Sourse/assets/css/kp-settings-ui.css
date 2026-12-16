@@ -1,0 +1,760 @@
+/* ==========================================================================
+   Kandopanel settings UI — کارت‌ها، ردیف تنظیم، سوییچ، جستجو، نوار ذخیره
+   همه چیز زیر .samyar-settings محدود شده تا به جای دیگری از پنل وردپرس نخورد.
+   ========================================================================== */
+
+/* ---------- جستجوی داخل هر تب ---------- */
+.samyar-settings .kp-search-box {
+    position: relative;
+    margin: 16px 0 6px;
+}
+.samyar-settings .kp-search-box > [uk-icon] {
+    position: absolute;
+    top: 50%;
+    inset-inline-start: 12px;
+    transform: translateY(-50%);
+    color: #878D93;
+    pointer-events: none;
+}
+.samyar-settings .kp-search-box .uk-input {
+    padding-inline-start: 40px;
+    border-radius: 8px;
+}
+.samyar-settings .kp-no-result {
+    margin: 14px 0;
+    padding: 14px;
+    text-align: center;
+    color: #72777C;
+    background: #fafafc;
+    border: 1px dashed #d5d8de;
+    border-radius: 10px;
+}
+.samyar-settings .kp-no-result[hidden] {
+    display: none;
+}
+
+/* ---------- زیرتب‌ها ---------- */
+.samyar-settings .kp-tabs {
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+.samyar-settings .kp-tabs > * > a {
+    font-weight: 600;
+    text-transform: none;
+}
+.samyar-settings .kp-tabs > .uk-active > a {
+    color: #EF394E;
+    border-color: #EF394E;
+}
+.samyar-settings .kp-panes {
+    margin-top: 18px;
+    padding: 0;
+    list-style: none;
+}
+
+/* ---------- کارت ---------- */
+.samyar-settings .kp-card {
+    margin-bottom: 18px;
+    background: #fff;
+    border: 1px solid #e8e8ec;
+    border-radius: 10px;
+}
+.samyar-settings .kp-card-head {
+    padding: 14px 18px;
+    background: #fafafc;
+    border-bottom: 1px solid #f0f0f3;
+    border-radius: 10px 10px 0 0;
+}
+.samyar-settings .kp-card-title {
+    margin: 0;
+    padding-inline-start: 10px;
+    border-inline-start: 3px solid #EF394E;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.6;
+    color: #121116;
+}
+.samyar-settings .kp-card-desc {
+    margin: 6px 0 0;
+    font-size: 12px;
+    line-height: 1.9;
+    color: #72777C;
+}
+.samyar-settings .kp-card-body {
+    padding: 0 18px;
+}
+
+/* ---------- ردیف تنظیم: توضیح یک طرف، کنترل طرف دیگر ---------- */
+.samyar-settings .kp-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 360px);
+    gap: 24px;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid #f1f1f4;
+}
+.samyar-settings .kp-row:last-child {
+    border-bottom: 0;
+}
+.samyar-settings .kp-row--stack {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+}
+.samyar-settings .kp-row-label {
+    display: block;
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.8;
+    color: #121116;
+}
+.samyar-settings .kp-row-desc {
+    margin: 2px 0 0;
+    font-size: 12px;
+    line-height: 1.9;
+    color: #878D93;
+}
+.samyar-settings .kp-row-control {
+    display: flex;
+    justify-content: flex-end;
+    min-width: 0;
+}
+.samyar-settings .kp-row--stack .kp-row-control {
+    justify-content: stretch;
+}
+.samyar-settings .kp-row-control .uk-input,
+.samyar-settings .kp-row-control .uk-select,
+.samyar-settings .kp-row-control .uk-textarea,
+.samyar-settings .kp-row-control .samyar-upload-file-wrapper {
+    width: 100%;
+}
+.samyar-settings .kp-badge {
+    display: inline-block;
+    margin-inline-start: 6px;
+    padding: 0 8px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 18px;
+    color: #1e8e4e;
+    background: #e8f7ee;
+    border-radius: 9px;
+    vertical-align: middle;
+}
+
+/* ---------- سوییچ فعال/غیرفعال ---------- */
+.samyar-settings .kp-switch {
+    position: relative;
+    display: inline-block;
+    flex: 0 0 auto;
+    width: 44px;
+    height: 24px;
+    margin: 0;
+}
+.samyar-settings .kp-switch .kp-switch-input {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+.samyar-settings .kp-switch-ui {
+    position: absolute;
+    inset: 0;
+    background: #ccd0d6;
+    border-radius: 24px;
+    transition: background .2s;
+}
+.samyar-settings .kp-switch-ui::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    inset-inline-start: 3px;
+    width: 18px;
+    height: 18px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .25);
+    transition: inset-inline-start .2s;
+}
+.samyar-settings .kp-switch-input:checked + .kp-switch-ui {
+    background: #EF394E;
+}
+.samyar-settings .kp-switch-input:checked + .kp-switch-ui::before {
+    inset-inline-start: 23px;
+}
+.samyar-settings .kp-switch-input:focus-visible + .kp-switch-ui {
+    outline: 2px solid #EF394E;
+    outline-offset: 2px;
+}
+
+/* ---------- بخش پیشرفته (جمع‌شونده) ---------- */
+.samyar-settings .kp-advanced {
+    margin-top: 6px;
+}
+.samyar-settings .kp-advanced > summary {
+    position: relative;
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #121116;
+    cursor: pointer;
+    list-style: none;
+    border: 1px dashed #d5d8de;
+    border-radius: 10px;
+}
+.samyar-settings .kp-advanced > summary::-webkit-details-marker {
+    display: none;
+}
+.samyar-settings .kp-advanced > summary::after {
+    content: "▾";
+    position: absolute;
+    top: 50%;
+    inset-inline-end: 16px;
+    transform: translateY(-50%);
+    color: #878D93;
+    transition: transform .2s;
+}
+.samyar-settings .kp-advanced[open] > summary {
+    margin-bottom: 14px;
+    border-style: solid;
+    border-color: #e8e8ec;
+    background: #fafafc;
+}
+.samyar-settings .kp-advanced[open] > summary::after {
+    transform: translateY(-50%) rotate(180deg);
+}
+
+/* ---------- نمایش شرطی (وابسته به یک گزینه دیگر) ---------- */
+.samyar-settings .kp-dep-hidden {
+    display: none !important;
+}
+
+.samyar-settings .kp-card-dep-hidden {
+    display: none !important;
+}
+.samyar-settings .kp-searching .kp-card-dep-hidden {
+    display: block !important;
+}
+
+.samyar-settings .kp-extra:empty {
+    display: none;
+}
+
+/* ---------- حالت جستجو: همه زیرتب‌ها با هم، فقط موارد مطابق ---------- */
+.samyar-settings .kp-searching > .kp-tabs,
+.samyar-settings .kp-searching .kp-extra {
+    display: none;
+}
+.samyar-settings .kp-searching > .kp-panes > * {
+    display: block !important;
+}
+.samyar-settings .kp-searching .kp-dep-hidden {
+    display: grid !important;
+}
+.samyar-settings .kp-searching .kp-hide,
+.samyar-settings .kp-hide {
+    display: none !important;
+}
+
+/* ---------- نوار ذخیره چسبان ---------- */
+.samyar-settings .kp-savebar {
+    position: sticky;
+    bottom: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 24px;
+    padding: 12px 0;
+    background: rgba(255, 255, 255, .96);
+    border-top: 1px solid #e8e8ec;
+}
+.samyar-settings .kp-savebar-status {
+    font-size: 12px;
+    color: #878D93;
+}
+.samyar-settings .kp-savebar-status.is-dirty {
+    font-weight: 700;
+    color: #d97706;
+}
+.samyar-settings .kp-savebar-status.is-dirty::before,
+.samyar-settings .kp-savebar-status.is-saved::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-inline-end: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+.samyar-settings .kp-savebar-status.is-saved {
+    color: #1e8e4e;
+}
+
+/* ---------- ورودی + دکمه کنار هم / واحد کنار عدد / انتخاب رنگ ---------- */
+.samyar-settings .kp-inline {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+.samyar-settings .kp-inline .uk-input {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.samyar-settings .kp-inline .kp-status-text {
+    align-self: center;
+    font-size: 12px;
+}
+.samyar-settings .kp-row-control .uk-input {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.samyar-settings .kp-row-control .kp-unit {
+    align-self: center;
+    margin-inline-start: 8px;
+    font-size: 12px;
+    color: #878D93;
+    white-space: nowrap;
+}
+.samyar-settings .kp-row-control .wp-picker-container .wp-color-picker {
+    width: 90px;
+}
+
+/* ---------- Repeater cards (float buttons) ---------- */
+.samyar-settings .kp-card.samyar-item {
+    position: relative;
+}
+.samyar-settings .samyar-settings-content .kp-card.kp-collapsible {
+    padding-top: 0;
+}
+.samyar-settings .samyar-settings-content .kp-card.samyar-item .samyar-actions {
+    right: auto;
+    inset-inline-end: 14px;
+    top: 12px;
+    z-index: 2;
+}
+.samyar-settings .kp-repeater-empty {
+    margin: 0 0 14px;
+    font-size: 12px;
+    color: #878D93;
+}
+.samyar-settings .kp-repeater:has(> .kp-card) > .kp-repeater-empty {
+    display: none;
+}
+
+
+/* ---------- Collapsible repeater cards (accordion: float buttons, custom fonts, ...) ---------- */
+.samyar-settings .kp-card.kp-collapsible > .kp-card-head {
+    padding-inline-end: 80px;
+    cursor: pointer;
+    user-select: none;
+}
+.samyar-settings .kp-card.kp-collapsible .kp-collapse-toggle {
+    position: absolute;
+    inset-inline-end: 44px;
+    top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    color: #72777C;
+    pointer-events: none;
+    transition: transform 0.2s ease;
+    z-index: 2;
+}
+.samyar-settings .kp-card.kp-collapsible .kp-collapse-toggle svg {
+    width: 16px;
+    height: 16px;
+}
+.samyar-settings .kp-card.kp-collapsible.kp-collapsed .kp-card-body {
+    display: none;
+}
+.samyar-settings .kp-card.kp-collapsible.kp-collapsed > .kp-card-head {
+    border-bottom-color: transparent;
+    border-radius: 10px;
+}
+.samyar-settings .kp-card.kp-collapsible:not(.kp-collapsed) .kp-collapse-toggle {
+    transform: rotate(180deg);
+}
+
+/* سطل حذف آپلودرهای داخل ردیف تکرارشونده (نام فیلد با []) مثل آپلودر معمولی */
+.samyar-settings .samyar-upload-file-wrapper .kp-upload-clear {
+    position: absolute;
+    right: 5px;
+    top: 9px;
+    color: #E84393;
+}
+.samyar-settings .samyar-upload-file-wrapper .kp-upload-clear + .samyar-url {
+    right: 30px;
+}
+/* فاصلهٔ ردیف تکرارشونده وقتی داخل کارت است (متن «هنوز فونتی نیست» به لبهٔ هدر نچسبد) */
+.samyar-settings .kp-card-body > .kp-repeater {
+    padding-block: 14px;
+}
+
+/* ---------- Blocks, action rows, danger cards, status badge, help ---------- */
+.samyar-settings .kp-block {
+    padding-block: 14px;
+}
+.samyar-settings .kp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding-block: 14px;
+}
+.samyar-settings .kp-card-danger {
+    border-color: #f3c4ca;
+}
+.samyar-settings .kp-card-danger .kp-card-head {
+    background: #fff6f7;
+    border-bottom-color: #f8dde0;
+}
+.samyar-settings .kp-card-danger .kp-card-desc {
+    color: #8a4b52;
+}
+.samyar-settings .kp-status {
+    display: inline-block;
+    padding-block: 3px;
+    padding-inline: 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+}
+.samyar-settings .kp-status--ok {
+    background: #32cd32;
+}
+.samyar-settings .kp-status--off {
+    background: #878D93;
+}
+.samyar-settings .kp-sync-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff !important;
+}
+.samyar-settings .kp-sync-btn [uk-icon] {
+    color: #fff;
+}
+.samyar-settings .kp-faq > li {
+    margin-block-start: 10px;
+    padding: 10px;
+    border: 1px solid #e5eaf7;
+    border-radius: 5px;
+}
+.samyar-settings .kp-faq > li:first-child {
+    margin-block-start: 0;
+}
+.samyar-settings .kp-faq .uk-accordion-title {
+    font-size: .9rem;
+    text-decoration: none;
+}
+.samyar-settings .kp-code {
+    display: block;
+    padding: 8px 10px;
+    text-align: start;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- موبایل ---------- */
+@media (max-width: 782px) {
+    .samyar-settings .kp-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+    .samyar-settings .kp-row-control {
+        justify-content: flex-start;
+    }
+}
+
+/* SMS tab: provider-specific blocks are shown by admin-scripts.js for the selected sms-provider */
+.samyar-settings .farazsms,
+.samyar-settings .melipayamak,
+.samyar-settings .smsir {
+    display: none;
+}
+
+.samyar-settings .kp-sms-sample {
+    margin-block: 0 12px;
+}
+
+.samyar-settings .kp-row-control:has(> .kp-sms-sample) {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.samyar-settings .kp-sms-sample p {
+    margin: 0;
+}
+
+.samyar-settings .kp-sms-links {
+    padding-block: 0 12px;
+}
+
+.samyar-settings .kp-sms-links a {
+    color: #f56640;
+}
+
+/* Editor row (wp_editor) and its default-content preview */
+.samyar-settings .kp-editor {
+    width: 100%;
+    min-width: 0;
+}
+
+.samyar-settings .kp-preview {
+    margin-block-start: 10px;
+    background: #fafafc;
+    border: 1px dashed #d5d8de;
+    border-radius: 8px;
+}
+
+.samyar-settings .kp-preview > summary {
+    padding-block: 8px;
+    padding-inline: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #72777C;
+    cursor: pointer;
+}
+
+.samyar-settings .kp-preview-body {
+    padding-block: 10px;
+    padding-inline: 12px;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow: auto;
+    border-block-start: 1px solid #eee;
+}
+
+/* ==========================================================================
+   منوی دسته‌ای (۷ دسته‌ی تاشو) و جستجوی سراسری
+   ========================================================================== */
+.samyar-settings .samyar-side-menu .samyar-menu-search {
+    padding-block: 10px;
+}
+
+.samyar-settings .samyar-side-menu .kp-cat-item,
+.samyar-settings .samyar-side-menu .kp-gsearch {
+    margin: 0;
+    padding: 0; /* cancels the spacing uk-list-divider adds to list children */
+}
+
+.samyar-settings .samyar-side-menu .kp-cat > summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-block: 12px;
+    padding-inline: 10px;
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    color: #72777C;
+    transition: color 200ms;
+}
+
+.samyar-settings .samyar-side-menu .kp-cat > summary::-webkit-details-marker {
+    display: none;
+}
+
+.samyar-settings .samyar-side-menu .kp-cat > summary::marker {
+    content: "";
+}
+
+.samyar-settings .samyar-side-menu .kp-cat > summary:hover,
+.samyar-settings .samyar-side-menu .kp-cat[open] > summary {
+    color: #EF394E;
+}
+
+.samyar-settings .samyar-side-menu .kp-cat > summary:focus-visible {
+    outline: 2px solid #EF394E;
+    outline-offset: -2px;
+    border-radius: 6px;
+}
+
+.samyar-settings .samyar-side-menu .kp-cat-title {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+}
+
+.samyar-settings .samyar-side-menu .kp-cat-count {
+    flex: none;
+    min-inline-size: 20px;
+    padding-inline: 6px;
+    border-radius: 10px;
+    background: #eef0f3;
+    color: #72777C;
+    font-size: 11px;
+    line-height: 20px;
+    text-align: center;
+}
+
+/* chevron: a rotated corner, so it needs no direction logic */
+.samyar-settings .samyar-side-menu .kp-cat > summary::after {
+    content: "";
+    flex: none;
+    inline-size: 12px;
+    block-size: 12px;
+    margin-inline-start: 2px;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: transform 200ms;
+}
+
+.samyar-settings .samyar-side-menu .kp-cat[open] > summary::after {
+    transform: rotate(180deg);
+}
+
+.samyar-settings .samyar-side-menu .kp-cat-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.samyar-settings .samyar-side-menu .kp-cat-list > li + li {
+    border-block-start: 1px solid #eee;
+}
+
+.samyar-settings .samyar-side-menu .kp-cat-list .samyar-menu-item a {
+    padding-block: 12px;
+    padding-inline: 10px;
+}
+
+/* ---------- نتایج جستجوی سراسری (جای لیست منو) ---------- */
+.samyar-settings .samyar-side-menu .kp-gsearch {
+    display: none;
+}
+
+.samyar-settings .samyar-side-menu .kp-gs-active > .kp-cat-item {
+    display: none;
+}
+
+.samyar-settings .samyar-side-menu .kp-gs-active > .kp-gsearch {
+    display: block;
+}
+
+.samyar-settings .samyar-side-menu .kp-gsearch-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.samyar-settings .samyar-side-menu .kp-gs-link {
+    display: block;
+    padding-block: 10px;
+    padding-inline: 10px;
+    border-radius: 6px;
+    color: #121116;
+    text-decoration: none;
+    transition: background 200ms;
+}
+
+.samyar-settings .samyar-side-menu .kp-gs-link:hover,
+.samyar-settings .samyar-side-menu .kp-gs-link:focus {
+    background: #fff;
+    box-shadow: none;
+}
+
+.samyar-settings .samyar-side-menu .kp-gs-title {
+    display: block;
+    font-weight: 700;
+}
+
+.samyar-settings .samyar-side-menu .kp-gs-link:hover .kp-gs-title,
+.samyar-settings .samyar-side-menu .kp-gs-link:focus .kp-gs-title {
+    color: #EF394E;
+}
+
+.samyar-settings .samyar-side-menu .kp-gs-path {
+    display: block;
+    margin-block-start: 3px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #72777C;
+}
+
+.samyar-settings .samyar-side-menu .kp-gs-path > span {
+    unicode-bidi: isolate;
+}
+
+.samyar-settings .samyar-side-menu .kp-gs-sep {
+    display: inline-block;
+    margin-inline: 5px;
+    font-style: normal;
+}
+
+.samyar-settings .samyar-side-menu .kp-gs-empty {
+    padding: 14px;
+    text-align: center;
+    color: #72777C;
+    background: #fafafc;
+    border: 1px dashed #d5d8de;
+    border-radius: 10px;
+}
+
+/* ---------- هایلایت ۲ ثانیه‌ای مقصد جستجو ---------- */
+@keyframes kp-flash {
+    0%, 55% {
+        box-shadow: 0 0 0 3px rgba(239, 57, 78, .45), inset 0 0 0 999px rgba(239, 57, 78, .10);
+    }
+    100% {
+        box-shadow: 0 0 0 3px rgba(239, 57, 78, 0), inset 0 0 0 999px rgba(239, 57, 78, 0);
+    }
+}
+
+.samyar-settings .kp-flash {
+    border-radius: 8px;
+    animation: kp-flash 2s ease-out;
+}
+
+/* ---------- input-group: پیشوند/پسوند چسبیده به اینپوت (مثل بوت‌استرپ) ---------- */
+.samyar-settings .kp-input-group {
+    display: flex;
+    align-items: stretch;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+}
+.samyar-settings .kp-input-group .uk-input {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.samyar-settings .kp-input-group .kp-addon {
+    display: flex;
+    align-items: center;
+    padding-inline: 12px;
+    background: #f3f4f6;
+    border: 1px solid #e5e5e5;
+    color: #72777C;
+    font-size: 13px;
+    white-space: nowrap;
+}
+.samyar-settings .kp-input-group .kp-addon--post {
+    border-inline-start: 0;
+    border-start-end-radius: 4px;
+    border-end-end-radius: 4px;
+}
+.samyar-settings .kp-input-group .kp-addon--pre {
+    border-inline-end: 0;
+    border-start-start-radius: 4px;
+    border-end-start-radius: 4px;
+}
+.samyar-settings .kp-input-group:has(.kp-addon--post) .uk-input {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+}
+.samyar-settings .kp-input-group:has(.kp-addon--pre) .uk-input {
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+}

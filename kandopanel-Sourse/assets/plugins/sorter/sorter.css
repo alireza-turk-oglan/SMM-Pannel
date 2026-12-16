@@ -1,0 +1,261 @@
+/* File: /assets/css/samyar-sorter.css (Updated to show all controls on all devices) */
+
+#samyar-sorter-wrapper {
+    max-width: 900px;
+}
+
+.sortable-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sortable-item {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    margin-bottom: 8px;
+    border-radius: 4px;
+}
+
+/* Category Item Styling */
+.sortable-item.category-item {
+    background: #f8f9fa;
+    padding: 0;
+    border: 1px solid #ddd;
+}
+
+.category-item .item-header {
+    background: #e9ecef;
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.services-wrapper {
+    padding: 15px;
+}
+
+.services-title {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #555;
+}
+
+/* Service Item Styling */
+.service-item {
+    background: #fff;
+    padding: 8px 12px;
+    border: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.service-details {
+    flex-grow: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.item-title {
+    font-weight: 500;
+}
+
+.item-price {
+    font-size: 13px;
+    color: #2271b1;
+    font-weight: bold;
+    background: #f0f6fc;
+    padding: 2px 8px;
+    border-radius: 3px;
+    white-space: nowrap;
+}
+
+.no-services {
+    font-style: italic;
+    color: #888;
+    padding: 10px;
+}
+.no-services-li {
+    list-style: none;
+}
+
+/* --- Controls Styling --- */
+
+/* Desktop Drag Handle */
+.handle.desktop-handle {
+    cursor: move;
+    color: #888;
+}
+
+/* Controls Container (now always visible) */
+.mobile-controls {
+    display: flex; /* Always show the controls */
+    background: #f0f0f0;
+    padding: 8px;
+    gap: 5px;
+    align-items: center;
+    border-radius: 4px;
+}
+.category-item > .mobile-controls {
+    margin: 15px;
+    margin-top: 0;
+}
+.service-item .mobile-controls {
+    margin-left: auto;
+}
+
+.mobile-controls button {
+    cursor: pointer;
+    border: 1px solid #ccc;
+    background: #fff;
+    padding: 4px 8px;
+    min-width: 30px;
+    border-radius: 3px;
+}
+.mobile-controls .move-to-input {
+    width: 50px;
+    padding: 4px;
+    text-align: center;
+}
+
+/* Placeholder for Drag & Drop */
+.sortable-placeholder {
+    height: 45px;
+    background: #f0f6fc;
+    border: 2px dashed #7e8993;
+    margin-bottom: 8px;
+    border-radius: 4px;
+}
+
+/* Status Messages */
+#status-message {
+    padding: 10px 15px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    display: none;
+}
+#status-message.updating { background-color: #fff8e1; border-left: 4px solid #ffb300; }
+#status-message.success { background-color: #e8f5e9; border-left: 4px solid #4caf50; }
+#status-message.error { background-color: #ffebee; border-left: 4px solid #f44336; }
+
+/* --- Responsive Media Query for Mobile --- */
+@media (max-width: 782px) {
+    .service-item {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .service-details {
+        padding-bottom: 8px;
+    }
+    .service-item .mobile-controls {
+        border-top: 1px solid #ddd;
+        margin-left: 0;
+        padding-top: 10px;
+        justify-content: space-between;
+    }
+    .move-to-input { flex-grow: 1; }
+}
+
+/* Add this to the end of your samyar-sorter.css file */
+
+.sortable-item.is-moving {
+    background-color: #fffde7 !important; /* A light, noticeable yellow */
+    border-color: #fbc02d !important;   /* A matching border color */
+    transition: background-color 0.7s ease, border-color 0.7s ease; /* For a smooth fade-out effect */
+}
+
+/* Add these styles to the end of your sorter.css file */
+
+/* --- Accordion Styles --- */
+
+/* Global expand/collapse buttons */
+.global-controls {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    gap: 10px;
+}
+
+/* Toggle icon (+/-) in category header */
+.category-toggle-icon {
+    margin-left: auto; /* Pushes the icon to the far right */
+    cursor: pointer;
+    font-size: 20px;
+    color: #50575e;
+    padding: 5px;
+    border-radius: 50%;
+    transition: transform 0.2s ease-in-out;
+}
+
+.category-toggle-icon:hover {
+    background-color: rgba(0,0,0,0.05);
+    color: #007cba;
+}
+
+/* Hide the services wrapper when the category is collapsed */
+.category-item.collapsed .services-wrapper {
+    display: none;
+}
+
+/* Optional: Rotate the plus icon for a nice effect */
+.category-item:not(.collapsed) .category-toggle-icon {
+    transform: rotate(45deg);
+}
+
+/* Add this CSS to the end of your sorter.css file */
+
+/* Style for the order/sort number display */
+.item-order {
+    background-color: #f0f0f0;
+    color: #3c434a;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 7px;
+    border-radius: 3px;
+    border: 1px solid #dcdcde;
+    min-width: 18px;
+    text-align: center;
+    line-height: 1.5;
+    height: fit-content;
+}
+
+/* Specific alignment for service items */
+.service-item .item-order {
+    margin-right: 5px;
+}
+
+/* The drag handle, now works for both desktop and mobile */
+.handle.desktop-handle {
+    cursor: move;
+    color: #888;
+    touch-action: none; /* Helps improve touch interaction */
+}
+
+
+/* --- Responsive Media Query for Mobile --- */
+/* The rule for hiding the handle is now REMOVED from here */
+@media (max-width: 782px) {
+    .service-item {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .service-details {
+        padding-bottom: 8px;
+    }
+    .service-item .mobile-controls {
+        border-top: 1px solid #ddd;
+        margin-left: 0;
+        padding-top: 10px;
+        justify-content: space-between;
+    }
+    .move-to-input { flex-grow: 1; }
+}
+
+/* ... (بقیه کدهای CSS شما بدون تغییر باقی می‌مانند) ... */
