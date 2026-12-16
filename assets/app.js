@@ -86,3 +86,20 @@ document.addEventListener('submit',e=>{const b=e.target.querySelector('button[ty
   if(group.open)groups.forEach(other=>{if(other!==group)other.open=false;});
  }));
 })();
+
+
+// FAQ accordion: keep every item closed initially and allow only one open item.
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.faq-section').forEach(function (section) {
+    const items = section.querySelectorAll('details.faq-item');
+    items.forEach(function (item) {
+      item.removeAttribute('open');
+      item.addEventListener('toggle', function () {
+        if (!item.open) return;
+        items.forEach(function (other) {
+          if (other !== item && other.open) other.open = false;
+        });
+      });
+    });
+  });
+});
