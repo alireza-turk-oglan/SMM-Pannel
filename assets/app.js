@@ -67,3 +67,16 @@ document.addEventListener('submit',e=>{const b=e.target.querySelector('button[ty
   });
  }
 })();
+
+
+(function(){
+ document.querySelectorAll("[data-balance-open]").forEach(button=>button.addEventListener("click",()=>{
+  const dialog=document.getElementById(button.dataset.balanceOpen);
+  if(dialog){dialog.showModal();const input=dialog.querySelector("[name=amount]");if(input){input.value="";input.focus();}}
+ }));
+ document.querySelectorAll(".balance-dialog").forEach(dialog=>{
+  const close=dialog.querySelector(".balance-dialog-close");
+  if(close)close.addEventListener("click",()=>dialog.close());
+  dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
+ });
+})();
