@@ -174,5 +174,5 @@ document.addEventListener('DOMContentLoaded', function () {
  if(!list||!add)return;
  const bind=row=>{row.querySelector('.remove-trust-badge')?.addEventListener('click',()=>{if(list.querySelectorAll('.trust-badge-editor-row').length>1)row.remove();else{row.querySelectorAll('input,textarea').forEach(input=>{if(input.type==='checkbox')input.checked=true;else input.value='';});}});};
  list.querySelectorAll('.trust-badge-editor-row').forEach(bind);
- add.addEventListener('click',()=>{const row=list.querySelector('.trust-badge-editor-row')?.cloneNode(true);if(!row)return;row.querySelectorAll('input').forEach(input=>input.value='');list.append(row);bind(row);});
+ add.addEventListener('click',()=>{const row=list.querySelector('.trust-badge-editor-row')?.cloneNode(true);if(!row)return;row.querySelectorAll('input').forEach(input=>{if(input.type==='checkbox'){input.checked=true;input.name='badge_active['+list.querySelectorAll('.trust-badge-editor-row').length+']';}else input.value='';});row.querySelectorAll('textarea').forEach(area=>area.value='');list.append(row);bind(row);});
 })();
