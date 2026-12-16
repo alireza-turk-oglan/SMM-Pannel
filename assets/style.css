@@ -482,3 +482,11 @@ body:has(.status-update-form label) .status-update-form label select{
 .faq-admin-item .actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .faq-admin-item .actions form{display:block;margin:0}
 .faq-admin-item .danger{background:#fff0f1;color:#a33f4b;border:1px solid #f5dadd}
+
+
+/* Readable HTML source editor and formatting controls */
+.content-editor-form .html-source-editor{min-height:420px;tab-size:2;white-space:pre;overflow:auto;resize:vertical;padding:16px;border:1px solid var(--border,#d8dce3);border-radius:10px;background:#f8fafc;color:#172033;font-size:13px;line-height:1.9;direction:ltr;text-align:left;}
+.faq-editor-form .html-source-editor,.faq-admin-item .html-source-editor{min-height:150px;tab-size:2;white-space:pre;overflow:auto;resize:vertical;padding:12px;border:1px solid var(--border,#d8dce3);border-radius:10px;background:#f8fafc;color:#172033;font:13px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;direction:ltr;text-align:left;}
+.html-format-button{display:inline-flex!important;align-items:center;justify-content:center;align-self:flex-start;width:auto!important;margin:8px 0 0;padding:7px 12px!important;border:1px solid var(--border,#d8dce3)!important;border-radius:8px;background:#eef3fb!important;color:#29486f!important;font-size:12px;cursor:pointer;}
+.html-format-button:hover{background:#e2ebf8!important;}
+@media(max-width:600px){.content-editor-form .html-source-editor{min-height:320px;font-size:12px;}}
