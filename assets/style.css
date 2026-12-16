@@ -459,3 +459,26 @@ body:has(.status-update-form label) .status-update-form label select{
     width:230px;
   }
 }
+
+
+/* Legal content and FAQ editor */
+.legal-content{max-width:980px;margin-inline:auto}
+.legal-content .content-text{line-height:2.1;overflow-wrap:anywhere}
+.legal-content .content-text h2{margin:28px 0 10px;font-size:19px}
+.legal-content .content-text h2:first-child{margin-top:0}
+.legal-content .content-text h3{margin:22px 0 8px;font-size:16px}
+.legal-content .content-text p{margin:0 0 14px}
+.legal-content .content-text ul,.legal-content .content-text ol{padding-inline-start:24px}
+.faq-section{max-width:980px;margin:18px auto 0}
+.faq-section h2{margin:0 0 14px}
+.faq-item,.faq-admin-item{border:1px solid var(--border,#e5e7eb);border-radius:12px;padding:13px 15px;margin:10px 0;background:var(--panel,#fff)}
+.faq-item summary,.faq-admin-item summary{cursor:pointer;font-weight:700}
+.faq-item .content-text{padding-top:12px;line-height:2}
+.content-admin{max-width:1000px;margin-bottom:18px}
+.content-editor-form,.faq-editor-form{display:grid;gap:12px}
+.html-source-editor{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;direction:ltr;text-align:left;line-height:1.7;min-height:320px}
+.faq-editor-form{padding:14px;border:1px dashed var(--border,#d8dce3);border-radius:12px;margin:12px 0 18px}
+.faq-admin-item form{display:grid;gap:10px;margin-top:14px}
+.faq-admin-item .actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.faq-admin-item .actions form{display:block;margin:0}
+.faq-admin-item .danger{background:#fff0f1;color:#a33f4b;border:1px solid #f5dadd}
