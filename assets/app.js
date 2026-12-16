@@ -103,3 +103,23 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 });
+
+
+// HTML source formatting for legal content and FAQ editors.
+(function(){
+ const voidTags=new Set(['area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr']);
+ const blockTags=new Set(['address','article','aside','blockquote','body','caption','dd','details','dialog','div','dl','dt','fieldset','figcaption','figure','footer','form','h1','h2','h3','h4','h5','h6','header','hr','html','li','main','nav','ol','p','section','summary','table','tbody','td','tfoot','th','thead','tr','ul']);
+ function formatHtml(source){
+  const tokens=String(source||'').replace(/>\s*</g,'><').match(/<!--[\s\S]*?-->|<![^>]*>|<\?[\s\S]*?\?>|<[^>]+>|[^<]+/g)||[];
+  const out=[];let depth=0;
+  for(const raw of tokens){const token=raw.trim();if(!token)continue;
+   if(token.startsWith('</')){const name=(token.match(/^<\/\s*([\w:-]+)/)||[])[1]?.toLowerCase();if(name&&blockTags.has(name))depth=Math.max(0,depth-1);out.push('  '.repeat(depth)+token);continue;}
+   if(token.startsWith('<')){const name=(token.match(/^<\s*([\w:-]+)/)||[])[1]?.toLowerCase();out.push('  '.repeat(depth)+token);if(name&&blockTags.has(name)&&!voidTags.has(name)&&! /\/\s*>$/.test(token))depth++;continue;}
+   out.push('  '.repeat(depth)+token);
+  }
+  return out.join('\n');
+ }
+ document.querySelectorAll('.html-source-editor, .faq-editor-form textarea[name="answer"], .faq-admin-item textarea[name="answer"]').forEach(el=>{if(el.value.trim())el.value=formatHtml(el.value);});
+ document.querySelectorAll('[data-format-html]').forEach(button=>button.addEventListener('click',()=>{const area=button.closest('label')?.querySelector('textarea');if(!area)return;area.value=formatHtml(area.value);area.focus();}));
+ document.querySelectorAll('.html-source-editor, .faq-editor-form textarea[name="answer"], .faq-admin-item textarea[name="answer"]').forEach(area=>area.addEventListener('keydown',event=>{if(event.key==='Tab'){event.preventDefault();area.setRangeText('  ',area.selectionStart,area.selectionEnd,'end');}}));
+})();
