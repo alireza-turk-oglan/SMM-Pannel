@@ -36,6 +36,66 @@ function check_csrf(): void
         exit('درخواست نامعتبر است.');
     }
 }
+function login_attempt_hash(string $value): string
+{
+    global $config;
+    return hash_hmac('sha256', $value, (string)($config['db']['pass'] ?? ''));
+}
+function ensure_login_attempts_table(): void
+{
+    static $ready = false;
+    if ($ready) return;
+    db()->exec("CREATE TABLE IF NOT EXISTS login_attempts (
+        id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+        phone_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+        ip_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+        event_type VARCHAR(16) NOT NULL DEFAULT 'login',
+        attempted_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        PRIMARY KEY (id),
+        KEY idx_login_phone_time (phone_hash, attempted_at),
+        KEY idx_login_ip_time (ip_hash, attempted_at)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+    $ready = true;
+}
+function login_rate_limited(string $phone): bool
+{
+    ensure_login_attempts_table();
+    $phoneHash = login_attempt_hash($phone);
+    $ipHash = login_attempt_hash((string)($_SERVER['REMOTE_ADDR'] ?? 'unknown'));
+    $q = db()->prepare("SELECT COUNT(*) FROM login_attempts WHERE event_type='login' AND phone_hash=? AND attempted_at>=DATE_SUB(NOW(), INTERVAL 15 MINUTE)");
+    $q->execute([$phoneHash]);
+    $phoneAttempts = (int)$q->fetchColumn();
+    $q = db()->prepare("SELECT COUNT(*) FROM login_attempts WHERE event_type='login' AND ip_hash=? AND attempted_at>=DATE_SUB(NOW(), INTERVAL 15 MINUTE)");
+    $q->execute([$ipHash]);
+    $ipAttempts = (int)$q->fetchColumn();
+    return $phoneAttempts >= 5 || $ipAttempts >= 30;
+}
+function record_login_failure(string $phone): void
+{
+    ensure_login_attempts_table();
+    $q = db()->prepare("INSERT INTO login_attempts(phone_hash,ip_hash,event_type) VALUES(?,?,'login')");
+    $q->execute([
+        login_attempt_hash($phone),
+        login_attempt_hash((string)($_SERVER['REMOTE_ADDR'] ?? 'unknown'))
+    ]);
+    db()->exec('DELETE FROM login_attempts WHERE attempted_at<DATE_SUB(NOW(), INTERVAL 1 DAY)');
+}
+function clear_login_failures(string $phone): void
+{
+    ensure_login_attempts_table();
+    db()->prepare("DELETE FROM login_attempts WHERE event_type='login' AND phone_hash=?")->execute([login_attempt_hash($phone)]);
+}
+function otp_request_rate_limited(string $phone): bool
+{
+    ensure_login_attempts_table();
+    $ipHash = login_attempt_hash((string)($_SERVER['REMOTE_ADDR'] ?? 'unknown'));
+    $q = db()->prepare("SELECT COUNT(*) FROM login_attempts WHERE event_type='otp' AND ip_hash=? AND attempted_at>=DATE_SUB(NOW(), INTERVAL 1 HOUR)");
+    $q->execute([$ipHash]);
+    if ((int)$q->fetchColumn() >= 10) return true;
+    db()->prepare("INSERT INTO login_attempts(phone_hash,ip_hash,event_type) VALUES(?,?,'otp')")->execute([login_attempt_hash($phone), $ipHash]);
+    db()->exec('DELETE FROM login_attempts WHERE attempted_at<DATE_SUB(NOW(), INTERVAL 1 DAY)');
+    return false;
+}
 function user(): ?array
 {
     if (empty($_SESSION['uid'])) return null;
@@ -266,7 +326,7 @@ function layout(string $title, string $body): void
             $links .= '<details class="sidebar-group"' . (in_array($currentPage, $accountPages, true) ? ' open' : '') . '><summary>حساب کاربری</summary><a href="?p=dashboard">داشبورد</a><a href="?p=order">ثبت سفارش</a><a href="?p=orders">سفارش‌های من</a><a href="?p=charge">افزایش اعتبار</a><a href="?p=transactions">تراکنش‌ها</a><a href="?p=tickets">پشتیبانی</a><a href="?p=profile">پروفایل</a></details>';
         }
         if ($u['role'] === 'admin') $links .= '<details class="sidebar-group"' . (in_array($currentPage, $adminPages, true) ? ' open' : '') . '><summary>مدیریت پنل</summary><a href="?p=admin">پیشخوان مدیریت</a><a href="?p=admin-services">مدیریت خدمات</a><a href="?p=admin-categories">دسته‌بندی‌ها</a><a href="?p=admin-orders">مدیریت سفارش‌ها</a><a href="?p=admin-users">مدیریت کاربران و موجودی</a><a href="?p=admin-payments">پرداخت‌ها</a><a href="?p=admin-tickets">تیکت‌ها</a><a href="?p=admin-settings">تنظیمات سایت</a><a href="?p=admin-content">قوانین و سؤالات متداول</a><a href="?p=admin-site-profile">اطلاعات سایت و فوتر</a><a href="?p=admin-trust">نمادهای اعتماد</a><a href="?p=admin-sms">پیامک‌ها و IPPanel</a></details>';
-        $links .= '<a class="sidebar-logout" href="?p=logout">خروج</a>';
+        $links .= '<form method="post" action="?p=logout" class="sidebar-logout-form"><input type="hidden" name="_csrf" value="' . csrf() . '"><button type="submit" class="sidebar-logout">خروج</button></form>';
     } else {
         $links .= '<details class="sidebar-group"' . (in_array($currentPage, ['login', 'register', 'forgot-password'], true) ? ' open' : '') . '><summary>حساب کاربری</summary><a href="?p=login">ورود</a><a href="?p=register">ساخت حساب</a></details>';
     }
@@ -370,20 +430,50 @@ function render(): void
     if ($u && $u['role'] === 'admin' && in_array($p, ['order', 'orders', 'transactions', 'tickets', 'ticket'], true)) go('?p=admin-tickets');
     $body = '';
     if ($p === 'logout') {
-        session_destroy();
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            check_csrf();
+            $_SESSION = [];
+            if (ini_get('session.use_cookies')) {
+                $cookie = session_get_cookie_params();
+                setcookie(session_name(), '', time() - 42000, $cookie['path'], $cookie['domain'], $cookie['secure'], $cookie['httponly']);
+            }
+            session_destroy();
+        }
         go('./');
     }
     if ($p === 'login' && $_SERVER['REQUEST_METHOD'] === 'POST') {
         check_csrf();
         $identityPhone = normalize_phone(trim((string)($_POST['phone'] ?? '')));
+        try {
+            if (login_rate_limited($identityPhone)) {
+                flash('تعداد تلاش‌های ورود بیش از حد مجاز است. ۱۵ دقیقه دیگر دوباره تلاش کنید.');
+                go('?p=login');
+            }
+        } catch (Throwable $securityError) {
+            error_log('Login rate limiter unavailable: ' . $securityError->getMessage());
+            http_response_code(503);
+            exit('ورود موقتاً در دسترس نیست. لطفاً بعداً دوباره تلاش کنید.');
+        }
         $q = db()->prepare('SELECT id,password,active FROM users WHERE phone=? LIMIT 1');
         $q->execute([$identityPhone]);
         $x = $q->fetch();
         $stored = $x ? (str_starts_with($x['password'], '$wp$') ? substr($x['password'], 3) : $x['password']) : '';
         if ($x && $x['active'] && password_verify($_POST['password'] ?? '', $stored)) {
+            try {
+                clear_login_failures($identityPhone);
+            } catch (Throwable $securityError) {
+                error_log('Could not clear login attempts: ' . $securityError->getMessage());
+            }
             session_regenerate_id(true);
             $_SESSION['uid'] = $x['id'];
             go('?p=dashboard');
+        }
+        try {
+            record_login_failure($identityPhone);
+        } catch (Throwable $securityError) {
+            error_log('Could not record login attempt: ' . $securityError->getMessage());
+            http_response_code(503);
+            exit('ورود موقتاً در دسترس نیست. لطفاً بعداً دوباره تلاش کنید.');
         }
         flash('اطلاعات ورود صحیح نیست.');
         go('?p=login');
@@ -402,6 +492,7 @@ function render(): void
         try {
             $q = db()->prepare('INSERT INTO users(name,email,username,password,phone) VALUES(?,?,?,?,?)');
             $q->execute([$name, $emailValue, $username, password_hash($pass, PASSWORD_DEFAULT), $phone]);
+            session_regenerate_id(true);
             $_SESSION['uid'] = (int)db()->lastInsertId();
             $newUserId = (int)$_SESSION['uid'];
             try {
@@ -428,6 +519,16 @@ function render(): void
             if (setting('ippanel_enabled') !== '1') {
                 flash('ارسال پیامک فعال نیست؛ ابتدا IPPanel را در تنظیمات مدیر فعال کنید.');
                 go('?p=forgot-password');
+            }
+            try {
+                if (otp_request_rate_limited($phone)) {
+                    flash('تعداد درخواست کد بازیابی از این اتصال بیش از حد مجاز است. یک ساعت دیگر دوباره تلاش کنید.');
+                    go('?p=forgot-password');
+                }
+            } catch (Throwable $securityError) {
+                error_log('OTP rate limiter unavailable: ' . $securityError->getMessage());
+                http_response_code(503);
+                exit('ارسال کد موقتاً در دسترس نیست. لطفاً بعداً دوباره تلاش کنید.');
             }
             $q = db()->prepare('SELECT id FROM users WHERE phone=? AND active=1 LIMIT 1');
             $q->execute([$phone]);
@@ -498,14 +599,18 @@ function render(): void
             try {
                 $q = db()->prepare('SELECT phone FROM users WHERE id=?');
                 $q->execute([(int)$_SESSION['reset_user_id']]);
-                $resetPhone = (string)$q->fetchColumn();
-                $resetPattern = trim(setting('sms_pattern_new_password'));
-                if ($resetPattern !== '' && $resetPhone !== '') ippanel_send_pattern('+98' . substr(normalize_phone($resetPhone), 1), $resetPattern, ['new-password' => $pass]);
+                $resetPhone = normalize_phone((string)$q->fetchColumn());
+                if (setting('ippanel_enabled') === '1' && $resetPhone !== '') {
+                    $smsResult = ippanel_send('+98' . substr($resetPhone, 1), 'رمز عبور حساب ترک سرویس با موفقیت تغییر کرد. اگر شما این تغییر را انجام نداده‌اید، با پشتیبانی تماس بگیرید.');
+                    $messageId = $smsResult['data']['message_outbox_ids'][0] ?? null;
+                    sms_log($resetPhone, 'password_reset_notice', 'sent', $messageId ? (string)$messageId : null);
+                }
             } catch (Throwable $smsError) {
-                sms_log((string)($_SESSION['reset_phone'] ?? ''), 'password_reset_pattern', 'failed', null, $smsError->getMessage());
+                sms_log((string)($_SESSION['reset_phone'] ?? ''), 'password_reset_notice', 'failed', null, $smsError->getMessage());
             }
             db()->prepare('UPDATE password_reset_otps SET consumed_at=NOW() WHERE id=?')->execute([(int)$_SESSION['reset_otp_id']]);
             unset($_SESSION['reset_user_id'], $_SESSION['reset_otp_id'], $_SESSION['reset_verified_until'], $_SESSION['reset_phone']);
+            session_regenerate_id(true);
             flash('رمز عبور با موفقیت تغییر کرد؛ وارد حساب شوید.');
             go('?p=login');
         }
@@ -1199,7 +1304,7 @@ function render(): void
         $settings = [];
         foreach ($q->fetchAll() as $r) $settings[$r['setting_key']] = $r['setting_value'];
         $tokenSaved = trim((string)($settings['ippanel_token'] ?? '')) !== '';
-        $body = '<section class="panel admin-settings-panel"><h1>تنظیمات سایت</h1><details class="settings-group" open><summary>تنظیمات عمومی</summary><form method="post"><input type="hidden" name="_csrf" value="' . csrf() . '"><label>عنوان سایت<input name="site_title" value="' . e($settings['site_title'] ?? ($config['app']['name'] ?? 'ترک سرویس')) . '" required></label><button>ذخیره تنظیمات عمومی</button></form></details><details class="settings-group"><summary>محتوای سایت</summary><form method="post"><input type="hidden" name="_csrf" value="' . csrf() . '"><label>متن درباره ما (HTML مجاز است)<textarea name="about_text" rows="8" dir="ltr">' . e($settings['about_text'] ?? '') . '</textarea></label><label>قوانین و مقررات (HTML مجاز است)<textarea name="rules_text" rows="16" dir="ltr" style="text-align:left">' . e($settings['rules_text'] ?? '') . '</textarea></label><p class="muted">تگ‌های HTML ساختاری و متنی مجاز هستند؛ اسکریپت و کدهای اجرایی حذف می‌شوند.</p><button>ذخیره محتوای سایت</button></form></details><details class="settings-group"><summary>محدودیت شارژ کیف پول</summary><form method="post"><input type="hidden" name="_csrf" value="' . csrf() . '"><label>حداقل مبلغ شارژ (تومان)<input type="text" name="wallet_min_charge" inputmode="numeric" autocomplete="off" data-money-input value="' . e(number_format((int)($settings['wallet_min_charge'] ?? '10000'))) . '" required></label><label>حداکثر مبلغ شارژ (تومان)<input type="text" name="wallet_max_charge" inputmode="numeric" autocomplete="off" data-money-input value="' . e(number_format((int)($settings['wallet_max_charge'] ?? '500000000'))) . '" required></label><p class="muted">حداکثر مبلغ باید برابر یا بیشتر از حداقل باشد. این محدودیت برای همه کاربران و هر دو درگاه اعمال می‌شود.</p><button>ذخیره محدودیت شارژ</button></form></details><details class="settings-group"><summary>تنظیمات پیامکی IPPanel</summary><form method="post"><input type="hidden" name="_csrf" value="' . csrf() . '"><label>توکن API (برای حفظ توکن فعلی خالی بگذارید)<small class="muted">' . ($tokenSaved ? 'توکن قبلاً ثبت شده است؛ برای حفظ آن این فیلد را خالی بگذارید.' : 'هنوز توکنی ثبت نشده است.') . '</small><input name="ippanel_token" type="password" autocomplete="new-password" placeholder="' . ($tokenSaved ? 'توکن ذخیره‌شده است' : 'توکن API را وارد کنید') . '"></label><label>شماره فرستنده<input name="ippanel_from_number" value="' . e($settings['ippanel_from_number'] ?? '') . '" required></label><label>آدرس API<input name="ippanel_base_url" type="url" value="' . e($settings['ippanel_base_url'] ?? '') . '" required></label><label class="settings-checkbox"><input style="width:auto" type="checkbox" name="ippanel_enabled" value="1" ' . (($settings['ippanel_enabled'] ?? '') === '1' ? 'checked' : '') . '> فعال‌سازی IPPanel</label><hr><h3>الگوهای تأیید و بازیابی رمز عبور</h3><label>کد الگوی تأیید پیامک<input name="sms_pattern_verification" dir="ltr" value="' . e($settings['sms_pattern_verification'] ?? '') . '" /></label><p class="muted">پارامتر اجباری پترن: verification-code</p><label>کد الگوی رمز عبور جدید<input name="sms_pattern_new_password" dir="ltr" value="' . e($settings['sms_pattern_new_password'] ?? '') . '" /></label><p class="muted">پارامتر اجباری پترن: new-password</p><h3>اعلان پیامکی مدیر</h3><label>شماره موبایل مدیر<input name="sms_admin_phone" type="tel" dir="ltr" value="' . e($settings['sms_admin_phone'] ?? '') . '" placeholder="0912..." /></label><p class="muted">کد پترن و پارامترها را دقیقاً مطابق پترن‌های ساخته‌شده در IPPanel وارد کنید. در مقدار پارامترها می‌توانید از متغیرهای داخل آکولاد استفاده کنید.</p><p class="muted">نام پارامترهای این پترن باید دقیقاً fullname و mobile-number باشد.</p><label>کد پترن ثبت‌نام<input name="sms_pattern_register" dir="ltr" value="' . e($settings['sms_pattern_register'] ?? '') . '" /></label><label>پارامترهای ثبت‌نام (JSON)<textarea name="sms_params_register" dir="ltr" rows="3">' . e($settings['sms_params_register'] ?? '') . '</textarea></label><p class="muted">نام پارامترهای این پترن باید دقیقاً order-id، service-name، quantity و amount باشد.</p><label>کد پترن سفارش جدید<input name="sms_pattern_order" dir="ltr" value="' . e($settings['sms_pattern_order'] ?? '') . '" /></label><label>پارامترهای سفارش (JSON)<textarea name="sms_params_order" dir="ltr" rows="4">' . e($settings['sms_params_order'] ?? '') . '</textarea></label><label>کد پترن تیکت جدید<input name="sms_pattern_ticket" dir="ltr" value="' . e($settings['sms_pattern_ticket'] ?? '') . '" /></label><label>پارامترهای تیکت (JSON)<textarea name="sms_params_ticket" dir="ltr" rows="4">' . e($settings['sms_params_ticket'] ?? '') . '</textarea></label><label>شناسه دفترچه IPPanel (خالی بماند تا خودکار ساخته شود)<input name="ippanel_phonebook_id" dir="ltr" value="' . e($settings['ippanel_phonebook_id'] ?? '') . '" /></label><button>ذخیره تنظیمات پیامک</button></form></details></section>';
+        $body = '<section class="panel admin-settings-panel"><h1>تنظیمات سایت</h1><details class="settings-group" open><summary>تنظیمات عمومی</summary><form method="post"><input type="hidden" name="_csrf" value="' . csrf() . '"><label>عنوان سایت<input name="site_title" value="' . e($settings['site_title'] ?? ($config['app']['name'] ?? 'ترک سرویس')) . '" required></label><button>ذخیره تنظیمات عمومی</button></form></details><details class="settings-group"><summary>محتوای سایت</summary><form method="post"><input type="hidden" name="_csrf" value="' . csrf() . '"><label>متن درباره ما (HTML مجاز است)<textarea name="about_text" rows="8" dir="ltr">' . e($settings['about_text'] ?? '') . '</textarea></label><label>قوانین و مقررات (HTML مجاز است)<textarea name="rules_text" rows="16" dir="ltr" style="text-align:left">' . e($settings['rules_text'] ?? '') . '</textarea></label><p class="muted">تگ‌های HTML ساختاری و متنی مجاز هستند؛ اسکریپت و کدهای اجرایی حذف می‌شوند.</p><button>ذخیره محتوای سایت</button></form></details><details class="settings-group"><summary>محدودیت شارژ کیف پول</summary><form method="post"><input type="hidden" name="_csrf" value="' . csrf() . '"><label>حداقل مبلغ شارژ (تومان)<input type="text" name="wallet_min_charge" inputmode="numeric" autocomplete="off" data-money-input value="' . e(number_format((int)($settings['wallet_min_charge'] ?? '10000'))) . '" required></label><label>حداکثر مبلغ شارژ (تومان)<input type="text" name="wallet_max_charge" inputmode="numeric" autocomplete="off" data-money-input value="' . e(number_format((int)($settings['wallet_max_charge'] ?? '500000000'))) . '" required></label><p class="muted">حداکثر مبلغ باید برابر یا بیشتر از حداقل باشد. این محدودیت برای همه کاربران و هر دو درگاه اعمال می‌شود.</p><button>ذخیره محدودیت شارژ</button></form></details><details class="settings-group"><summary>تنظیمات پیامکی IPPanel</summary><form method="post"><input type="hidden" name="_csrf" value="' . csrf() . '"><label>توکن API (برای حفظ توکن فعلی خالی بگذارید)<small class="muted">' . ($tokenSaved ? 'توکن قبلاً ثبت شده است؛ برای حفظ آن این فیلد را خالی بگذارید.' : 'هنوز توکنی ثبت نشده است.') . '</small><input name="ippanel_token" type="password" autocomplete="new-password" placeholder="' . ($tokenSaved ? 'توکن ذخیره‌شده است' : 'توکن API را وارد کنید') . '"></label><label>شماره فرستنده<input name="ippanel_from_number" value="' . e($settings['ippanel_from_number'] ?? '') . '" required></label><label>آدرس API<input name="ippanel_base_url" type="url" value="' . e($settings['ippanel_base_url'] ?? '') . '" required></label><label class="settings-checkbox"><input style="width:auto" type="checkbox" name="ippanel_enabled" value="1" ' . (($settings['ippanel_enabled'] ?? '') === '1' ? 'checked' : '') . '> فعال‌سازی IPPanel</label><hr><h3>الگوهای تأیید و بازیابی رمز عبور</h3><label>کد الگوی تأیید پیامک<input name="sms_pattern_verification" dir="ltr" value="' . e($settings['sms_pattern_verification'] ?? '') . '" /></label><p class="muted">پارامتر اجباری پترن: verification-code</p><p class="muted">برای امنیت، رمز جدید از طریق پیامک ارسال نمی‌شود؛ فقط اعلان تغییر رمز برای کاربر ارسال خواهد شد.</p><h3>اعلان پیامکی مدیر</h3><label>شماره موبایل مدیر<input name="sms_admin_phone" type="tel" dir="ltr" value="' . e($settings['sms_admin_phone'] ?? '') . '" placeholder="0912..." /></label><p class="muted">کد پترن و پارامترها را دقیقاً مطابق پترن‌های ساخته‌شده در IPPanel وارد کنید. در مقدار پارامترها می‌توانید از متغیرهای داخل آکولاد استفاده کنید.</p><p class="muted">نام پارامترهای این پترن باید دقیقاً fullname و mobile-number باشد.</p><label>کد پترن ثبت‌نام<input name="sms_pattern_register" dir="ltr" value="' . e($settings['sms_pattern_register'] ?? '') . '" /></label><label>پارامترهای ثبت‌نام (JSON)<textarea name="sms_params_register" dir="ltr" rows="3">' . e($settings['sms_params_register'] ?? '') . '</textarea></label><p class="muted">نام پارامترهای این پترن باید دقیقاً order-id، service-name، quantity و amount باشد.</p><label>کد پترن سفارش جدید<input name="sms_pattern_order" dir="ltr" value="' . e($settings['sms_pattern_order'] ?? '') . '" /></label><label>پارامترهای سفارش (JSON)<textarea name="sms_params_order" dir="ltr" rows="4">' . e($settings['sms_params_order'] ?? '') . '</textarea></label><label>کد پترن تیکت جدید<input name="sms_pattern_ticket" dir="ltr" value="' . e($settings['sms_pattern_ticket'] ?? '') . '" /></label><label>پارامترهای تیکت (JSON)<textarea name="sms_params_ticket" dir="ltr" rows="4">' . e($settings['sms_params_ticket'] ?? '') . '</textarea></label><label>شناسه دفترچه IPPanel (خالی بماند تا خودکار ساخته شود)<input name="ippanel_phonebook_id" dir="ltr" value="' . e($settings['ippanel_phonebook_id'] ?? '') . '" /></label><button>ذخیره تنظیمات پیامک</button></form></details></section>';
     } else {
         $body = '<section class="hero"><span class="eyebrow">پنل خدمات شبکه‌های اجتماعی</span><h1>خدمات فالوور و ممبر، ساده و سریع</h1><p>ثبت سفارش، پرداخت امن و پیگیری از پنل کاربری.</p><div class="actions"><a class="button" href="?p=services">مشاهده خدمات</a>' . ($u ? '' : '<a class="button secondary" href="?p=register">ساخت حساب</a><a class="button secondary" href="?p=login">ورود</a>') . '</div></section><h2>شروع سریع</h2><div class="cards"><div class="panel">خدمات متنوع شبکه‌های اجتماعی</div><div class="panel">پرداخت با زیبال و زرین‌پال</div><div class="panel">پشتیبانی تیکتی</div></div>';
     }
