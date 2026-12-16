@@ -323,3 +323,26 @@ select[dir="ltr"]{direction:ltr;text-align:left;}
 .admin-orders-panel th:last-child,.admin-orders-panel td:last-child{width:150px}
 .admin-tickets-panel th:last-child,.admin-tickets-panel td:last-child{width:64px;text-align:center}
 .admin-orders-panel .status-update-form{gap:4px}
+
+
+/* Standardize admin table density and avoid oversized empty columns */
+.tablewrap{min-width:0;max-width:100%}
+.tablewrap table{width:100%;table-layout:auto}
+.tablewrap th,.tablewrap td{padding:9px 10px;vertical-align:middle}
+.admin-orders-panel table{table-layout:auto}
+.admin-orders-panel th:first-child,.admin-orders-panel td:first-child{width:1%;white-space:nowrap}
+.admin-orders-panel th:nth-child(2),.admin-orders-panel td:nth-child(2){width:17%}
+.admin-orders-panel th:nth-child(3),.admin-orders-panel td:nth-child(3){width:auto}
+.admin-orders-panel th:nth-child(4),.admin-orders-panel td:nth-child(4){width:8%;white-space:nowrap}
+.admin-orders-panel th:nth-child(5),.admin-orders-panel td:nth-child(5){width:13%;white-space:nowrap}
+.admin-orders-panel th:nth-child(6),.admin-orders-panel td:nth-child(6){width:13%;white-space:nowrap}
+.admin-orders-panel th:last-child,.admin-orders-panel td:last-child{width:155px}
+.admin-orders-panel th,.admin-orders-panel td{padding:8px 9px}
+.admin-tickets-panel table{table-layout:auto}
+.admin-tickets-panel th:first-child,.admin-tickets-panel td:first-child{width:1%;white-space:nowrap}
+.admin-tickets-panel th:last-child,.admin-tickets-panel td:last-child{width:64px}
+@media(max-width:760px){
+ .tablewrap th,.tablewrap td{padding:7px 6px;font-size:12px}
+ .admin-orders-panel th:last-child,.admin-orders-panel td:last-child{width:135px}
+ .admin-orders-panel .status-update-form select{max-width:105px}
+}
