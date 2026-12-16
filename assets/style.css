@@ -490,3 +490,21 @@ body:has(.status-update-form label) .status-update-form label select{
 .html-format-button{display:inline-flex!important;align-items:center;justify-content:center;align-self:flex-start;width:auto!important;margin:8px 0 0;padding:7px 12px!important;border:1px solid var(--border,#d8dce3)!important;border-radius:8px;background:#eef3fb!important;color:#29486f!important;font-size:12px;cursor:pointer;}
 .html-format-button:hover{background:#e2ebf8!important;}
 @media(max-width:600px){.content-editor-form .html-source-editor{min-height:320px;font-size:12px;}}
+
+
+/* Live service search and order autocomplete */
+.services-search-label{display:block;max-width:560px;margin:12px 0 18px}
+.services-search-label input{background:#fff}
+.service-row[hidden]{display:none!important}
+.order-service-picker{position:relative;margin:14px 0}
+.order-service-picker>label{display:block;font-size:14px;color:#46516a;margin:0 0 6px}
+.order-service-picker>input{margin-top:0}
+.order-native-select{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;clip-path:inset(50%)!important}
+.service-search-results{position:absolute;z-index:30;top:100%;right:0;left:0;max-height:300px;overflow:auto;margin-top:5px;background:#fff;border:1px solid #dfe5ef;border-radius:12px;box-shadow:0 12px 30px #17243a20;padding:5px}
+.service-search-results[hidden]{display:none}
+.service-search-option{display:flex;width:100%;flex-direction:column;align-items:flex-start;gap:1px;padding:9px 12px;border:0;border-radius:8px;background:#fff;color:var(--ink);text-align:right;cursor:pointer}
+.service-search-option:hover,.service-search-option:focus{background:#f0f3ff;outline:0}
+.service-search-option strong{font-size:13px;font-weight:600}
+.service-search-option small{font-size:11px;color:var(--muted)}
+.service-search-empty{padding:12px;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:600px){.service-search-results{max-height:240px}}
