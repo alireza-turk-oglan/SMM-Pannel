@@ -68,13 +68,13 @@ if (!$p) {
 
 if ($p['status'] === 'paid') {
     flash('این پرداخت قبلاً تأیید شده است و اعتبار آن دوباره اضافه نمی‌شود.');
-    go('?p=dashboard');
+    go('./?p=dashboard');
 }
 if ($p['status'] !== 'initiated') {
     flash($p['status'] === 'failed'
         ? 'این تراکنش قبلاً ناموفق یا لغوشده ثبت شده است.'
         : 'وضعیت این تراکنش اجازه تأیید مجدد نمی‌دهد.');
-    go('?p=dashboard');
+    go('./?p=dashboard');
 }
 
 $gateway = (string)$p['gateway'];
@@ -154,4 +154,4 @@ if ($ok) {
         : 'اطلاعات بازگشت درگاه با تراکنش ثبت‌شده مطابقت ندارد.');
 }
 
-go('?p=dashboard');
+go('./?p=dashboard');
