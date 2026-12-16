@@ -315,12 +315,30 @@ function payment_request(string $gateway, int $amount, int $paymentId): array
         $merchant = $config['payments']['zarinpal']['merchant'];
         $url = 'https://api.zarinpal.com/pg/v4/payment/request.json';
         $payload = ['merchant_id' => $merchant, 'amount' => $amount * 10, 'currency' => 'IRR', 'callback_url' => $cb, 'description' => 'شارژ کیف پول'];
-    } else throw new RuntimeException('درگاه نامعتبر است');
+    } else {
+        throw new RuntimeException('درگاه نامعتبر است');
+    }
+
     $res = http_json($url, $payload);
     $code = (int)($res['result'] ?? $res['data']['code'] ?? 0);
-    if ($gateway === 'zibal' && $code === success_code('zibal')) return ['url' => 'https://gateway.zibal.ir/start/' . ($res['trackId'] ?? '')];
-    if ($gateway === 'zarinpal' && $code === 100) return ['url' => 'https://www.zarinpal.com/pg/StartPay/' . ($res['data']['authority'] ?? '')];
-    throw new RuntimeException('خطا در ایجاد تراکنش: ' . json_encode($res, JSON_UNESCAPED_UNICODE));
+
+    if ($gateway === 'zibal' && $code === success_code('zibal')) {
+        $trackId = (string)($res['trackId'] ?? '');
+        if ($trackId === '' || !ctype_digit($trackId)) {
+            throw new RuntimeException('شناسه پیگیری زیبال معتبر نیست.');
+        }
+        return ['url' => 'https://gateway.zibal.ir/start/' . $trackId, 'reference' => $trackId];
+    }
+
+    if ($gateway === 'zarinpal' && $code === 100) {
+        $authority = (string)($res['data']['authority'] ?? '');
+        if ($authority === '' || !preg_match('/^[A-Za-z0-9]+$/', $authority)) {
+            throw new RuntimeException('شناسه پرداخت زرین‌پال معتبر نیست.');
+        }
+        return ['url' => 'https://www.zarinpal.com/pg/StartPay/' . $authority, 'reference' => $authority];
+    }
+
+    throw new RuntimeException('خطا در ایجاد تراکنش درگاه پرداخت.');
 }
 function success_code($g): int
 {
@@ -577,6 +595,11 @@ function render(): void
             $_SESSION['pending_payment_id'] = $id;
             try {
                 $r = payment_request($gateway, $amount, $id);
+                $saved = db()->prepare("UPDATE payments SET reference=? WHERE id=? AND status='initiated'");
+                $saved->execute([$r['reference'], $id]);
+                if ($saved->rowCount() !== 1) {
+                    throw new RuntimeException('ذخیره شناسه پرداخت انجام نشد.');
+                }
                 go($r['url']);
             } catch (Throwable $e) {
                 db()->prepare("UPDATE payments SET status='failed' WHERE id=?")->execute([$id]);
