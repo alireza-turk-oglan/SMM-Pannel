@@ -316,3 +316,10 @@ select[dir="ltr"]{direction:ltr;text-align:left;}
   .status-update-form select{max-width:112px;font-size:11px}
   .icon-action-btn{flex-basis:30px;width:30px!important;height:30px;min-width:30px}
 }
+
+.admin-orders-panel .tablewrap,.admin-tickets-panel .tablewrap{width:100%;max-width:100%;overflow-x:hidden}
+.admin-orders-panel table,.admin-tickets-panel table{width:100%;table-layout:fixed}
+.admin-orders-panel th,.admin-orders-panel td,.admin-tickets-panel th,.admin-tickets-panel td{min-width:0;padding:8px 5px;overflow-wrap:anywhere;word-break:break-word}
+.admin-orders-panel th:last-child,.admin-orders-panel td:last-child{width:150px}
+.admin-tickets-panel th:last-child,.admin-tickets-panel td:last-child{width:64px;text-align:center}
+.admin-orders-panel .status-update-form{gap:4px}
