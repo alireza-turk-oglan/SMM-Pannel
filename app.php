@@ -62,10 +62,10 @@ function login_rate_limited(string $phone): bool
     ensure_login_attempts_table();
     $phoneHash = login_attempt_hash($phone);
     $ipHash = login_attempt_hash((string)($_SERVER['REMOTE_ADDR'] ?? 'unknown'));
-    $q = db()->prepare('SELECT COUNT(*) FROM login_attempts WHERE event_type='login' AND phone_hash=? AND attempted_at>=DATE_SUB(NOW(), INTERVAL 15 MINUTE)');
+    $q = db()->prepare("SELECT COUNT(*) FROM login_attempts WHERE event_type='login' AND phone_hash=? AND attempted_at>=DATE_SUB(NOW(), INTERVAL 15 MINUTE)");
     $q->execute([$phoneHash]);
     $phoneAttempts = (int)$q->fetchColumn();
-    $q = db()->prepare('SELECT COUNT(*) FROM login_attempts WHERE event_type='login' AND ip_hash=? AND attempted_at>=DATE_SUB(NOW(), INTERVAL 15 MINUTE)');
+    $q = db()->prepare("SELECT COUNT(*) FROM login_attempts WHERE event_type='login' AND ip_hash=? AND attempted_at>=DATE_SUB(NOW(), INTERVAL 15 MINUTE)");
     $q->execute([$ipHash]);
     $ipAttempts = (int)$q->fetchColumn();
     return $phoneAttempts >= 5 || $ipAttempts >= 30;
@@ -73,7 +73,7 @@ function login_rate_limited(string $phone): bool
 function record_login_failure(string $phone): void
 {
     ensure_login_attempts_table();
-    $q = db()->prepare('INSERT INTO login_attempts(phone_hash,ip_hash,event_type) VALUES(?,?,'login')');
+    $q = db()->prepare("INSERT INTO login_attempts(phone_hash,ip_hash,event_type) VALUES(?,?,'login')");
     $q->execute([
         login_attempt_hash($phone),
         login_attempt_hash((string)($_SERVER['REMOTE_ADDR'] ?? 'unknown'))
