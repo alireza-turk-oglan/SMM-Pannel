@@ -5,6 +5,9 @@ session_start();
 require __DIR__ . '/app.php';
 
 $id = (int)($_GET['id'] ?? 0);
+// بعضی مسیرهای بازگشت درگاه پارامترهای query را کامل حفظ نمی‌کنند؛ شناسه نشست پرداخت پشتیبان است.
+if ($id <= 0) $id = (int)($_SESSION['pending_payment_id'] ?? 0);
+if ($id > 0) unset($_SESSION['pending_payment_id']);
 if ($id <= 0) {
     http_response_code(400);
     exit('شناسه تراکنش نامعتبر است.');
