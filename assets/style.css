@@ -304,3 +304,15 @@ select[dir="ltr"]{direction:ltr;text-align:left;}
 
 /* Compact, responsive profile and admin ticket forms */
 .profile-panel{max-width:1000px;margin-inline:auto}.profile-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}.profile-card{min-width:0;padding:18px;border:1px solid var(--border,#e5e7eb);border-radius:14px;background:var(--panel,#fff)}.profile-card h3{margin:0 0 16px}.profile-main-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:end}.profile-main-form>label,.profile-main-form>button{min-width:0;margin:0}.profile-main-form>button{grid-column:1/-1;justify-self:start}.profile-phone{display:block;direction:ltr;text-align:right;padding:10px 12px;border:1px solid var(--border,#e5e7eb);border-radius:9px;margin-top:7px}.profile-card form{display:grid;gap:12px}.profile-card form label{margin:0}.profile-card form button{justify-self:start}.admin-ticket-create{padding:18px;margin:16px 0 22px;border:1px solid var(--border,#e5e7eb);border-radius:14px}.admin-ticket-create h3{margin:0 0 14px}.admin-ticket-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.admin-ticket-create label{margin:0 0 12px}@media(max-width:700px){.profile-layout{grid-template-columns:1fr}.profile-main-form,.admin-ticket-fields{grid-template-columns:1fr}}
+
+/* Compact icon-only actions in admin order and ticket tables */
+.status-update-form{display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap}
+.status-update-form select{min-width:0;width:100%;max-width:145px;padding:7px 25px 7px 7px;font-size:12px}
+.icon-action-btn{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 34px;width:34px!important;height:34px;min-width:34px;padding:0!important;border:1px solid var(--line);border-radius:9px;background:#eef2ff;color:var(--blue);text-decoration:none!important;cursor:pointer}
+.icon-action-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ticket-action-btn{background:#eef7ff;color:#1769aa}
+#admin-orders .tablewrap,#admin-tickets .tablewrap{max-width:100%;overflow-x:hidden}
+@media(max-width:760px){
+  .status-update-form select{max-width:112px;font-size:11px}
+  .icon-action-btn{flex-basis:30px;width:30px!important;height:30px;min-width:30px}
+}
