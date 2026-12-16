@@ -21,29 +21,27 @@ session_set_cookie_params([
 session_start();
 require __DIR__ . '/app.php';
 
-// Gateways may not preserve query parameters already present in callbackUrl.
-// Zibal therefore receives our internal payment ID as orderId as well.
-$id = (int)($_GET['id'] ?? $_GET['payment_id'] ?? 0);
-$orderId = (string)($_GET['orderId'] ?? $_GET['order_id'] ?? '');
+// Zibal normally returns these fields in the query string. Accept POST as well,
+// and normalize parameter names because gateways/proxies may vary their casing.
+$callbackParams = array_change_key_case(array_merge($_GET, $_POST), CASE_LOWER);
+$id = (int)($callbackParams['id'] ?? $callbackParams['payment_id'] ?? 0);
+$orderId = (string)($callbackParams['orderid'] ?? $callbackParams['order_id'] ?? '');
+$track = (string)($callbackParams['trackid'] ?? '');
+$authority = (string)($callbackParams['authority'] ?? '');
+$callbackStatus = strtoupper((string)($callbackParams['status'] ?? ''));
+
 $gatewayReference = '';
 $callbackGateway = '';
 
-if (!empty($_GET['trackId'])) {
-    $candidate = (string)$_GET['trackId'];
-    if (ctype_digit($candidate)) {
-        $gatewayReference = $candidate;
-        $callbackGateway = 'zibal';
-    }
-} elseif (!empty($_GET['Authority'])) {
-    $candidate = (string)$_GET['Authority'];
-    if (preg_match('/^[A-Za-z0-9]+$/', $candidate)) {
-        $gatewayReference = $candidate;
-        $callbackGateway = 'zarinpal';
-    }
+if ($track !== '' && ctype_digit($track)) {
+    $gatewayReference = $track;
+    $callbackGateway = 'zibal';
+} elseif ($authority !== '' && preg_match('/^[A-Za-z0-9]+$/', $authority)) {
+    $gatewayReference = $authority;
+    $callbackGateway = 'zarinpal';
 }
 
-// Resolve Zibal's orderId to our local payment row if the callback URL's
-// original id parameter was not retained by the gateway.
+// Zibal sends our orderId back alongside trackId. It maps to the local payment ID.
 if ($id <= 0 && $orderId !== '' && ctype_digit($orderId)) {
     $lookup = db()->prepare("SELECT id FROM payments WHERE id=? AND gateway='zibal' LIMIT 1");
     $lookup->execute([(int)$orderId]);
@@ -55,7 +53,6 @@ if ($id <= 0 && $gatewayReference !== '' && $callbackGateway !== '') {
     $lookup->execute([$callbackGateway, $gatewayReference]);
     $id = (int)$lookup->fetchColumn();
 }
-
 if ($id <= 0) {
     http_response_code(400);
     exit('اطلاعات بازگشت درگاه کامل نیست؛ شناسه پرداخت پیدا نشد.');
@@ -87,7 +84,6 @@ $ok = false;
 $ref = '';
 
 if ($gateway === 'zibal') {
-    $track = (string)($_GET['trackId'] ?? '');
     if ($storedReference !== '' && $track !== '' && ctype_digit($track)
         && hash_equals($storedReference, $track)) {
         $r = http_json('https://gateway.zibal.ir/v1/verify', [
@@ -103,8 +99,7 @@ if ($gateway === 'zibal') {
 }
 
 if ($gateway === 'zarinpal') {
-    $authority = (string)($_GET['Authority'] ?? '');
-    $status = strtoupper((string)($_GET['Status'] ?? ''));
+    $status = $callbackStatus;
     if ($storedReference !== '' && $authority !== ''
         && hash_equals($storedReference, $authority) && $status === 'OK') {
         $r = http_json('https://api.zarinpal.com/pg/v4/payment/verify.json', [
@@ -151,9 +146,9 @@ if ($ok) {
     flash('پرداخت ناموفق بود یا توسط شما لغو شد. اگر وجه از حساب کسر شده، برای پیگیری با پشتیبانی تماس بگیرید.');
 } else {
     $cancelled = ($gateway === 'zarinpal'
-        && strtoupper((string)($_GET['Status'] ?? '')) === 'NOK'
+        && $callbackStatus === 'NOK'
         && $storedReference !== ''
-        && hash_equals($storedReference, (string)($_GET['Authority'] ?? '')));
+        && hash_equals($storedReference, $authority));
     flash($cancelled
         ? 'پرداخت لغو شد یا توسط شما تکمیل نشد. در صورت کسر وجه، وضعیت را از پشتیبانی درگاه پیگیری کنید.'
         : 'اطلاعات بازگشت درگاه با تراکنش ثبت‌شده مطابقت ندارد.');
