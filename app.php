@@ -12,9 +12,14 @@ function money($n):string{return number_format((float)$n,0,'.',',').' تومان
 function setting(string $key,string $default=''):string{try{$s=db()->prepare('SELECT setting_value FROM site_settings WHERE setting_key=?');$s->execute([$key]);$v=$s->fetchColumn();return $v===false?$default:(string)$v;}catch(Throwable $e){return $default;}}
 function safe_html(string $html):string{$html=preg_replace('~<(script|style|iframe|object|embed|svg|math)[^>]*>.*?</\\1>~is','',$html);$html=strip_tags($html,'<p><br><strong><b><em><i><u><ul><ol><li><h2><h3><h4><blockquote><a><table><thead><tbody><tr><th><td><hr><span><div>');$html=preg_replace('/<([a-z0-9]+)\\b[^>]*>/i','<$1>',$html);return $html;}
 function trust_badge_embed(string $code):string{
- $scripts=[]; $code=preg_replace_callback('~<script\\b([^>]*)>(?:\\s*</script>)?~is',function($m)use(&$scripts){
-  if(preg_match('~\\bsrc\\s*=\\s*(["\\\'])(https://trustseal\\.enamad\\.ir/[^"\\\']+)\\1~i',$m[1],$src)){
-   $scripts[]='<script src="'.e($src[2]).'" referrerpolicy="origin"></script>';
+ $scripts=[];$scriptHosts=['trustseal.enamad.ir','www.zarinpal.com','zarinpal.com'];
+ $code=preg_replace('~<style\\b[^>]*>.*?</style>~is','',$code);
+ $code=preg_replace_callback('~<script\\b([^>]*)>(?:\\s*</script>)?~is',function($m)use(&$scripts,$scriptHosts){
+  if(preg_match('~\\bsrc\\s*=\\s*(["\\\'])(https://[^"\\\']+)\\1~i',$m[1],$src)){
+   $host=strtolower((string)parse_url($src[2],PHP_URL_HOST));
+   if(in_array($host,$scriptHosts,true)&&strtolower((string)parse_url($src[2],PHP_URL_SCHEME))==='https'){
+    $scripts[]='<script src="'.e($src[2]).'" referrerpolicy="origin"></script>';
+   }
   }
   return '';
  },$code);
@@ -24,12 +29,17 @@ function trust_badge_embed(string $code):string{
   preg_match_all('~([a-zA-Z_:][-a-zA-Z0-9_:]*)\\s*=\\s*(["\\\'])(.*?)\\2~s',$m[2],$matches,PREG_SET_ORDER);
   foreach($matches as $attr){$name=strtolower($attr[1]);$value=html_entity_decode($attr[3],ENT_QUOTES|ENT_HTML5,'UTF-8');
    if(in_array($name,['src','href'],true)){
-    $host=parse_url($value,PHP_URL_HOST);
-    if(!is_string($host)||strtolower($host)!=='trustseal.enamad.ir'||strtolower((string)parse_url($value,PHP_URL_SCHEME))!=='https')continue;
+    $host=strtolower((string)parse_url($value,PHP_URL_HOST));
+    $scheme=strtolower((string)parse_url($value,PHP_URL_SCHEME));
+    $allowed=$name==='href'?['trustseal.enamad.ir','gateway.zibal.ir']:['trustseal.enamad.ir','zibal.ir','www.zibal.ir'];
+    if($scheme!=='https'||!in_array($host,$allowed,true))continue;
    }elseif($name==='target'&&$value!=='_blank')continue;
    elseif($name==='rel')$value='noopener noreferrer';
    elseif($name==='referrerpolicy'&&$value!=='origin')continue;
-   elseif($name==='alt'||$name==='title'){}
+   elseif($name==='style'){
+    $safe=[];foreach(explode(';',$value) as $declaration){if(!str_contains($declaration,':'))continue;[$property,$setting]=array_map('trim',explode(':',$declaration,2));$property=strtolower($property);if(!in_array($property,['height','width','max-height','max-width','margin','margin-left','margin-right','display','cursor'],true)||!preg_match('~^[a-zA-Z0-9.%\\s-]+$~',$setting))continue;$safe[]=$property.':'.$setting;}
+    if(!$safe)continue;$value=implode(';',$safe);
+   }elseif($name==='alt'||$name==='title'){}
    else continue;
    $attrs.=' '.$name.'="'.e($value).'"';
   }
