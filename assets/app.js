@@ -167,3 +167,12 @@ document.addEventListener('DOMContentLoaded', function () {
  if(initial){input.value=initial.dataset.name||initial.textContent;}
  if(!initial&&options.length===1){select.value=options[0].value;input.value=options[0].dataset.name||options[0].textContent;select.dispatchEvent(new Event('change',{bubbles:true}));}
 })();
+
+/* Dynamic trust-badge rows in site content settings */
+(function(){
+ const list=document.getElementById('trust-badge-editor-list'),add=document.getElementById('add-trust-badge');
+ if(!list||!add)return;
+ const bind=row=>{row.querySelector('.remove-trust-badge')?.addEventListener('click',()=>{if(list.querySelectorAll('.trust-badge-editor-row').length>1)row.remove();else row.querySelectorAll('input').forEach(input=>input.value='');});};
+ list.querySelectorAll('.trust-badge-editor-row').forEach(bind);
+ add.addEventListener('click',()=>{const row=list.querySelector('.trust-badge-editor-row')?.cloneNode(true);if(!row)return;row.querySelectorAll('input').forEach(input=>input.value='');list.append(row);bind(row);});
+})();
