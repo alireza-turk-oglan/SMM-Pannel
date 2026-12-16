@@ -346,3 +346,58 @@ select[dir="ltr"]{direction:ltr;text-align:left;}
  .admin-orders-panel th:last-child,.admin-orders-panel td:last-child{width:135px}
  .admin-orders-panel .status-update-form select{max-width:105px}
 }
+
+
+/* Soft, readable status badges across order and management tables */
+.status-badge{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  max-width:100%;
+  padding:5px 10px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:700;
+  line-height:1.6;
+  white-space:nowrap;
+  border:1px solid transparent;
+}
+.status-pending,.status-waiting,.status-initiated{
+  color:#946200;
+  background:#fff6dc;
+  border-color:#f3e5b7;
+}
+.status-processing,.status-answered,.status-sent,.status-queued{
+  color:#245f9c;
+  background:#eaf3ff;
+  border-color:#d5e6fb;
+}
+.status-completed,.status-paid{
+  color:#20734b;
+  background:#e9f7ef;
+  border-color:#d2eddd;
+}
+.status-partial{
+  color:#7050a1;
+  background:#f2edfb;
+  border-color:#e4daf5;
+}
+.status-canceled,.status-closed,.status-failed{
+  color:#a33f4b;
+  background:#fff0f1;
+  border-color:#f5dadd;
+}
+.status-refunded{
+  color:#526174;
+  background:#eef1f5;
+  border-color:#e0e5ec;
+}
+.admin-orders-panel th:nth-child(6),.admin-orders-panel td:nth-child(6){width:13%;white-space:nowrap}
+.admin-orders-panel th:nth-child(7),.admin-orders-panel td:nth-child(7){width:13%;white-space:nowrap}
+.admin-orders-panel th:last-child,.admin-orders-panel td:last-child{width:155px}
+@media(max-width:760px){
+  .status-badge{padding:4px 7px;font-size:11px}
+  .admin-orders-panel th:nth-child(6),.admin-orders-panel td:nth-child(6){width:105px}
+  .admin-orders-panel th:nth-child(7),.admin-orders-panel td:nth-child(7){width:105px}
+  .admin-orders-panel th:last-child,.admin-orders-panel td:last-child{width:135px}
+}
