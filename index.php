@@ -4,13 +4,20 @@ declare(strict_types=1);
 $configFile = __DIR__ . '/config.php';
 if (!is_file($configFile)) {
     http_response_code(500);
-    exit('ابتدا فایل config.example.php را به config.php تغییر نام دهید و اطلاعات هاست را در آن وارد کنید.');
+    exit('فایل config.php در سورس برنامه وجود ندارد. آخرین نسخه فایل‌های پروژه را کامل بارگذاری کنید.');
 }
 
-$config = require $configFile;
+try {
+    $config = require $configFile;
+} catch (Throwable $e) {
+    http_response_code(500);
+    error_log('Configuration loading failed: ' . $e->getMessage());
+    exit('بارگذاری تنظیمات ناموفق بود. فایل .env و مقادیر الزامی آن را بررسی کنید.');
+}
+
 if (!is_array($config) || empty($config['db']) || empty($config['app'])) {
     http_response_code(500);
-    exit('ساختار فایل config.php معتبر نیست.');
+    exit('ساختار تنظیمات برنامه معتبر نیست. فایل config.php و .env را بررسی کنید.');
 }
 
 date_default_timezone_set($config['app']['timezone'] ?? 'Asia/Tehran');
