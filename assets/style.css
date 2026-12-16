@@ -721,3 +721,40 @@ body:has(.phonebook-sync-form) .panel form:first-of-type>button:focus-visible,
     width:100%;
   }
 }
+
+/* Gentle page transitions without delaying navigation or adding JavaScript */
+@view-transition{navigation:auto;}
+::view-transition-old(root){
+  animation:page-fade-out 140ms ease-in both;
+}
+::view-transition-new(root){
+  animation:page-fade-in 200ms ease-out both;
+}
+@keyframes page-fade-out{
+  to{opacity:0;}
+}
+@keyframes page-fade-in{
+  from{opacity:.82;transform:translateY(5px);}
+  to{opacity:1;transform:translateY(0);}
+}
+/* Fallback for browsers without cross-document View Transitions */
+@supports not (view-transition-name:root){
+  body>main,
+  .app-shell main{
+    animation:content-enter 200ms ease-out both;
+  }
+}
+@keyframes content-enter{
+  from{opacity:.88;transform:translateY(5px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-old(root),
+  ::view-transition-new(root){
+    animation:none!important;
+  }
+  body>main,
+  .app-shell main{
+    animation:none!important;
+  }
+}
