@@ -123,3 +123,47 @@ document.addEventListener('DOMContentLoaded', function () {
  document.querySelectorAll('[data-format-html]').forEach(button=>button.addEventListener('click',()=>{const area=button.closest('label')?.querySelector('textarea');if(!area)return;area.value=formatHtml(area.value);area.focus();}));
  document.querySelectorAll('.html-source-editor, .faq-editor-form textarea[name="answer"], .faq-admin-item textarea[name="answer"]').forEach(area=>area.addEventListener('keydown',event=>{if(event.key==='Tab'){event.preventDefault();area.setRangeText('  ',area.selectionStart,area.selectionEnd,'end');}}));
 })();
+
+
+// Live filtering on the public services page and autocomplete on the order form.
+(function(){
+ const normalize=value=>String(value||'').toLocaleLowerCase('fa').replace(/[ي]/g,'ی').replace(/[ك]/g,'ک').trim();
+ const publicSearch=document.getElementById('services-search');
+ if(publicSearch){
+  const rows=Array.from(document.querySelectorAll('.service-row[data-service-search]'));
+  publicSearch.addEventListener('input',()=>{
+   const query=normalize(publicSearch.value);let shown=0;
+   rows.forEach(row=>{const match=normalize(row.dataset.serviceSearch).includes(query);row.hidden=!match;if(match)shown++;});
+   let empty=document.getElementById('services-search-empty');
+   if(!empty){empty=document.createElement('p');empty.id='services-search-empty';empty.className='service-search-empty';publicSearch.closest('label')?.parentNode?.insertBefore(empty,document.querySelector('.service-list')?.nextSibling);}
+   if(empty)empty.textContent=shown?'': 'خدمتی با این عبارت پیدا نشد.';
+   if(empty)empty.hidden=shown>0;
+  });
+ }
+ const input=document.getElementById('order-search'),category=document.getElementById('order-category'),select=document.getElementById('order-service'),results=document.getElementById('order-service-results');
+ if(!input||!category||!select||!results)return;
+ const options=Array.from(select.options).filter(option=>option.value);
+ const close=()=>{results.hidden=true;input.setAttribute('aria-expanded','false');};
+ const render=()=>{
+  const query=normalize(input.value),cat=category.value;
+  const matches=options.filter(option=>(cat==='0'||option.dataset.category===cat)&&(!query||normalize(option.dataset.name+' '+option.dataset.description).includes(query)));
+  results.replaceChildren();
+  if(!matches.length){const empty=document.createElement('div');empty.className='service-search-empty';empty.textContent='خدمتی با این عبارت پیدا نشد.';results.append(empty);}
+  else matches.slice(0,60).forEach(option=>{
+   const button=document.createElement('button');button.type='button';button.className='service-search-option';button.setAttribute('role','option');button.setAttribute('aria-selected',option.value===select.value?'true':'false');
+   const name=document.createElement('strong');name.textContent=option.dataset.name||option.textContent;
+   const meta=document.createElement('small');meta.textContent='حداقل '+Number(option.dataset.min||0).toLocaleString('fa-IR')+' · حداکثر '+Number(option.dataset.max||0).toLocaleString('fa-IR')+' · '+Number(option.dataset.price||0).toLocaleString('fa-IR')+' تومان برای هر ۱۰۰۰';
+   button.append(name,meta);button.addEventListener('click',()=>{select.value=option.value;select.dispatchEvent(new Event('change',{bubbles:true}));input.value=option.dataset.name||option.textContent;close();});results.append(button);
+  });
+  results.hidden=false;input.setAttribute('aria-expanded','true');
+ };
+ input.addEventListener('input',render);input.addEventListener('focus',render);
+ category.addEventListener('change',()=>{const chosen=options.find(option=>option.value===select.value);if(chosen&&(category.value==='0'||chosen.dataset.category===category.value))input.value=chosen.dataset.name||chosen.textContent;else input.value='';render();});
+ select.addEventListener('change',()=>{const chosen=options.find(option=>option.value===select.value);if(chosen)input.value=chosen.dataset.name||chosen.textContent;});
+ document.addEventListener('click',event=>{if(!event.target.closest('.order-service-picker'))close();});
+ input.addEventListener('keydown',event=>{if(event.key==='Escape')close();if(event.key==='ArrowDown'&&!results.hidden){event.preventDefault();results.querySelector('button')?.focus();}});
+ results.addEventListener('keydown',event=>{if(event.key==='Escape'){close();input.focus();}});
+ const initial=options.find(option=>option.selected&&option.value);
+ if(initial){input.value=initial.dataset.name||initial.textContent;}
+ if(!initial&&options.length===1){select.value=options[0].value;input.value=options[0].dataset.name||options[0].textContent;select.dispatchEvent(new Event('change',{bubbles:true}));}
+})();
