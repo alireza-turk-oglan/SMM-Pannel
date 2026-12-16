@@ -1,5 +1,8 @@
 -- افزونه‌های تکمیلی پنل مستقل ترک سرویس
--- این فایل را یک‌بار پس از بکاپ دیتابیس فعلی اجرا کنید.
+-- پیش از اجرا از دیتابیس نسخه پشتیبان تهیه کنید.
+ALTER TABLE users ADD COLUMN IF NOT EXISTS phone varchar(32) DEFAULT NULL AFTER email;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS phone_verified_at timestamp NULL DEFAULT NULL AFTER phone;
+
 CREATE TABLE IF NOT EXISTS site_settings (
   setting_key varchar(100) NOT NULL,
   setting_value longtext NOT NULL,
