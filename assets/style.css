@@ -508,3 +508,18 @@ body:has(.status-update-form label) .status-update-form label select{
 .service-search-option small{font-size:11px;color:var(--muted)}
 .service-search-empty{padding:12px;color:var(--muted);font-size:13px;text-align:center}
 @media(max-width:600px){.service-search-results{max-height:240px}}
+
+/* About page contact details and trust marks */
+.site-profile-editor{display:grid;gap:14px}
+.site-contact-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.trust-badge-editor-row{display:grid;grid-template-columns:1fr 2fr 2fr auto;gap:10px;align-items:end;padding:12px;border:1px solid var(--border,#e5e7eb);border-radius:10px;margin:10px 0}
+.trust-badge-editor-row label{min-width:0}
+.trust-badge-editor-row .remove-trust-badge{white-space:nowrap}
+.about-contact,.about-trust{margin-top:24px;padding-top:18px;border-top:1px solid var(--border,#e5e7eb)}
+.about-contact h2,.about-trust h2{font-size:18px;margin:0 0 12px}
+.about-contact-links{display:flex;gap:12px;flex-wrap:wrap}
+.about-contact-links a{display:inline-flex;padding:9px 13px;border:1px solid var(--border,#e5e7eb);border-radius:9px;text-decoration:none}
+.trust-badges{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.trust-badge{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:110px;max-width:180px;text-align:center;font-size:12px}
+.trust-badge img{display:block;max-width:140px;max-height:120px;object-fit:contain}
+@media(max-width:700px){.site-contact-fields{grid-template-columns:1fr}.trust-badge-editor-row{grid-template-columns:1fr}.trust-badge-editor-row .remove-trust-badge{justify-self:start}}
