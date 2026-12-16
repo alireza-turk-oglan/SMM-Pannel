@@ -84,7 +84,6 @@ $ok = false;
 $ref = '';
 
 if ($gateway === 'zibal') {
-    $track = $track;
     if ($storedReference !== '' && $track !== '' && ctype_digit($track)
         && hash_equals($storedReference, $track)) {
         $r = http_json('https://gateway.zibal.ir/v1/verify', [
@@ -100,7 +99,6 @@ if ($gateway === 'zibal') {
 }
 
 if ($gateway === 'zarinpal') {
-    $authority = $authority;
     $status = $callbackStatus;
     if ($storedReference !== '' && $authority !== ''
         && hash_equals($storedReference, $authority) && $status === 'OK') {
