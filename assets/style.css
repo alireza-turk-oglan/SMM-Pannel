@@ -297,3 +297,7 @@ input[name*="id" i],
 textarea[dir="ltr"],
 input[dir="ltr"],
 select[dir="ltr"]{direction:ltr;text-align:left;}
+
+/* HTML content editors use left-to-right code direction */
+.admin-settings-panel textarea[name="about_text"],
+.admin-settings-panel textarea[name="rules_text"]{direction:ltr;text-align:left;unicode-bidi:plaintext;font-family:Consolas,"Courier New",monospace;}
