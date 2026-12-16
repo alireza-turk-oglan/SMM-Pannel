@@ -330,7 +330,14 @@ function layout(string $title, string $body): void
     } else {
         $links .= '<details class="sidebar-group"' . (in_array($currentPage, ['login', 'register', 'forgot-password'], true) ? ' open' : '') . '><summary>حساب کاربری</summary><a href="?p=login">ورود</a><a href="?p=register">ساخت حساب</a></details>';
     }
-    echo '<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' . e($title) . '</title><link rel="preload" href="assets/fonts/Vazirmatn[wght].woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/style.css"></head><body><header><a class="brand" href="./">' . e($title) . '</a><div class="header-account"><span class="header-user">' . ($u ? e($u['name']) : 'پنل خدمات شبکه‌های اجتماعی') . '</span>' . ($u ? '<span class="header-wallet"><span>موجودی کیف پول</span><strong>' . money($u['balance']) . '</strong></span>' : '') . '</div></header><div class="app-shell"><aside class="sidebar"><div class="sidebar-title">منوی اصلی</div>' . $links . '</aside><main>' . ($msg ? '<div class="notice">' . e($msg) . '</div>' : '') . $body . '</main></div><footer><span>' . e(setting('site_copyright', 'تمامی حقوق محفوظ است · ترک سرویس')) . '</span></footer><script src="assets/app.js"></script></body></html>';
+    $assetVersion = static function (string $path): string {
+        $file = __DIR__ . '/' . $path;
+        return is_file($file) ? (string)filemtime($file) : '1';
+    };
+    $fontVersion = $assetVersion('assets/fonts/Vazirmatn[wght].woff2');
+    $styleVersion = $assetVersion('assets/style.css');
+    $scriptVersion = $assetVersion('assets/app.js');
+    echo '<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' . e($title) . '</title><link rel="preload" href="assets/fonts/Vazirmatn[wght].woff2?v=' . e($fontVersion) . '" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/style.css?v=' . e($styleVersion) . '"></head><body><header><a class="brand" href="./">' . e($title) . '</a><div class="header-account"><span class="header-user">' . ($u ? e($u['name']) : 'پنل خدمات شبکه‌های اجتماعی') . '</span>' . ($u ? '<span class="header-wallet"><span>موجودی کیف پول</span><strong>' . money($u['balance']) . '</strong></span>' : '') . '</div></header><div class="app-shell"><aside class="sidebar"><div class="sidebar-title">منوی اصلی</div>' . $links . '</aside><main>' . ($msg ? '<div class="notice">' . e($msg) . '</div>' : '') . $body . '</main></div><footer><span>' . e(setting('site_copyright', 'تمامی حقوق محفوظ است · ترک سرویس')) . '</span></footer><script src="assets/app.js?v=' . e($scriptVersion) . '" defer></script></body></html>';
 }
 function jalali_datetime($value): string
 {
