@@ -49,6 +49,7 @@ function ensure_login_attempts_table(): void
         id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
         phone_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
         ip_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+        event_type VARCHAR(16) NOT NULL DEFAULT 'login',
         attempted_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
         PRIMARY KEY (id),
         KEY idx_login_phone_time (phone_hash, attempted_at),
@@ -61,10 +62,10 @@ function login_rate_limited(string $phone): bool
     ensure_login_attempts_table();
     $phoneHash = login_attempt_hash($phone);
     $ipHash = login_attempt_hash((string)($_SERVER['REMOTE_ADDR'] ?? 'unknown'));
-    $q = db()->prepare('SELECT COUNT(*) FROM login_attempts WHERE phone_hash=? AND attempted_at>=DATE_SUB(NOW(), INTERVAL 15 MINUTE)');
+    $q = db()->prepare('SELECT COUNT(*) FROM login_attempts WHERE event_type='login' AND phone_hash=? AND attempted_at>=DATE_SUB(NOW(), INTERVAL 15 MINUTE)');
     $q->execute([$phoneHash]);
     $phoneAttempts = (int)$q->fetchColumn();
-    $q = db()->prepare('SELECT COUNT(*) FROM login_attempts WHERE ip_hash=? AND attempted_at>=DATE_SUB(NOW(), INTERVAL 15 MINUTE)');
+    $q = db()->prepare('SELECT COUNT(*) FROM login_attempts WHERE event_type='login' AND ip_hash=? AND attempted_at>=DATE_SUB(NOW(), INTERVAL 15 MINUTE)');
     $q->execute([$ipHash]);
     $ipAttempts = (int)$q->fetchColumn();
     return $phoneAttempts >= 5 || $ipAttempts >= 30;
@@ -72,7 +73,7 @@ function login_rate_limited(string $phone): bool
 function record_login_failure(string $phone): void
 {
     ensure_login_attempts_table();
-    $q = db()->prepare('INSERT INTO login_attempts(phone_hash,ip_hash) VALUES(?,?)');
+    $q = db()->prepare('INSERT INTO login_attempts(phone_hash,ip_hash,event_type) VALUES(?,?,'login')');
     $q->execute([
         login_attempt_hash($phone),
         login_attempt_hash((string)($_SERVER['REMOTE_ADDR'] ?? 'unknown'))
@@ -82,7 +83,17 @@ function record_login_failure(string $phone): void
 function clear_login_failures(string $phone): void
 {
     ensure_login_attempts_table();
-    db()->prepare('DELETE FROM login_attempts WHERE phone_hash=?')->execute([login_attempt_hash($phone)]);
+    db()->prepare("DELETE FROM login_attempts WHERE event_type='login' AND phone_hash=?")->execute([login_attempt_hash($phone)]);
+}
+function otp_request_rate_limited(string $phone): bool
+{
+    ensure_login_attempts_table();
+    $ipHash = login_attempt_hash((string)($_SERVER['REMOTE_ADDR'] ?? 'unknown'));
+    $q = db()->prepare("SELECT COUNT(*) FROM login_attempts WHERE event_type='otp' AND ip_hash=? AND attempted_at>=DATE_SUB(NOW(), INTERVAL 1 HOUR)");
+    $q->execute([$ipHash]);
+    if ((int)$q->fetchColumn() >= 10) return true;
+    db()->prepare("INSERT INTO login_attempts(phone_hash,ip_hash,event_type) VALUES(?,?,'otp')")->execute([login_attempt_hash($phone), $ipHash]);
+    return false;
 }
 function user(): ?array
 {
@@ -507,6 +518,16 @@ function render(): void
             if (setting('ippanel_enabled') !== '1') {
                 flash('ارسال پیامک فعال نیست؛ ابتدا IPPanel را در تنظیمات مدیر فعال کنید.');
                 go('?p=forgot-password');
+            }
+            try {
+                if (otp_request_rate_limited($phone)) {
+                    flash('تعداد درخواست کد بازیابی از این اتصال بیش از حد مجاز است. یک ساعت دیگر دوباره تلاش کنید.');
+                    go('?p=forgot-password');
+                }
+            } catch (Throwable $securityError) {
+                error_log('OTP rate limiter unavailable: ' . $securityError->getMessage());
+                http_response_code(503);
+                exit('ارسال کد موقتاً در دسترس نیست. لطفاً بعداً دوباره تلاش کنید.');
             }
             $q = db()->prepare('SELECT id FROM users WHERE phone=? AND active=1 LIMIT 1');
             $q->execute([$phone]);
