@@ -133,7 +133,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const rows=Array.from(document.querySelectorAll('.service-row[data-service-search]'));
   publicSearch.addEventListener('input',()=>{
    const query=normalize(publicSearch.value);let shown=0;
-   rows.forEach(row=>{const match=normalize(row.dataset.serviceSearch).includes(query);row.hidden=!match;if(match)shown++;});
+   rows.forEach(row=>{const serviceName=row.querySelector('.service-main h3')?.textContent||row.dataset.serviceSearch||'';const match=normalize(serviceName).includes(query);row.hidden=!match;if(match)shown++;});
    let empty=document.getElementById('services-search-empty');
    if(!empty){empty=document.createElement('p');empty.id='services-search-empty';empty.className='service-search-empty';publicSearch.closest('label')?.parentNode?.insertBefore(empty,document.querySelector('.service-list')?.nextSibling);}
    if(empty)empty.textContent=shown?'': 'خدمتی با این عبارت پیدا نشد.';
@@ -146,7 +146,7 @@ document.addEventListener('DOMContentLoaded', function () {
  const close=()=>{results.hidden=true;input.setAttribute('aria-expanded','false');};
  const render=()=>{
   const query=normalize(input.value),cat=category.value;
-  const matches=options.filter(option=>(cat==='0'||option.dataset.category===cat)&&(!query||normalize(option.dataset.name+' '+option.dataset.description).includes(query)));
+  const matches=options.filter(option=>(cat==='0'||option.dataset.category===cat)&&(!query||normalize(option.dataset.name||option.textContent).includes(query)));
   results.replaceChildren();
   if(!matches.length){const empty=document.createElement('div');empty.className='service-search-empty';empty.textContent='خدمتی با این عبارت پیدا نشد.';results.append(empty);}
   else matches.slice(0,60).forEach(option=>{
