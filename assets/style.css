@@ -429,3 +429,33 @@ select[dir="ltr"]{direction:ltr;text-align:left;}
   .status-update-form{gap:10px}
   .status-update-form label{flex-basis:100%}
 }
+
+
+/* Ticket status editor should stay compact instead of stretching across the panel */
+body:has(.status-update-form label) .status-update-form{
+  display:inline-flex;
+  width:fit-content;
+  max-width:100%;
+  align-items:flex-end;
+  flex-wrap:nowrap;
+  gap:12px;
+}
+body:has(.status-update-form label) .status-update-form label{
+  flex:0 1 230px;
+  width:230px;
+  max-width:calc(100vw - 120px);
+}
+body:has(.status-update-form label) .status-update-form label select{
+  width:100%;
+  max-width:100%;
+}
+@media(max-width:480px){
+  body:has(.status-update-form label) .status-update-form{
+    flex-wrap:wrap;
+    width:auto;
+  }
+  body:has(.status-update-form label) .status-update-form label{
+    flex:0 1 230px;
+    width:230px;
+  }
+}
