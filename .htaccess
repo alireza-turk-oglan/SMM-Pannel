@@ -1,7 +1,7 @@
 Options -Indexes
 
 # Never expose environment files, application configuration, logs, backups or database dumps.
-<FilesMatch "^(?:\.|config\.php|config\.example\.php|README\.md|.*\.(?:sql|log|bak|old|orig|ini|dist|swp))$">
+<FilesMatch "^(?:\..*|config\.php|config\.example\.php|README\.md|.*\.(?:sql|log|bak|old|orig|ini|dist|swp))$">
     Require all denied
 </FilesMatch>
 
