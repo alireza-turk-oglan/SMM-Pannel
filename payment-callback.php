@@ -21,9 +21,10 @@ session_set_cookie_params([
 session_start();
 require __DIR__ . '/app.php';
 
-// Prefer the internal payment ID. Some gateway integrations may return only
-// their own reference, so resolve that reference against the stored payment.
+// Gateways may not preserve query parameters already present in callbackUrl.
+// Zibal therefore receives our internal payment ID as orderId as well.
 $id = (int)($_GET['id'] ?? $_GET['payment_id'] ?? 0);
+$orderId = (string)($_GET['orderId'] ?? $_GET['order_id'] ?? '');
 $gatewayReference = '';
 $callbackGateway = '';
 
@@ -39,6 +40,14 @@ if (!empty($_GET['trackId'])) {
         $gatewayReference = $candidate;
         $callbackGateway = 'zarinpal';
     }
+}
+
+// Resolve Zibal's orderId to our local payment row if the callback URL's
+// original id parameter was not retained by the gateway.
+if ($id <= 0 && $orderId !== '' && ctype_digit($orderId)) {
+    $lookup = db()->prepare("SELECT id FROM payments WHERE id=? AND gateway='zibal' LIMIT 1");
+    $lookup->execute([(int)$orderId]);
+    $id = (int)$lookup->fetchColumn();
 }
 
 if ($id <= 0 && $gatewayReference !== '' && $callbackGateway !== '') {

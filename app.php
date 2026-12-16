@@ -310,7 +310,7 @@ function payment_request(string $gateway, int $amount, int $paymentId): array
     if ($gateway === 'zibal') {
         $merchant = $config['payments']['zibal']['merchant'];
         $url = 'https://gateway.zibal.ir/v1/request';
-        $payload = ['merchant' => $merchant, 'amount' => $amount * 10, 'callbackUrl' => $cb, 'description' => 'شارژ کیف پول'];
+        $payload = ['merchant' => $merchant, 'amount' => $amount * 10, 'callbackUrl' => $cb, 'orderId' => (string)$paymentId, 'description' => 'شارژ کیف پول'];
     } elseif ($gateway === 'zarinpal') {
         $merchant = $config['payments']['zarinpal']['merchant'];
         $url = 'https://api.zarinpal.com/pg/v4/payment/request.json';
