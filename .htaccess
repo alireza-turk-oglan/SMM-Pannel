@@ -1,39 +1,22 @@
 Options -Indexes
 
 # Never expose environment files, application configuration, logs, backups or database dumps.
-<FilesMatch "^(?:\..*|config\.php|config\.example\.php|README\.md|.*\.(?:sql|log|bak|old|orig|ini|dist|swp))$">
+<FilesMatch "^(?:\\..*|config\\.php|config\\.example\\.php|README\\.md|.*\\.(?:sql|log|bak|old|orig|ini|dist|swp))$">
     Require all denied
 </FilesMatch>
 
-# Basic browser-side security headers and long-lived caching for versioned static assets.
+# Basic browser-side security headers.
 <IfModule mod_headers.c>
     Header always set X-Content-Type-Options "nosniff"
     Header always set X-Frame-Options "SAMEORIGIN"
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
     Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
-    <FilesMatch "\.(?:css|js|woff2|png|jpg|jpeg|gif|svg|webp|ico)$">
-        Header set Cache-Control "public, max-age=31536000, immutable"
-    </FilesMatch>
-</IfModule>
-
-# Set a one-year expiry for static assets. Asset URLs include file modification versions.
-<IfModule mod_expires.c>
-    ExpiresActive On
-    ExpiresByType text/css "access plus 1 year"
-    ExpiresByType application/javascript "access plus 1 year"
-    ExpiresByType font/woff2 "access plus 1 year"
-    ExpiresByType image/png "access plus 1 year"
-    ExpiresByType image/jpeg "access plus 1 year"
-    ExpiresByType image/gif "access plus 1 year"
-    ExpiresByType image/svg+xml "access plus 1 year"
-    ExpiresByType image/webp "access plus 1 year"
-    ExpiresByType image/x-icon "access plus 1 year"
 </IfModule>
 
 # Redirect a bare trailing question mark (/?), keeping the clean home URL.
 <IfModule mod_rewrite.c>
 RewriteEngine On
-RewriteCond %{THE_REQUEST} \s/+[^\s?]*\?\s [NC]
+RewriteCond %{THE_REQUEST} \\s/+[^\\s?]*\\?\\s [NC]
 RewriteCond %{QUERY_STRING} ^$
 RewriteRule ^ %{REQUEST_URI} [R=301,L]
 </IfModule>
