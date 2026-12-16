@@ -261,3 +261,39 @@ footer{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap
 .settings-group>form{padding:16px;border-top:1px solid var(--line);}
 .settings-group .settings-checkbox{display:flex;align-items:center;gap:8px;}
 .settings-group .settings-checkbox input{margin:0;}
+
+
+/* Consistent RTL/LTR alignment for form controls */
+input,select,textarea{direction:rtl;text-align:right;}
+input[type="number"],
+input[type="tel"],
+input[type="email"],
+input[type="url"],
+input[type="password"],
+input[type="date"],
+input[type="datetime-local"],
+input[type="month"],
+input[type="time"],
+input[type="week"],
+input[inputmode="numeric"],
+input[inputmode="decimal"],
+input[name*="phone" i],
+input[name*="mobile" i],
+input[name*="email" i],
+input[name*="username" i],
+input[name*="token" i],
+input[name*="api" i],
+input[name*="url" i],
+input[name*="domain" i],
+input[name*="ip" i],
+input[name*="code" i],
+input[name*="amount" i],
+input[name*="price" i],
+input[name*="balance" i],
+input[name*="quantity" i],
+input[name*="min" i],
+input[name*="max" i],
+input[name*="id" i],
+textarea[dir="ltr"],
+input[dir="ltr"],
+select[dir="ltr"]{direction:ltr;text-align:left;}
