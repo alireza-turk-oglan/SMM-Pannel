@@ -1,13 +1,34 @@
 <?php
-$config = require __DIR__ . '/config.php';
+declare(strict_types=1);
+
+try {
+    $config = require __DIR__ . '/config.php';
+} catch (Throwable $e) {
+    error_log('Payment callback configuration failed: ' . $e->getMessage());
+    http_response_code(500);
+    exit('بارگذاری تنظیمات پرداخت ناموفق بود.');
+}
+
 date_default_timezone_set($config['app']['timezone'] ?? 'Asia/Tehran');
+$isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
+session_set_cookie_params([
+    'lifetime' => 0,
+    'path' => '/',
+    'secure' => (bool)($config['app']['session_secure'] ?? $isHttps),
+    'httponly' => true,
+    'samesite' => 'Lax'
+]);
 session_start();
 require __DIR__ . '/app.php';
 
 $id = (int)($_GET['id'] ?? 0);
-// بعضی مسیرهای بازگشت درگاه پارامترهای query را کامل حفظ نمی‌کنند؛ شناسه نشست پرداخت پشتیبان است.
-if ($id <= 0) $id = (int)($_SESSION['pending_payment_id'] ?? 0);
-if ($id > 0) unset($_SESSION['pending_payment_id']);
+// Some gateway returns may omit the query string; use the pending session ID as a fallback.
+if ($id <= 0) {
+    $id = (int)($_SESSION['pending_payment_id'] ?? 0);
+}
+if ($id > 0) {
+    unset($_SESSION['pending_payment_id']);
+}
 if ($id <= 0) {
     http_response_code(400);
     exit('شناسه تراکنش نامعتبر است.');
@@ -21,8 +42,6 @@ if (!$p) {
     exit('تراکنش پیدا نشد.');
 }
 
-// درگاه یا مرورگر ممکن است آدرس بازگشت را دوباره فراخوانی کند.
-// اگر قبلاً پرداخت ثبت شده، فقط پیام مناسب نمایش بده و هرگز کیف پول را دوباره شارژ نکن.
 if ($p['status'] === 'paid') {
     flash('این پرداخت قبلاً تأیید شده و اعتبار آن به کیف پول اضافه شده است.');
     go('?p=dashboard');
@@ -32,29 +51,37 @@ if ($p['status'] !== 'initiated') {
     go('?p=dashboard');
 }
 
-$gateway = $p['gateway'];
+$gateway = (string)$p['gateway'];
+$storedReference = (string)($p['reference'] ?? '');
+$verificationAttempted = false;
 $ok = false;
 $ref = '';
+
 if ($gateway === 'zibal') {
-    $track = (int)($_GET['trackId'] ?? 0);
-    if ($track > 0) {
+    $track = (string)($_GET['trackId'] ?? '');
+    if ($storedReference !== '' && $track !== '' && ctype_digit($track) && hash_equals($storedReference, $track)) {
         $r = http_json('https://gateway.zibal.ir/v1/verify', [
             'merchant' => $config['payments']['zibal']['merchant'],
-            'trackId' => $track
+            'trackId' => (int)$track
         ]);
-        $ok = (int)($r['result'] ?? 0) === 100;
+        $verificationAttempted = true;
+        $expectedAmount = (int)$p['amount'] * 10;
+        $verifiedAmount = (int)($r['amount'] ?? 0);
+        $ok = (int)($r['result'] ?? 0) === 100 && $verifiedAmount === $expectedAmount;
         $ref = (string)($r['refNumber'] ?? '');
     }
 }
+
 if ($gateway === 'zarinpal') {
     $authority = (string)($_GET['Authority'] ?? '');
     $status = strtoupper((string)($_GET['Status'] ?? ''));
-    if ($authority !== '' && $status === 'OK') {
+    if ($storedReference !== '' && $authority !== '' && hash_equals($storedReference, $authority) && $status === 'OK') {
         $r = http_json('https://api.zarinpal.com/pg/v4/payment/verify.json', [
             'merchant_id' => $config['payments']['zarinpal']['merchant'],
             'amount' => (int)$p['amount'] * 10,
             'authority' => $authority
         ]);
+        $verificationAttempted = true;
         $ok = (int)($r['data']['code'] ?? 0) === 100;
         $ref = (string)($r['data']['ref_id'] ?? '');
     }
@@ -64,7 +91,6 @@ if ($ok) {
     $pdo = db();
     $pdo->beginTransaction();
     try {
-        // شرط status و قفل تراکنش مانع شارژ دوباره در درخواست‌های هم‌زمان می‌شود.
         $lock = $pdo->prepare('SELECT status FROM payments WHERE id=? FOR UPDATE');
         $lock->execute([$id]);
         $currentStatus = $lock->fetchColumn();
@@ -85,8 +111,12 @@ if ($ok) {
         $pdo->rollBack();
         throw $e;
     }
-} else {
+} elseif ($verificationAttempted) {
     db()->prepare("UPDATE payments SET status='failed' WHERE id=? AND status='initiated'")->execute([$id]);
-    flash('پرداخت تأیید نشد یا بازگشت درگاه معتبر نبود. در صورت کسر وجه، وضعیت را از پشتیبانی درگاه پیگیری کنید.');
+    flash('پرداخت تأیید نشد. در صورت کسر وجه، وضعیت را از پشتیبانی درگاه پیگیری کنید.');
+} else {
+    // An unmatched or forged callback must never invalidate a pending payment.
+    flash('اطلاعات بازگشت درگاه با تراکنش ثبت‌شده مطابقت ندارد.');
 }
+
 go('?p=dashboard');

@@ -1,3 +1,11 @@
 /config.php
 /.env
+/.env.*
+!/.env.example
 /php-error.log
+*.log
+*.sql
+*.bak
+*.old
+*.orig
+*.swp
