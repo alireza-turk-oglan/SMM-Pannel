@@ -46,3 +46,29 @@ document.addEventListener('submit',e=>{const b=e.target.querySelector('button[ty
   dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
  });
 })();
+
+
+(function(){
+ const groups=Array.from(document.querySelectorAll('.sidebar-group'));
+ if(!groups.length)return;
+ const key='smm-sidebar-open-groups';
+ const name=g=>(g.querySelector('summary')?.textContent||'').trim();
+ let saved=null;
+ try{saved=JSON.parse(sessionStorage.getItem(key)||'null');}catch(e){}
+ if(Array.isArray(saved)){
+  groups.forEach(g=>{g.open=saved.includes(name(g));});
+ }
+ const persist=()=>{
+  const opened=groups.filter(g=>g.open).map(name);
+  try{sessionStorage.setItem(key,JSON.stringify(opened));}catch(e){}
+ };
+ groups.forEach(g=>{
+  g.addEventListener('toggle',persist);
+  g.querySelectorAll('a').forEach(link=>{
+   link.addEventListener('click',()=>{
+    g.open=true;
+    persist();
+   });
+  });
+ });
+})();
