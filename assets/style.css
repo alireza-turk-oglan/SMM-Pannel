@@ -243,3 +243,8 @@ footer{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap
 .auth-steps span{background:#f2f4f8;color:#8993a5;text-align:center;border-radius:8px;padding:8px 4px;font-size:11px;}
 .auth-steps span.active{background:#e9edff;color:var(--blue);font-weight:800;}
 @media(max-width:520px){.auth-panel{margin:14px auto;padding:17px}.auth-panel h1{font-size:19px}.auth-steps span{font-size:10px}}
+
+
+/* Hide the sidebar scrollbar while keeping the sidebar scrollable */
+.sidebar{scrollbar-width:none;-ms-overflow-style:none;}
+.sidebar::-webkit-scrollbar{display:none;width:0;height:0;}
