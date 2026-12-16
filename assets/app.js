@@ -78,3 +78,11 @@ document.addEventListener('submit',e=>{const b=e.target.querySelector('button[ty
   });
  });
 })();;
+
+
+(function(){
+ const groups=Array.from(document.querySelectorAll('.settings-group'));
+ groups.forEach(group=>group.addEventListener('toggle',()=>{
+  if(group.open)groups.forEach(other=>{if(other!==group)other.open=false;});
+ }));
+})();

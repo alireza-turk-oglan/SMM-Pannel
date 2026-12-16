@@ -248,3 +248,16 @@ footer{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap
 /* Hide the sidebar scrollbar while keeping the sidebar scrollable */
 .sidebar{scrollbar-width:none;-ms-overflow-style:none;}
 .sidebar::-webkit-scrollbar{display:none;width:0;height:0;}
+
+
+/* Collapsible administration settings sections */
+.admin-settings-panel{max-width:900px;margin:0 auto;}
+.admin-settings-panel>h1{margin-top:0;}
+.settings-group{border:1px solid var(--line);border-radius:12px;margin:12px 0;background:#fff;overflow:hidden;}
+.settings-group>summary{list-style:none;cursor:pointer;position:relative;padding:15px 16px;font-weight:800;color:var(--blue);background:#f7f8fc;}
+.settings-group>summary::-webkit-details-marker{display:none;}
+.settings-group>summary:after{content:'＋';position:absolute;left:16px;color:var(--muted);}
+.settings-group[open]>summary:after{content:'−';}
+.settings-group>form{padding:16px;border-top:1px solid var(--line);}
+.settings-group .settings-checkbox{display:flex;align-items:center;gap:8px;}
+.settings-group .settings-checkbox input{margin:0;}
