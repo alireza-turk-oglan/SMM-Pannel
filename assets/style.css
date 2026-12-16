@@ -401,3 +401,31 @@ select[dir="ltr"]{direction:ltr;text-align:left;}
   .admin-orders-panel th:nth-child(7),.admin-orders-panel td:nth-child(7){width:105px}
   .admin-orders-panel th:last-child,.admin-orders-panel td:last-child{width:135px}
 }
+
+
+/* Keep ticket status label, select, and submit button visually separated */
+.status-update-form{
+  display:flex;
+  align-items:flex-end;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.status-update-form label{
+  flex:1 1 190px;
+  min-width:0;
+  margin:0;
+}
+.status-update-form label select{
+  display:block;
+  width:100%;
+  max-width:none;
+  margin-top:7px;
+}
+.status-update-form button{
+  flex:0 0 auto;
+  margin:0 0 1px;
+}
+@media(max-width:480px){
+  .status-update-form{gap:10px}
+  .status-update-form label{flex-basis:100%}
+}
