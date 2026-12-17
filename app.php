@@ -59,31 +59,49 @@ function ensure_login_attempts_table(): void
 }
 function login_rate_limited(string $phone): bool
 {
-    ensure_login_attempts_table();
     $phoneHash = login_attempt_hash($phone);
     $ipHash = login_attempt_hash((string)($_SERVER['REMOTE_ADDR'] ?? 'unknown'));
-    $q = db()->prepare("SELECT COUNT(*) FROM login_attempts WHERE event_type='login' AND phone_hash=? AND attempted_at>=DATE_SUB(NOW(), INTERVAL 15 MINUTE)");
-    $q->execute([$phoneHash]);
-    $phoneAttempts = (int)$q->fetchColumn();
-    $q = db()->prepare("SELECT COUNT(*) FROM login_attempts WHERE event_type='login' AND ip_hash=? AND attempted_at>=DATE_SUB(NOW(), INTERVAL 15 MINUTE)");
-    $q->execute([$ipHash]);
-    $ipAttempts = (int)$q->fetchColumn();
-    return $phoneAttempts >= 5 || $ipAttempts >= 30;
+    try {
+        ensure_login_attempts_table();
+        $q = db()->prepare("SELECT COUNT(*) FROM login_attempts WHERE event_type='login' AND phone_hash=? AND attempted_at>=DATE_SUB(NOW(), INTERVAL 15 MINUTE)");
+        $q->execute([$phoneHash]);
+        $phoneAttempts = (int)$q->fetchColumn();
+        $q = db()->prepare("SELECT COUNT(*) FROM login_attempts WHERE event_type='login' AND ip_hash=? AND attempted_at>=DATE_SUB(NOW(), INTERVAL 15 MINUTE)");
+        $q->execute([$ipHash]);
+        $ipAttempts = (int)$q->fetchColumn();
+        return $phoneAttempts >= 5 || $ipAttempts >= 30;
+    } catch (Throwable $e) {
+        error_log('Database login limiter fallback: ' . $e->getMessage());
+        $now = time();
+        $_SESSION['_login_attempts'] = array_values(array_filter($_SESSION['_login_attempts'] ?? [], static fn($item) => is_array($item) && ($item['time'] ?? 0) >= $now - 900));
+        $phoneCount = count(array_filter($_SESSION['_login_attempts'], static fn($item) => ($item['phone'] ?? '') === $phoneHash));
+        return $phoneCount >= 5 || count($_SESSION['_login_attempts']) >= 30;
+    }
 }
 function record_login_failure(string $phone): void
 {
-    ensure_login_attempts_table();
-    $q = db()->prepare("INSERT INTO login_attempts(phone_hash,ip_hash,event_type) VALUES(?,?,'login')");
-    $q->execute([
-        login_attempt_hash($phone),
-        login_attempt_hash((string)($_SERVER['REMOTE_ADDR'] ?? 'unknown'))
-    ]);
-    db()->exec('DELETE FROM login_attempts WHERE attempted_at<DATE_SUB(NOW(), INTERVAL 1 DAY)');
+    $phoneHash = login_attempt_hash($phone);
+    $ipHash = login_attempt_hash((string)($_SERVER['REMOTE_ADDR'] ?? 'unknown'));
+    try {
+        ensure_login_attempts_table();
+        $q = db()->prepare("INSERT INTO login_attempts(phone_hash,ip_hash,event_type) VALUES(?,?,'login')");
+        $q->execute([$phoneHash, $ipHash]);
+        db()->exec('DELETE FROM login_attempts WHERE attempted_at<DATE_SUB(NOW(), INTERVAL 1 DAY)');
+    } catch (Throwable $e) {
+        error_log('Database login attempt recording fallback: ' . $e->getMessage());
+        $_SESSION['_login_attempts'][] = ['phone' => $phoneHash, 'ip' => $ipHash, 'time' => time()];
+    }
 }
 function clear_login_failures(string $phone): void
 {
-    ensure_login_attempts_table();
-    db()->prepare("DELETE FROM login_attempts WHERE event_type='login' AND phone_hash=?")->execute([login_attempt_hash($phone)]);
+    $phoneHash = login_attempt_hash($phone);
+    try {
+        ensure_login_attempts_table();
+        db()->prepare("DELETE FROM login_attempts WHERE event_type='login' AND phone_hash=?")->execute([$phoneHash]);
+    } catch (Throwable $e) {
+        error_log('Database login attempt cleanup fallback: ' . $e->getMessage());
+    }
+    $_SESSION['_login_attempts'] = array_values(array_filter($_SESSION['_login_attempts'] ?? [], static fn($item) => ($item['phone'] ?? '') !== $phoneHash));
 }
 function otp_request_rate_limited(string $phone): bool
 {
@@ -465,9 +483,7 @@ function render(): void
                 go('?p=login');
             }
         } catch (Throwable $securityError) {
-            error_log('Login rate limiter unavailable: ' . $securityError->getMessage());
-            http_response_code(503);
-            exit('ورود موقتاً در دسترس نیست. لطفاً بعداً دوباره تلاش کنید.');
+            error_log('Login rate limiter fallback: ' . $securityError->getMessage());
         }
         $q = db()->prepare('SELECT id,password,active FROM users WHERE phone=? LIMIT 1');
         $q->execute([$identityPhone]);
@@ -487,8 +503,6 @@ function render(): void
             record_login_failure($identityPhone);
         } catch (Throwable $securityError) {
             error_log('Could not record login attempt: ' . $securityError->getMessage());
-            http_response_code(503);
-            exit('ورود موقتاً در دسترس نیست. لطفاً بعداً دوباره تلاش کنید.');
         }
         flash('اطلاعات ورود صحیح نیست.');
         go('?p=login');
