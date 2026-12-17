@@ -30,5 +30,6 @@ jobs:
           exclude: |
             **/.git*
             **/.github/**
-            **/config.php
+            **/.env
+            **/.env.*
             **/SMM-Pannel.zip
