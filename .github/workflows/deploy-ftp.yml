@@ -1,3 +1,5 @@
+# @format
+
 name: Deploy to FTP
 
 on:
@@ -26,7 +28,7 @@ jobs:
           protocol: ftps
           port: 21
           local-dir: ./
-          server-dir: /home1/turkserv/tools.turk-service.ir/SMM-Pannel/
+          server-dir: ./
           exclude: |
             .git
             .git/**
