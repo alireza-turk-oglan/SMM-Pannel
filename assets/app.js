@@ -177,3 +177,35 @@ document.addEventListener('DOMContentLoaded', function () {
  add.addEventListener('click',()=>{const row=list.querySelector('.trust-badge-editor-row')?.cloneNode(true);if(!row)return;row.querySelectorAll('input').forEach(input=>{if(input.type==='checkbox'){input.checked=true;input.name='badge_active['+list.querySelectorAll('.trust-badge-editor-row').length+']';}else input.value='';});row.querySelectorAll('textarea').forEach(area=>area.value='');list.append(row);bind(row);});
  list.closest('form')?.addEventListener('submit',()=>{list.querySelectorAll('.trust-badge-editor-row').forEach((row,index)=>{const checkbox=row.querySelector('input[type="checkbox"][name^="badge_active"]');if(checkbox)checkbox.name='badge_active['+index+']';});});
 })();
+
+
+/* Mobile sidebar drawer controls */
+(function(){
+ const toggle=document.querySelector('.mobile-menu-toggle');
+ const sidebar=document.getElementById('mobile-sidebar');
+ const backdrop=document.querySelector('.sidebar-backdrop');
+ if(!toggle||!sidebar||!backdrop)return;
+ const isMobile=()=>window.matchMedia('(max-width: 850px)').matches;
+ const setOpen=open=>{
+  const active=Boolean(open)&&isMobile();
+  document.body.classList.toggle('mobile-sidebar-open',active);
+  toggle.setAttribute('aria-expanded',active?'true':'false');
+  toggle.setAttribute('aria-label',active?'بستن منو':'باز کردن منو');
+  if(active){
+   const first=sidebar.querySelector('summary, a, button');
+   if(first)first.focus({preventScroll:true});
+  }
+ };
+ toggle.addEventListener('click',()=>setOpen(!document.body.classList.contains('mobile-sidebar-open')));
+ backdrop.addEventListener('click',()=>setOpen(false));
+ sidebar.addEventListener('click',event=>{
+  if(event.target.closest('a'))setOpen(false);
+ });
+ document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&document.body.classList.contains('mobile-sidebar-open')){
+   setOpen(false);
+   toggle.focus({preventScroll:true});
+  }
+ });
+ window.addEventListener('resize',()=>{if(!isMobile())setOpen(false);},{passive:true});
+})();
