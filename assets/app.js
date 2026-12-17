@@ -209,3 +209,33 @@ document.addEventListener('DOMContentLoaded', function () {
  });
  window.addEventListener('resize',()=>{if(!isMobile())setOpen(false);},{passive:true});
 })();
+
+
+/* Live filtering for admin user cards */
+(function(){
+ const input=document.getElementById('user-search');
+ const grid=document.querySelector('.user-balance-grid');
+ if(!input||!grid)return;
+ const cards=Array.from(grid.querySelectorAll('.user-balance-card'));
+ const empty=document.getElementById('user-search-empty');
+ const normalize=value=>String(value||'')
+  .replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+  .replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+  .toLocaleLowerCase('fa')
+  .replace(/[\s\u200c\u200f]+/g,'')
+  .trim();
+ const filter=()=>{
+  const query=normalize(input.value);
+  let visible=0;
+  cards.forEach(card=>{
+   const haystack=normalize(card.dataset.userSearch||card.textContent);
+   const match=!query||haystack.includes(query);
+   card.hidden=!match;
+   if(match)visible++;
+  });
+  if(empty)empty.hidden=visible!==0;
+ };
+ input.addEventListener('input',filter);
+ input.addEventListener('search',filter);
+ filter();
+})();
