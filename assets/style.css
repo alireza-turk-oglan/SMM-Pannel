@@ -933,3 +933,47 @@ body:has(.phonebook-sync-form) .panel form:first-of-type>button:focus-visible,
  line-height:1.5;
  white-space:nowrap;
 }
+
+
+/* Keep the navigation below the full-width landing hero, never layered over it */
+@media(min-width:851px){
+ .app-shell:has(.home-hero){
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:0;
+  max-width:none;
+  padding:0;
+ }
+ .app-shell:has(.home-hero) main{
+  order:1;
+  width:100%;
+  max-width:none;
+ }
+ .app-shell:has(.home-hero) .sidebar{
+  order:2;
+  position:relative;
+  top:auto;
+  align-self:center;
+  width:min(1180px,calc(100% - 44px));
+  max-height:none;
+  overflow:visible;
+  display:flex;
+  flex-direction:row;
+  flex-wrap:wrap;
+  align-items:flex-start;
+  gap:8px 14px;
+  margin:22px auto 28px;
+ }
+ .app-shell:has(.home-hero) .sidebar-title{
+  flex:0 0 100%;
+ }
+ .app-shell:has(.home-hero) .sidebar-group{
+  flex:0 1 220px;
+  min-width:180px;
+ }
+ .app-shell:has(.home-hero) .sidebar> a,
+ .app-shell:has(.home-hero) .sidebar>.sidebar-logout-form{
+  flex:0 0 auto;
+ }
+}
