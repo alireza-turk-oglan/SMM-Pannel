@@ -239,3 +239,23 @@ document.addEventListener('DOMContentLoaded', function () {
  input.addEventListener('search',filter);
  filter();
 })();
+
+
+
+// Header dropdowns start closed, close each other, and dismiss on outside click or Escape.
+(function(){
+ const menus=Array.from(document.querySelectorAll('.header-nav-dropdown'));
+ menus.forEach(menu=>{
+  menu.removeAttribute('open');
+  menu.addEventListener('toggle',()=>{
+   if(menu.open)menus.forEach(other=>{if(other!==menu)other.open=false;});
+  });
+  menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{menu.open=false;}));
+ });
+ document.addEventListener('click',event=>{
+  if(!event.target.closest('.header-nav-dropdown'))menus.forEach(menu=>menu.open=false);
+ });
+ document.addEventListener('keydown',event=>{
+  if(event.key==='Escape')menus.forEach(menu=>menu.open=false);
+ });
+})();
