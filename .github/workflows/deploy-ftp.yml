@@ -28,7 +28,6 @@ jobs:
           local-dir: ./
           server-dir: /home1/turkserv/tools.turk-service.ir/SMM-Pannel/
           exclude: |
-            # Git internals and repository metadata
             .git
             .git/**
             **/.git
@@ -42,16 +41,12 @@ jobs:
             **/.gitignore
             .gitattributes
             **/.gitattributes
-
-            # Environment files and local secrets
             .env
             .env.*
             **/.env
             **/.env.*
             **/*/.env
             **/*/.env.*
-
-            # Archives and local/debug artifacts
             SMM-Pannel.zip
             **/SMM-Pannel.zip
             **/*.log
