@@ -906,3 +906,30 @@ body:has(.phonebook-sync-form) .panel form:first-of-type>button:focus-visible,
  .header-auth-actions{gap:7px}
  .header-auth-actions a{min-height:36px;padding:6px 14px;font-size:12px}
 }
+
+
+/* Compact user identity: phone displayed inline before the name */
+.user-card-head .user-identity{
+ display:flex;
+ flex-direction:row;
+ align-items:center;
+ justify-content:flex-start;
+ flex-wrap:wrap;
+ gap:8px;
+ min-width:0;
+}
+.user-card-head .user-identity strong{
+ min-width:0;
+ font-size:14px;
+ line-height:1.7;
+}
+.user-card-head .user-card-phone{
+ display:inline-flex;
+ align-items:center;
+ direction:ltr;
+ unicode-bidi:isolate;
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.5;
+ white-space:nowrap;
+}
