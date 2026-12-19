@@ -1054,3 +1054,73 @@ body:has(.phonebook-sync-form) .panel form:first-of-type>button:focus-visible,
     flex-basis: 100%;
   }
 }
+
+
+/* Category list: align columns to their content instead of stretching across the panel */
+.admin-categories-panel .category-table-wrap{
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden;
+}
+.admin-categories-panel table.category-table{
+  width:min(100%, 980px);
+  max-width:980px;
+  min-width:0!important;
+  margin-inline-start:auto;
+  margin-inline-end:0;
+  table-layout:fixed;
+  border-collapse:collapse;
+}
+.admin-categories-panel .category-table .category-col-id{width:9%}
+.admin-categories-panel .category-table .category-col-name{width:49%}
+.admin-categories-panel .category-table .category-col-count{width:14%}
+.admin-categories-panel .category-table .category-col-actions{width:28%}
+.admin-categories-panel .category-table th,
+.admin-categories-panel .category-table td{
+  padding:10px 9px;
+  vertical-align:middle;
+  white-space:normal;
+}
+.admin-categories-panel .category-table th:first-child,
+.admin-categories-panel .category-table td:first-child,
+.admin-categories-panel .category-table th:nth-child(3),
+.admin-categories-panel .category-table td:nth-child(3){
+  text-align:center;
+}
+.admin-categories-panel .category-table .category-edit-form{
+  display:flex;
+  align-items:center;
+  flex-wrap:nowrap;
+  gap:6px;
+  width:100%;
+}
+.admin-categories-panel .category-table .category-edit-form input[name="name"]{
+  flex:1 1 auto;
+  width:1%;
+  min-width:0;
+}
+.admin-categories-panel .category-table .category-edit-form input.category-sort-input{
+  flex:0 0 52px;
+}
+.admin-categories-panel .category-table .category-edit-form button,
+.admin-categories-panel .category-table .category-delete-form button{
+  flex:0 0 auto;
+  width:auto;
+  white-space:nowrap;
+}
+.admin-categories-panel .category-table .category-delete-form{
+  display:flex;
+  justify-content:center;
+  width:100%;
+}
+@media(max-width:600px){
+  .admin-categories-panel table.category-table{width:100%;max-width:100%}
+  .admin-categories-panel .category-table .category-col-id{width:12%}
+  .admin-categories-panel .category-table .category-col-name{width:48%}
+  .admin-categories-panel .category-table .category-col-count{width:14%}
+  .admin-categories-panel .category-table .category-col-actions{width:26%}
+  .admin-categories-panel .category-table th,
+  .admin-categories-panel .category-table td{padding:7px 4px;font-size:11px}
+  .admin-categories-panel .category-table .category-edit-form{flex-wrap:wrap;gap:4px}
+  .admin-categories-panel .category-table .category-edit-form input[name="name"]{flex:1 1 100%;width:100%}
+}
