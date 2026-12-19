@@ -1300,3 +1300,11 @@ body:has(.phonebook-sync-form) .panel form:first-of-type>button:focus-visible,
     min-width:105px;
   }
 }
+
+
+/* Mobile header: swap the brand and hamburger positions */
+@media(max-width:850px){
+  header .mobile-menu-toggle{order:-1;margin:0;}
+  header .brand{order:0;margin-inline-end:0;}
+  header .header-account{order:2;margin-inline-start:auto;}
+}
