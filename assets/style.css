@@ -1124,3 +1124,34 @@ body:has(.phonebook-sync-form) .panel form:first-of-type>button:focus-visible,
   .admin-categories-panel .category-table .category-edit-form{flex-wrap:wrap;gap:4px}
   .admin-categories-panel .category-table .category-edit-form input[name="name"]{flex:1 1 100%;width:100%}
 }
+
+
+/* Restore full-width category table while keeping the compact column proportions */
+.admin-categories-panel .category-table-wrap{
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden;
+}
+.admin-categories-panel table.category-table{
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  table-layout:fixed;
+}
+.admin-categories-panel .category-table .category-col-id{width:9%}
+.admin-categories-panel .category-table .category-col-name{width:49%}
+.admin-categories-panel .category-table .category-col-count{width:14%}
+.admin-categories-panel .category-table .category-col-actions{width:28%}
+.admin-categories-panel .category-table .category-edit-form{
+  flex-wrap:nowrap;
+  gap:6px;
+}
+@media(max-width:600px){
+  .admin-categories-panel .category-table .category-col-id{width:10%}
+  .admin-categories-panel .category-table .category-col-name{width:48%}
+  .admin-categories-panel .category-table .category-col-count{width:14%}
+  .admin-categories-panel .category-table .category-col-actions{width:28%}
+  .admin-categories-panel .category-table .category-edit-form{flex-wrap:wrap}
+  .admin-categories-panel .category-table .category-edit-form input[name="name"]{flex:1 1 100%;width:100%}
+}
