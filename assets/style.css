@@ -1175,3 +1175,30 @@ body:has(.phonebook-sync-form) .panel form:first-of-type>button:focus-visible,
   }
   .balance-dialog-close{min-width:44px;min-height:44px;}
 }
+
+
+/* Precisely align category table headers, actions and sort values */
+.admin-categories-panel .category-table th:nth-child(3),
+.admin-categories-panel .category-table td:nth-child(3),
+.admin-categories-panel .category-table th:nth-child(4),
+.admin-categories-panel .category-table td:nth-child(4){
+  text-align:center!important;
+}
+.admin-categories-panel .category-table .category-delete-form{
+  display:flex;
+  align-items:center;
+  justify-content:center!important;
+  margin:0 auto;
+  width:100%;
+}
+.admin-categories-panel .category-table .category-delete-form button{
+  margin:0 auto;
+}
+.admin-categories-panel .category-table .category-sort-input{
+  text-align:center!important;
+  padding-inline:4px;
+  font-variant-numeric:tabular-nums;
+}
+.admin-categories-panel .category-table .category-edit-form{
+  justify-content:center;
+}
