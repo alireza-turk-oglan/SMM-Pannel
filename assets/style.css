@@ -1056,3 +1056,10 @@ body:has(.phonebook-sync-form) .panel form:first-of-type>button:focus-visible,
 .service-toast.is-error{border-color:#f0cccc;background:#fff1f1;color:#a52d2d}
 .service-toast.is-visible{opacity:1;transform:translateY(0)}
 @media(max-width:600px){.service-admin-toolbar{align-items:stretch}.service-admin-toolbar>*{font-size:12px}.service-row-actions{white-space:normal;min-width:0}.service-row-actions .button{margin:2px}.service-edit-number-fields{grid-template-columns:1fr}.service-edit-form{padding:17px}.service-toast-region{left:16px;bottom:16px}}
+
+
+/* Clear full-row highlight for selected services in the admin table */
+.admin-services-panel #admin-services-list tr.is-selected>td{background:#e8f1ff!important;border-top:1px solid #b9d2fb;border-bottom:1px solid #b9d2fb;transition:background .15s ease}
+.admin-services-panel #admin-services-list tr.is-selected>td:first-child{border-inline-start:3px solid #3978df}
+.admin-services-panel #admin-services-list tr.is-selected:hover>td{background:#dceaff!important}
+.service-edit-form .service-price-input{direction:ltr;text-align:left;font-variant-numeric:tabular-nums}
