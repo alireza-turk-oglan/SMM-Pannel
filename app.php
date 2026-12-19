@@ -1076,13 +1076,46 @@ function render(): void
         $a = admin();
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             check_csrf();
-            $name = trim($_POST['name'] ?? '');
-            if ($name !== '') db()->prepare('INSERT INTO categories(name,sort,active) VALUES(?,?,1)')->execute([$name, (int)($_POST['sort'] ?? 0)]);
-            flash('دسته اضافه شد.');
+            $action = (string)($_POST['action'] ?? 'create');
+            $id = (int)($_POST['id'] ?? 0);
+            if ($action === 'update') {
+                $name = trim((string)($_POST['name'] ?? ''));
+                $sort = (int)($_POST['sort'] ?? 0);
+                if ($id > 0 && $name !== '') {
+                    db()->prepare('UPDATE categories SET name=?,sort=? WHERE id=?')->execute([$name, $sort, $id]);
+                    flash('دسته‌بندی ویرایش شد.');
+                } else {
+                    flash('نام دسته‌بندی نمی‌تواند خالی باشد.');
+                }
+            } elseif ($action === 'delete') {
+                if ($id > 0) {
+                    $used = db()->prepare('SELECT COUNT(*) FROM services WHERE category_id=?');
+                    $used->execute([$id]);
+                    if ((int)$used->fetchColumn() > 0) {
+                        flash('این دسته‌بندی به یک یا چند خدمت متصل است. ابتدا خدمات آن را به دسته دیگری منتقل کنید.');
+                    } else {
+                        db()->prepare('DELETE FROM categories WHERE id=?')->execute([$id]);
+                        flash('دسته‌بندی حذف شد.');
+                    }
+                }
+            } else {
+                $name = trim((string)($_POST['name'] ?? ''));
+                if ($name !== '') {
+                    db()->prepare('INSERT INTO categories(name,sort,active) VALUES(?,?,1)')->execute([$name, (int)($_POST['sort'] ?? 0)]);
+                    flash('دسته اضافه شد.');
+                } else {
+                    flash('نام دسته‌بندی را وارد کنید.');
+                }
+            }
             go('?p=admin-categories');
         }
-        $rows = db()->query('SELECT * FROM categories ORDER BY sort,id')->fetchAll();
-        $body = '<section class="panel"><h1>دسته‌بندی‌ها</h1><form method="post"><input type="hidden" name="_csrf" value="' . csrf() . '">' . field('name', 'نام دسته') . field('sort', 'ترتیب', 'number') . '<button>افزودن دسته</button></form>' . table($rows, ['id' => 'شناسه', 'name' => 'نام', 'sort' => 'ترتیب', 'active' => 'فعال']) . '</section>';
+        $rows = db()->query('SELECT c.*, (SELECT COUNT(*) FROM services s WHERE s.category_id=c.id) AS service_count FROM categories c ORDER BY c.sort,c.id')->fetchAll();
+        $categoryRows = '';
+        foreach ($rows as $categoryRow) {
+            $categoryId = (int)$categoryRow['id'];
+            $categoryRows .= '<tr><td>' . $categoryId . '</td><td><form method="post" class="category-edit-form"><input type="hidden" name="_csrf" value="' . csrf() . '"><input type="hidden" name="action" value="update"><input type="hidden" name="id" value="' . $categoryId . '"><input name="name" value="' . e($categoryRow['name']) . '" aria-label="نام دسته‌بندی" required><input name="sort" type="number" value="' . (int)$categoryRow['sort'] . '" aria-label="ترتیب" class="category-sort-input"><button type="submit" class="button secondary">ذخیره</button></form></td><td>' . (int)$categoryRow['service_count'] . '</td><td><form method="post" class="category-delete-form" onsubmit="return confirm(\'از حذف این دسته‌بندی مطمئن هستید؟\')"><input type="hidden" name="_csrf" value="' . csrf() . '"><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="' . $categoryId . '"><button type="submit" class="button danger"' . ((int)$categoryRow['service_count'] > 0 ? ' disabled title="ابتدا خدمات این دسته را منتقل کنید"' : '') . '>حذف</button></form></td></tr>';
+        }
+        $body = '<section class="panel admin-categories-panel"><h1>دسته‌بندی‌ها</h1><form method="post" class="category-create-form"><input type="hidden" name="_csrf" value="' . csrf() . '"><input type="hidden" name="action" value="create">' . field('name', 'نام دسته') . field('sort', 'ترتیب', 'number') . '<button>افزودن دسته</button></form><div class="tablewrap"><table><thead><tr><th>شناسه</th><th>نام و ترتیب</th><th>تعداد خدمات</th><th>عملیات</th></tr></thead><tbody>' . ($categoryRows !== '' ? $categoryRows : '<tr><td colspan="4" class="muted">هنوز دسته‌بندی‌ای ثبت نشده است.</td></tr>') . '</tbody></table></div></section>';
     } elseif ($p === 'admin-orders') {
         $a = admin();
         $orderStatuses = ['pending' => 'در انتظار', 'processing' => 'در حال انجام', 'completed' => 'تکمیل‌شده', 'partial' => 'تکمیل ناقص', 'canceled' => 'لغوشده'];
