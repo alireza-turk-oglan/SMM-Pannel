@@ -1063,3 +1063,31 @@ body:has(.phonebook-sync-form) .panel form:first-of-type>button:focus-visible,
 .admin-services-panel #admin-services-list tr.is-selected>td:first-child{border-inline-start:3px solid #3978df}
 .admin-services-panel #admin-services-list tr.is-selected:hover>td{background:#dceaff!important}
 .service-edit-form .service-price-input{direction:ltr;text-align:left;font-variant-numeric:tabular-nums}
+
+
+/* Keep admin service checkboxes compact instead of stretching into outlined rectangles */
+.admin-services-panel #admin-services-list input.service-row-check,
+.admin-services-panel .service-admin-toolbar input[type="checkbox]{
+  display:inline-block;
+  width:16px;
+  min-width:16px;
+  height:16px;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:3px;
+  background:transparent;
+  box-shadow:none;
+  vertical-align:middle;
+  accent-color:var(--blue);
+}
+.admin-services-panel #admin-services-list td:first-child{
+  width:44px;
+  min-width:44px;
+  text-align:center;
+}
+.admin-services-panel #admin-services-list input.service-row-check:focus{
+  outline:2px solid #7184e8;
+  outline-offset:2px;
+  box-shadow:none;
+}
