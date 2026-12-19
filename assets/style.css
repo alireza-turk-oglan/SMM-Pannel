@@ -1155,3 +1155,23 @@ body:has(.phonebook-sync-form) .panel form:first-of-type>button:focus-visible,
   .admin-categories-panel .category-table .category-edit-form{flex-wrap:wrap}
   .admin-categories-panel .category-table .category-edit-form input[name="name"]{flex:1 1 100%;width:100%}
 }
+
+
+/* Mobile accessibility and responsive layout refinements */
+:root{--muted:#626f86;}
+@media(max-width:800px){
+  header{position:static;}
+}
+@media(max-width:400px){
+  .sidebar{grid-template-columns:1fr;}
+  .sidebar-title,.sidebar-label{grid-column:1;}
+  .sidebar a{font-size:13px;padding:9px 10px;}
+}
+@media(max-width:850px){
+  .button,button,
+  .balance-manage-open,
+  .user-balance-actions button{
+    min-height:44px;
+  }
+  .balance-dialog-close{min-width:44px;min-height:44px;}
+}
