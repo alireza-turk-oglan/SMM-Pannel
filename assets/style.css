@@ -1125,3 +1125,40 @@ body:has(.phonebook-sync-form) .panel form:first-of-type>button:focus-visible,
   min-width:44px;
   text-align:center;
 }
+
+
+/* Admin category management */
+.admin-categories-panel .category-create-form{
+  display:flex;
+  align-items:end;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:22px;
+}
+.admin-categories-panel .category-create-form label{
+  flex:1 1 180px;
+  min-width:0;
+}
+.admin-categories-panel .category-edit-form{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:280px;
+}
+.admin-categories-panel .category-edit-form input[name="name"]{
+  flex:1 1 180px;
+  min-width:100px;
+}
+.admin-categories-panel .category-edit-form .category-sort-input{
+  width:82px;
+  min-width:82px;
+}
+.admin-categories-panel .category-delete-form{margin:0}
+.admin-categories-panel .category-edit-form input,
+.admin-categories-panel .category-create-form input{
+  box-sizing:border-box;
+}
+@media(max-width:600px){
+  .admin-categories-panel .category-edit-form{flex-wrap:wrap;min-width:220px}
+  .admin-categories-panel .category-edit-form input[name="name"]{flex-basis:100%}
+}
