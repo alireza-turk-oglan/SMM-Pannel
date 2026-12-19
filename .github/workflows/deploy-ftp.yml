@@ -11,7 +11,7 @@ permissions:
 
 concurrency:
   group: ftp-deploy-main
-  cancel-in-progress: false
+  queue: max
 
 jobs:
   validate:
