@@ -1308,3 +1308,37 @@ body:has(.phonebook-sync-form) .panel form:first-of-type>button:focus-visible,
   header .brand{order:0;margin-inline-end:0;}
   header .header-account{order:2;margin-inline-start:auto;}
 }
+
+
+/* Keep the mobile brand on one line and show the signed-in user in the sidebar */
+@media(max-width:850px){
+  header .brand{
+    display:block;
+    flex:0 1 auto;
+    min-width:0;
+    max-width:42vw;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    overflow-wrap:normal;
+    word-break:keep-all;
+    font-size:clamp(15px,4.2vw,22px);
+    line-height:1.2;
+  }
+  header .mobile-menu-toggle{flex:0 0 42px;}
+  header .header-account{flex:0 1 auto;min-width:0;}
+}
+.sidebar-user{
+  display:block;
+  margin:0 0 12px;
+  padding:12px 14px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#f7f8fc;
+  color:var(--ink);
+  font-weight:700;
+  overflow-wrap:anywhere;
+}
+@media(min-width:851px){
+  .sidebar-user{margin-bottom:14px;}
+}
