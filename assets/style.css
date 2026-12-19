@@ -1202,3 +1202,101 @@ body:has(.phonebook-sync-form) .panel form:first-of-type>button:focus-visible,
 .admin-categories-panel .category-table .category-edit-form{
   justify-content:center;
 }
+
+
+/* Mobile admin tables: keep category editor in one row and make orders readable */
+@media(max-width:600px){
+  .admin-categories-panel .category-table-wrap{
+    overflow-x:hidden;
+  }
+  .admin-categories-panel table.category-table{
+    width:100%!important;
+    table-layout:fixed;
+  }
+  .admin-categories-panel .category-table .category-col-id{width:9%}
+  .admin-categories-panel .category-table .category-col-name{width:57%}
+  .admin-categories-panel .category-table .category-col-count{width:12%}
+  .admin-categories-panel .category-table .category-col-actions{width:22%}
+  .admin-categories-panel .category-table th,
+  .admin-categories-panel .category-table td{
+    padding:8px 3px;
+    font-size:11px;
+    overflow-wrap:normal;
+    word-break:normal;
+  }
+  .admin-categories-panel .category-table th:first-child,
+  .admin-categories-panel .category-table td:first-child{
+    white-space:nowrap;
+  }
+  .admin-categories-panel .category-table .category-edit-form{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 46px auto;
+    align-items:center;
+    gap:4px;
+    width:100%;
+  }
+  .admin-categories-panel .category-table .category-edit-form input[name="name"]{
+    grid-column:1;
+    grid-row:1;
+    width:100%;
+    min-width:0;
+    flex:none;
+    padding:8px 5px;
+    font-size:11px;
+  }
+  .admin-categories-panel .category-table .category-edit-form input.category-sort-input{
+    grid-column:2;
+    grid-row:1;
+    width:46px;
+    min-width:0;
+    flex:none;
+    padding:8px 2px;
+    text-align:center;
+    font-size:11px;
+  }
+  .admin-categories-panel .category-table .category-edit-form button{
+    grid-column:3;
+    grid-row:1;
+    min-height:36px;
+    padding:6px 7px;
+    font-size:10px;
+  }
+  .admin-categories-panel .category-table .category-delete-form button{
+    min-height:36px;
+    padding:6px 7px;
+    font-size:11px;
+  }
+
+  /* Orders have eight columns; scroll the table inside its own panel, never clip data. */
+  .admin-orders-panel .tablewrap{
+    overflow-x:auto!important;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior-inline:contain;
+  }
+  .admin-orders-panel table{
+    width:900px!important;
+    min-width:900px!important;
+    table-layout:auto!important;
+  }
+  .admin-orders-panel th,
+  .admin-orders-panel td{
+    white-space:nowrap;
+    overflow-wrap:normal;
+    word-break:normal;
+    padding:9px 10px;
+    font-size:12px;
+  }
+  .admin-orders-panel th:last-child,
+  .admin-orders-panel td:last-child{
+    width:145px;
+  }
+  .admin-orders-panel .status-update-form{
+    display:flex;
+    flex-wrap:nowrap;
+    align-items:center;
+  }
+  .admin-orders-panel .status-update-form select{
+    width:105px;
+    min-width:105px;
+  }
+}
