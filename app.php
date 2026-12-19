@@ -136,9 +136,10 @@ function admin(): array
     }
     return $u;
 }
-function flash(string $m): void
+function flash(string $m, string $type = 'success'): void
 {
     $_SESSION['flash'] = $m;
+    $_SESSION['flash_type'] = in_array($type, ['success', 'error'], true) ? $type : 'success';
 }
 function money($n): string
 {
@@ -333,7 +334,8 @@ function layout(string $title, string $body): void
     $adminPages = ['admin', 'admin-services', 'admin-categories', 'admin-orders', 'admin-users', 'admin-payments', 'admin-tickets', 'admin-settings', 'admin-sms', 'admin-content', 'admin-site-profile', 'admin-trust'];
     $u = user();
     $msg = $_SESSION['flash'] ?? '';
-    unset($_SESSION['flash']);
+    $msgType = $_SESSION['flash_type'] ?? 'success';
+    unset($_SESSION['flash'], $_SESSION['flash_type']);
     $public = '<details class="sidebar-group"' . (in_array($currentPage, $publicPages, true) ? ' open' : '') . '><summary>بخش عمومی</summary><a href="./">خانه</a><a href="?p=services">خدمات</a><a href="?p=rules">قوانین و مقررات</a><a href="?p=about">درباره ما</a></details>';
     $links = $public;
     if ($u) {
@@ -363,7 +365,7 @@ function layout(string $title, string $body): void
     $fontVersion = $assetVersion('assets/fonts/Vazirmatn[wght].woff2');
     $styleVersion = $assetVersion('assets/style.css');
     $scriptVersion = $assetVersion('assets/app.js');
-    echo '<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' . e($title) . '</title><link rel="preload" href="assets/fonts/Vazirmatn[wght].woff2?v=' . e($fontVersion) . '" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/style.css?v=' . e($styleVersion) . '"></head><body><header><a class="brand" href="./">' . e($title) . '</a>' . $headerNav . '<button class="mobile-menu-toggle" type="button" aria-controls="mobile-sidebar" aria-expanded="false" aria-label="باز کردن منو"><span></span><span></span><span></span></button><div class="header-account">' . ($u ? '<span class="header-user">' . e($u['name']) . '</span><span class="header-wallet"><span>موجودی کیف پول</span><strong>' . money($u['balance']) . '</strong></span>' : '<div class="header-auth-actions"><a class="header-auth-login" href="?p=login">ورود</a><a class="header-auth-register" href="?p=register">ثبت‌نام</a></div>') . '</div></header><div class="app-shell"><aside class="sidebar" id="mobile-sidebar" aria-label="منوی اصلی"><div class="sidebar-title">منوی اصلی</div>' . $links . '</aside><button class="sidebar-backdrop" type="button" aria-label="بستن منو" tabindex="-1"></button><main>' . ($msg ? '<div class="notice">' . e($msg) . '</div>' : '') . $body . '</main></div><footer><span>' . e(setting('site_copyright', 'تمامی حقوق محفوظ است · ترک سرویس')) . '</span></footer><script src="assets/app.js?v=' . e($scriptVersion) . '" defer></script></body></html>';
+    echo '<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' . e($title) . '</title><link rel="preload" href="assets/fonts/Vazirmatn[wght].woff2?v=' . e($fontVersion) . '" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/style.css?v=' . e($styleVersion) . '"></head><body><header><a class="brand" href="./">' . e($title) . '</a>' . $headerNav . '<button class="mobile-menu-toggle" type="button" aria-controls="mobile-sidebar" aria-expanded="false" aria-label="باز کردن منو"><span></span><span></span><span></span></button><div class="header-account">' . ($u ? '<span class="header-user">' . e($u['name']) . '</span><span class="header-wallet"><span>موجودی کیف پول</span><strong>' . money($u['balance']) . '</strong></span>' : '<div class="header-auth-actions"><a class="header-auth-login" href="?p=login">ورود</a><a class="header-auth-register" href="?p=register">ثبت‌نام</a></div>') . '</div></header><div class="app-shell"><aside class="sidebar" id="mobile-sidebar" aria-label="منوی اصلی"><div class="sidebar-title">منوی اصلی</div>' . $links . '</aside><button class="sidebar-backdrop" type="button" aria-label="بستن منو" tabindex="-1"></button><main>' . ($msg ? '<div class="notice ' . ($msgType === 'error' ? 'notice-error' : 'notice-success') . '" role="' . ($msgType === 'error' ? 'alert' : 'status') . '">' . e($msg) . '</div>' : '') . $body . '</main></div><footer><span>' . e(setting('site_copyright', 'تمامی حقوق محفوظ است · ترک سرویس')) . '</span></footer><script src="assets/app.js?v=' . e($scriptVersion) . '" defer></script></body></html>';
 }
 function jalali_datetime($value): string
 {
