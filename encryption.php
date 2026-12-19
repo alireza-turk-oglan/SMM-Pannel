@@ -14,12 +14,12 @@ function encryptionKey(): string
     if ($encoded === false || $encoded === '') {
         throw new RuntimeException('APP_ENCRYPTION_KEY is not configured.');
     }
+    if (!function_exists('sodium_crypto_aead_xchacha20poly1305_ietf_encrypt')) {
+        throw new RuntimeException('The PHP sodium extension is required for application encryption.');
+    }
     $key = base64_decode($encoded, true);
     if ($key === false || strlen($key) !== SODIUM_CRYPTO_AEAD_XCHACHA20POLY1305_IETF_KEYBYTES) {
         throw new RuntimeException('APP_ENCRYPTION_KEY must be base64 for exactly 32 random bytes.');
-    }
-    if (!function_exists('sodium_crypto_aead_xchacha20poly1305_ietf_encrypt')) {
-        throw new RuntimeException('The PHP sodium extension is required for application encryption.');
     }
     return $key;
 }
