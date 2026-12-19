@@ -143,7 +143,7 @@ if ($ok) {
     }
 } elseif ($verificationAttempted) {
     db()->prepare("UPDATE payments SET status='failed' WHERE id=? AND status='initiated'")->execute([$id]);
-    flash('پرداخت ناموفق بود یا توسط شما لغو شد. اگر وجه از حساب کسر شده، برای پیگیری با پشتیبانی تماس بگیرید.');
+    flash('پرداخت ناموفق بود یا توسط شما لغو شد. اگر وجه از حساب کسر شده، برای پیگیری با پشتیبانی تماس بگیرید.', 'error');
 } else {
     $cancelled = ($gateway === 'zarinpal'
         && $callbackStatus === 'NOK'
@@ -151,7 +151,7 @@ if ($ok) {
         && hash_equals($storedReference, $authority));
     flash($cancelled
         ? 'پرداخت لغو شد یا توسط شما تکمیل نشد. در صورت کسر وجه، وضعیت را از پشتیبانی درگاه پیگیری کنید.'
-        : 'اطلاعات بازگشت درگاه با تراکنش ثبت‌شده مطابقت ندارد.');
+        : 'اطلاعات بازگشت درگاه با تراکنش ثبت‌شده مطابقت ندارد.', 'error');
 }
 
 go('./?p=dashboard');
