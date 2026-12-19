@@ -1233,3 +1233,84 @@ body:has(.phonebook-sync-form) .panel form:first-of-type>button:focus-visible,
   .admin-categories-panel .category-edit-form{flex-wrap:nowrap;min-width:0}
   .admin-categories-panel .category-edit-form input[name="name"]{flex:1 1 120px;min-width:90px}
 }
+
+
+/* Category table should size to its content, not stretch controls across the screen */
+.admin-categories-panel .tablewrap{
+  overflow-x:auto;
+  margin-top:10px;
+}
+.admin-categories-panel table{
+  width:min(100%, 760px);
+  min-width:620px;
+  table-layout:fixed;
+  white-space:normal;
+}
+.admin-categories-panel th,
+.admin-categories-panel td{
+  padding:7px 10px;
+  height:48px;
+}
+.admin-categories-panel th:nth-child(1),
+.admin-categories-panel td:nth-child(1){width:64px}
+.admin-categories-panel th:nth-child(2),
+.admin-categories-panel td:nth-child(2){width:auto}
+.admin-categories-panel th:nth-child(3),
+.admin-categories-panel td:nth-child(3){width:105px}
+.admin-categories-panel th:nth-child(4),
+.admin-categories-panel td:nth-child(4){width:100px}
+.admin-categories-panel .category-edit-form{
+  display:flex;
+  align-items:center;
+  width:100%;
+  min-width:0;
+  gap:6px;
+  margin:0;
+}
+.admin-categories-panel .category-edit-form input[name="name"]{
+  width:190px;
+  min-width:0;
+  max-width:190px;
+  flex:1 1 190px;
+}
+.admin-categories-panel .category-edit-form input.category-sort-input{
+  width:58px;
+  min-width:58px;
+  max-width:58px;
+  flex:0 0 58px;
+}
+.admin-categories-panel .category-edit-form button{
+  flex:0 0 auto;
+}
+.admin-categories-panel .category-delete-form{
+  display:flex;
+  justify-content:flex-start;
+  margin:0;
+}
+.admin-categories-panel .category-delete-form button{
+  min-width:66px;
+}
+.admin-categories-panel .category-create-form{
+  width:100%;
+  max-width:480px;
+  align-items:flex-end;
+  gap:8px;
+}
+.admin-categories-panel .category-create-form label{
+  flex:0 1 210px;
+  width:210px;
+}
+.admin-categories-panel .category-create-form label:has(input[name="sort"]){
+  flex:0 0 76px;
+  width:76px;
+}
+@media(max-width:600px){
+  .admin-categories-panel table{min-width:590px}
+  .admin-categories-panel th,
+  .admin-categories-panel td{padding:6px 7px}
+  .admin-categories-panel .category-edit-form input[name="name"]{
+    width:auto;
+    max-width:none;
+    flex:1 1 100px;
+  }
+}
