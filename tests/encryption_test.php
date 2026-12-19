@@ -24,7 +24,11 @@ if (!isEncryptedData($cipher) || $cipher === $secret) {
 assertSameValue($secret, decryptData($cipher), 'Encryption round-trip failed.');
 assertSameValue($cipher, encryptData($cipher), 'Already encrypted value was encrypted twice.');
 
-$modified = substr($cipher, 0, -2) . 'AA';
+$payload = base64_decode(substr($cipher, strlen(APP_ENCRYPTION_PREFIX)), true);
+$payload[ SODIUM_CRYPTO_AEAD_XCHACHA20POLY1305_IETF_NPUBBYTES ] = chr(
+    ord($payload[ SODIUM_CRYPTO_AEAD_XCHACHA20POLY1305_IETF_NPUBBYTES ]) ^ 1
+);
+$modified = APP_ENCRYPTION_PREFIX . base64_encode($payload);
 $rejected = false;
 try {
     decryptData($modified);
