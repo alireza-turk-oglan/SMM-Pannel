@@ -125,7 +125,7 @@ $scheme = $isHttps ? 'https' : 'http';
  * "/" for the domain root, or "/panel" for a subdirectory.
  * If omitted, the directory containing the executing PHP script is detected.
  */
-$appPath = trim((string)$get('APP_PATH', ''));
+$appPath = trim((string)$get('APP_PATH', $get('APP_URL', '')));
 if ($appPath === '') {
     $scriptName = (string)($_SERVER['SCRIPT_NAME'] ?? '/');
     $appPath = str_replace('\\', '/', dirname($scriptName));
@@ -134,7 +134,7 @@ $appPath = '/' . trim($appPath, '/');
 if ($appPath === '/') {
     $appPath = '';
 }
-if ($appPath !== '' && !preg_match('~^/(?:[A-Za-z0-9._~-]+/)*[A-Za-z0-9._~-]+$~', $appPath)) {
+if ($appPath !== '' && !preg_match('#^/(?:[A-Za-z0-9._~-]+/)*[A-Za-z0-9._~-]+$#', $appPath)) {
     throw new RuntimeException('مقدار APP_PATH معتبر نیست. نمونه‌های مجاز: / یا /panel');
 }
 
