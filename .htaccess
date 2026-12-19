@@ -16,6 +16,8 @@ Options -Indexes
 # Redirect a bare trailing question mark (/?), keeping the clean home URL.
 <IfModule mod_rewrite.c>
 RewriteEngine On
+# Migration and test scripts are CLI-only and must not be web-accessible.
+RewriteRule ^(?:tests/|migrate-encryption[.]php$) - [F,L,NC]
 RewriteCond %{THE_REQUEST} \s/+[^\s?]*\?\s [NC]
 RewriteCond %{QUERY_STRING} ^$
 RewriteRule ^ %{REQUEST_URI} [R=301,L]

@@ -117,3 +117,6 @@ jobs:
             **/*.old
             **/*.orig
             **/*.swp
+            tests/**
+            STAGING-SMOKE-TESTS.md
+            SECURITY-ENCRYPTION.md
