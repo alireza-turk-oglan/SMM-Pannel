@@ -9,3 +9,6 @@
 *.old
 *.orig
 *.swp
+migrate-encryption.php
+SECURITY-ENCRYPTION.md
+STAGING-SMOKE-TESTS.md
