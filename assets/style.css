@@ -1091,3 +1091,37 @@ body:has(.phonebook-sync-form) .panel form:first-of-type>button:focus-visible,
   outline-offset:2px;
   box-shadow:none;
 }
+
+
+/* Final checkbox reset: prevent the global input focus/field styles leaking into checkboxes */
+.admin-services-panel #admin-services-list input.service-row-check,
+.admin-services-panel .service-admin-toolbar input[type="checkbox"]{
+  -webkit-appearance:checkbox!important;
+  appearance:auto!important;
+  box-sizing:border-box!important;
+  display:inline-block!important;
+  width:16px!important;
+  min-width:16px!important;
+  max-width:16px!important;
+  height:16px!important;
+  min-height:16px!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:2px!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  outline:none!important;
+  vertical-align:middle;
+  accent-color:var(--blue);
+}
+.admin-services-panel #admin-services-list input.service-row-check:focus,
+.admin-services-panel .service-admin-toolbar input[type="checkbox"]:focus{
+  outline:none!important;
+  box-shadow:none!important;
+}
+.admin-services-panel #admin-services-list td:first-child{
+  width:44px;
+  min-width:44px;
+  text-align:center;
+}
