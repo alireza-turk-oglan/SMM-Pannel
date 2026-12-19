@@ -1,11 +1,13 @@
-# @format
-
 name: Deploy to FTP
 
 on:
   push:
     branches:
       - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 concurrency:
   group: ftp-deploy-main
@@ -13,13 +15,72 @@ concurrency:
 
 jobs:
   deploy:
-    name: Deploy website
+    name: Minify and deploy website
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
+        with:
+          ref: main
 
-      - name: Upload project to hosting
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '20'
+
+      - name: Install minifiers
+        run: npm install --global clean-css-cli terser
+
+      - name: Minify CSS
+        run: cleancss -O2 -o assets/style.css assets/style.css
+
+      - name: Minify JavaScript
+        run: terser assets/app.js --compress --mangle --output assets/app.js
+
+      - name: Minify and validate PHP
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          for file in app.php config.php index.php payment-callback.php; do
+            if [[ ! -f "$file" ]]; then
+              echo "::warning::Skipped missing PHP file: $file"
+              continue
+            fi
+
+            tmp_file="$(mktemp)"
+            if php .github/scripts/minify_php.php "$file" > "$tmp_file" && php -l "$tmp_file" >/dev/null; then
+              cat "$tmp_file" > "$file"
+              echo "PHP syntax OK: $file"
+            else
+              rm -f "$tmp_file"
+              echo "::error::Minification or PHP syntax validation failed: $file"
+              exit 1
+            fi
+            rm -f "$tmp_file"
+          done
+
+      - name: Commit minified source files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          git add -- app.php config.php index.php payment-callback.php assets/style.css assets/app.js
+
+          if git diff --cached --quiet; then
+            echo "No minification changes."
+          else
+            git commit -m "Minify source files [skip minify]"
+            git push origin HEAD:main
+          fi
+
+      - name: Upload minified project to hosting
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
           server: ${{ secrets.FTP_SERVER }}
