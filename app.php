@@ -941,20 +941,72 @@ function render(): void
         $a = admin();
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             check_csrf();
-            db()->prepare('INSERT INTO services(category_id,name,description,price,min,max,active) VALUES(?,?,?,?,?,?,1)')->execute([(int)$_POST['category_id'], trim($_POST['name']), trim($_POST['description']), max(0, (float)$_POST['price']), (int)$_POST['min'], (int)$_POST['max']]);
-            flash('خدمت اضافه شد.');
-            go('?p=admin-services');
+            $action = (string)($_POST['action'] ?? 'create');
+            try {
+                if ($action === 'create' || $action === 'update') {
+                    $categoryId = (int)($_POST['category_id'] ?? 0);
+                    $name = trim((string)($_POST['name'] ?? ''));
+                    $description = trim((string)($_POST['description'] ?? ''));
+                    $price = max(0, (float)($_POST['price'] ?? 0));
+                    $min = max(0, (int)($_POST['min'] ?? 0));
+                    $max = max($min, (int)($_POST['max'] ?? 0));
+                    if ($categoryId <= 0 || $name === '') throw new RuntimeException('نام خدمت و دسته‌بندی را وارد کنید.');
+                    $categoryCheck = db()->prepare('SELECT id FROM categories WHERE id=? LIMIT 1');
+                    $categoryCheck->execute([$categoryId]);
+                    if (!$categoryCheck->fetchColumn()) throw new RuntimeException('دسته‌بندی انتخاب‌شده معتبر نیست.');
+                    if ($action === 'create') {
+                        db()->prepare('INSERT INTO services(category_id,name,description,price,min,max,active) VALUES(?,?,?,?,?,?,1)')->execute([$categoryId,$name,$description,$price,$min,$max]);
+                        $serviceId = (int)db()->lastInsertId();
+                        $message = 'خدمت با موفقیت اضافه شد.';
+                    } else {
+                        $serviceId = (int)($_POST['id'] ?? 0);
+                        if ($serviceId <= 0) throw new RuntimeException('شناسه خدمت معتبر نیست.');
+                        $q = db()->prepare('UPDATE services SET category_id=?,name=?,description=?,price=?,min=?,max=? WHERE id=?');
+                        $q->execute([$categoryId,$name,$description,$price,$min,$max,$serviceId]);
+                        if (!$q->rowCount()) {
+                            $exists = db()->prepare('SELECT id FROM services WHERE id=?');
+                            $exists->execute([$serviceId]);
+                            if (!$exists->fetchColumn()) throw new RuntimeException('خدمت موردنظر پیدا نشد.');
+                        }
+                        $message = 'تغییرات خدمت ذخیره شد.';
+                    }
+                    $q = db()->prepare('SELECT s.*,c.name category FROM services s LEFT JOIN categories c ON c.id=s.category_id WHERE s.id=?');
+                    $q->execute([$serviceId]);
+                    $serviceData = $q->fetch();
+                    header('Content-Type: application/json; charset=utf-8');
+                    echo json_encode(['success'=>true,'message'=>$message,'service'=>$serviceData], JSON_UNESCAPED_UNICODE);
+                    exit;
+                }
+                if ($action === 'delete' || $action === 'bulk_delete') {
+                    $ids = $action === 'delete' ? [(int)($_POST['id'] ?? 0)] : array_values(array_unique(array_filter(array_map('intval', (array)($_POST['ids'] ?? [])), static fn($id)=>$id>0)));
+                    $ids = array_values(array_filter($ids, static fn($id)=>$id>0));
+                    if (!$ids) throw new RuntimeException('حداقل یک خدمت را انتخاب کنید.');
+                    $marks = implode(',', array_fill(0, count($ids), '?'));
+                    $q = db()->prepare("DELETE FROM services WHERE id IN ($marks)");
+                    $q->execute($ids);
+                    header('Content-Type: application/json; charset=utf-8');
+                    echo json_encode(['success'=>true,'message'=>$q->rowCount().' خدمت حذف شد.','deleted_ids'=>$ids], JSON_UNESCAPED_UNICODE);
+                    exit;
+                }
+                throw new RuntimeException('عملیات نامعتبر است.');
+            } catch (Throwable $error) {
+                http_response_code(422);
+                header('Content-Type: application/json; charset=utf-8');
+                echo json_encode(['success'=>false,'message'=>$error->getMessage()], JSON_UNESCAPED_UNICODE);
+                exit;
+            }
         }
         $cats = db()->query('SELECT * FROM categories ORDER BY sort')->fetchAll();
         $opts = '';
-        foreach ($cats as $c) $opts .= '<option value="' . $c['id'] . '">' . e($c['name']) . '</option>';
+        foreach ($cats as $c) $opts .= '<option value="' . (int)$c['id'] . '">' . e($c['name']) . '</option>';
         $rows = db()->query('SELECT s.*,c.name category FROM services s LEFT JOIN categories c ON c.id=s.category_id ORDER BY s.id DESC')->fetchAll();
-        $serviceTable = '<div class="tablewrap"><table><thead><tr><th>شناسه</th><th>خدمت</th><th>دسته</th><th>قیمت</th><th>وضعیت</th><th>مشاهده</th></tr></thead><tbody>';
+        $serviceTable = '<div class="service-admin-toolbar"><label class="service-select-all"><input type="checkbox" id="services-select-all"> انتخاب همه</label><button type="button" class="button danger" id="services-bulk-delete" disabled>حذف انتخاب‌شده‌ها</button><span class="muted" id="services-selected-count">۰ خدمت انتخاب شده</span></div><div class="tablewrap"><table><thead><tr><th>انتخاب</th><th>شناسه</th><th>خدمت</th><th>دسته</th><th>قیمت</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="admin-services-list">';
         foreach ($rows as $serviceRow) {
-            $serviceTable .= '<tr><td>' . (int)$serviceRow['id'] . '</td><td>' . e($serviceRow['name']) . '</td><td>' . e($serviceRow['category'] ?? '') . '</td><td>' . e(money($serviceRow['price'])) . '</td><td>' . ((int)$serviceRow['active'] === 1 ? 'فعال' : 'غیرفعال') . '</td><td><a class="service-preview-icon" href="?p=service&id=' . (int)$serviceRow['id'] . '" target="_blank" rel="noopener" title="مشاهده صفحه خدمت" aria-label="مشاهده صفحه خدمت"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></a></td></tr>';
+            $serviceJson = e(json_encode(['id'=>(int)$serviceRow['id'],'category_id'=>(int)$serviceRow['category_id'],'name'=>$serviceRow['name'],'description'=>$serviceRow['description'],'price'=>(float)$serviceRow['price'],'min'=>(int)$serviceRow['min'],'max'=>(int)$serviceRow['max']], JSON_UNESCAPED_UNICODE));
+            $serviceTable .= '<tr data-service-row="' . (int)$serviceRow['id'] . '" data-service="' . $serviceJson . '"><td><input type="checkbox" class="service-row-check" value="' . (int)$serviceRow['id'] . '" aria-label="انتخاب خدمت"></td><td>' . (int)$serviceRow['id'] . '</td><td class="service-row-name">' . e($serviceRow['name']) . '</td><td class="service-row-category">' . e($serviceRow['category'] ?? '') . '</td><td class="service-row-price">' . e(money($serviceRow['price'])) . '</td><td>' . ((int)$serviceRow['active'] === 1 ? 'فعال' : 'غیرفعال') . '</td><td class="service-row-actions"><button type="button" class="button secondary service-edit-btn">ویرایش</button> <button type="button" class="button danger service-delete-btn">حذف</button> <a class="service-preview-icon" href="?p=service&id=' . (int)$serviceRow['id'] . '" target="_blank" rel="noopener" title="مشاهده صفحه خدمت" aria-label="مشاهده صفحه خدمت"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></a></td></tr>';
         }
         $serviceTable .= '</tbody></table></div>';
-        $body = '<section class="panel"><h1>مدیریت خدمات</h1><form method="post" class="gridform"><input type="hidden" name="_csrf" value="' . csrf() . '"><label>دسته<select name="category_id">' . $opts . '</select></label>' . field('name', 'نام خدمت') . field('price', 'قیمت هر ۱۰۰۰ (تومان)', 'number') . field('min', 'حداقل', 'number') . field('max', 'حداکثر', 'number') . '<label class="wide">توضیحات<textarea name="description"></textarea></label><button>افزودن خدمت</button></form>' . ($rows ? $serviceTable : '<p class="muted">موردی برای نمایش وجود ندارد.</p>') . '</section>';
+        $body = '<section class="panel admin-services-panel"><h1>مدیریت خدمات</h1><form method="post" class="gridform admin-service-create-form"><input type="hidden" name="_csrf" value="' . csrf() . '"><input type="hidden" name="action" value="create"><label>دسته<select name="category_id" required>' . $opts . '</select></label>' . field('name', 'نام خدمت') . field('price', 'قیمت هر ۱۰۰۰ (تومان)', 'number') . field('min', 'حداقل', 'number') . field('max', 'حداکثر', 'number') . '<label class="wide">توضیحات<textarea name="description"></textarea></label><button type="submit">افزودن خدمت</button></form>' . ($rows ? $serviceTable : '<p class="muted" id="services-empty-state">موردی برای نمایش وجود ندارد.</p>') . '<dialog class="service-edit-dialog" id="service-edit-dialog"><form method="post" class="service-edit-form"><input type="hidden" name="_csrf" value="' . csrf() . '"><input type="hidden" name="action" value="update"><input type="hidden" name="id"><div class="service-dialog-heading"><h2>ویرایش خدمت</h2><button type="button" class="service-dialog-close" aria-label="بستن">×</button></div><label>دسته‌بندی<select name="category_id" required>' . $opts . '</select></label><label>نام خدمت<input name="name" required></label><label>قیمت هر ۱۰۰۰ (تومان)<input name="price" type="number" min="0" step="any" required></label><div class="service-edit-number-fields"><label>حداقل<input name="min" type="number" min="0" required></label><label>حداکثر<input name="max" type="number" min="0" required></label></div><label>توضیحات<textarea name="description" rows="5"></textarea></label><div class="service-dialog-actions"><button type="submit">ذخیره تغییرات</button><button type="button" class="button secondary service-dialog-cancel">انصراف</button></div></form></dialog><div class="service-toast-region" id="service-toast-region" aria-live="polite" aria-atomic="true"></div></section>';
     } elseif ($p === 'admin-users') {
         $a = admin();
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
