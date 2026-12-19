@@ -11,10 +11,39 @@ permissions:
 
 concurrency:
   group: ftp-deploy-main
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
+  validate:
+    name: Validate PHP before deployment
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: sodium, pdo_mysql
+          coverage: none
+
+      - name: Validate PHP syntax and required extensions
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          php -r "if (!extension_loaded('sodium') || !extension_loaded('pdo_mysql')) { fwrite(STDERR, 'Required PHP extensions are missing.\\n'); exit(1); }"
+
+          while IFS= read -r -d '' file; do
+            php -l "$file"
+          done < <(find . -type f -name '*.php' -not -path './.git/*' -print0)
+
   deploy:
+    needs: validate
+    if: github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[skip minify]')
     name: Minify and deploy website
     runs-on: ubuntu-latest
     steps:
